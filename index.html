@@ -678,6 +678,10 @@
   @media (max-width:420px){
     .tool-row{gap:6px;}
     .tool-row .cat-drawer > summary{padding:9px 10px; font-size:13px;}
+    .tool-row .cat-drawer > summary #catLabel{
+      min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .tool-row .cat-drawer > summary > span:last-child{flex:none;}
     .search-toggle{padding:9px 9px; font-size:13px; gap:3px;}
   }
   @media (min-width:720px){
