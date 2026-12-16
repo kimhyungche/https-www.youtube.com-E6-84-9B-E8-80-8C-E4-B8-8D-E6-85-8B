@@ -645,9 +645,41 @@
     }
   }
 
-  /* ── GitHub Pages: 보이는 검색창에 맞춘 자잘한 여백 ── */
+  /* ── GitHub Pages: 접힌 검색창과 '🔍 제목 검색' 토글 막대 ── */
   .search input{padding:13px 8px; font-size:16px;}
-  .cat-drawer{margin-top:10px;}
+
+  .tool-row{display:flex; align-items:flex-start; gap:8px;}
+  .tool-row .cat-drawer{flex:1 1 auto; min-width:0; margin:0;}
+  .search-toggle{
+    flex:none;
+    display:inline-flex; align-items:center; justify-content:center; gap:5px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+    color:var(--brass);
+    font-family:inherit; font-size:14px; font-weight:600; line-height:1.5;
+    white-space:nowrap; cursor:pointer; user-select:none;
+  }
+  .search-toggle:active{transform:translateY(1px);}
+  .search-toggle[aria-expanded="true"]{border-color:var(--brass-2); background:var(--paper-2);}
+  .search-toggle .caret{display:inline-block; transition:transform .2s ease;}
+  .search-toggle[aria-expanded="true"] .caret{transform:rotate(180deg);}
+
+  .search-wrap{
+    overflow:hidden;
+    max-height:0;
+    margin-top:0;
+    opacity:0;
+    transition:max-height .26s ease, opacity .2s ease, margin-top .26s ease;
+  }
+  .search-wrap.open{max-height:76px; margin-top:8px; opacity:1;}
+  .search-wrap > .search{margin:0 2px 10px;}
+  @media (max-width:420px){
+    .tool-row{gap:6px;}
+    .tool-row .cat-drawer > summary{padding:9px 10px; font-size:13px;}
+    .search-toggle{padding:9px 9px; font-size:13px; gap:3px;}
+  }
   @media (min-width:720px){
     .cat-drawer .chips{margin:0; padding:2px 12px 12px;}
   }
@@ -704,16 +736,22 @@
 
 
   <nav class="tools" aria-label="찾기">
-    <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-             placeholder="제목으로 찾기 (예: 징비록, 강진)" aria-label="영상 제목 검색">
-      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+    <div class="tool-row">
+      <details class="cat-drawer">
+        <summary><span id="catLabel">📂 카테고리 골라보기 (12종)</span><span>▾</span></summary>
+        <div class="chips" id="chips" role="group" aria-label="분류"></div>
+      </details>
+      <button class="search-toggle" id="searchToggle" type="button" aria-expanded="false"
+              aria-controls="searchWrap">🔍 제목 검색 <span class="caret" aria-hidden="true">▾</span></button>
     </div>
-    <details class="cat-drawer">
-      <summary><span id="catLabel">📂 카테고리 골라보기 (12종)</span><span>▾</span></summary>
-      <div class="chips" id="chips" role="group" aria-label="분류"></div>
-    </details>
+    <div class="search-wrap" id="searchWrap" hidden>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
+               placeholder="제목으로 찾기 (예: 징비록, 강진)" aria-label="영상 제목 검색">
+        <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+      </div>
+    </div>
   </nav>
 
   <p class="countline" aria-live="polite"><span id="countText">–</span><span id="orderText">최신순</span></p>
@@ -2019,6 +2057,45 @@
   render();
   wireNews();
   if (HAS_BACKEND) setTimeout(function(){ softCheck(true); }, 500);
+  /* ── GitHub Pages: 검색창은 처음엔 접혀 있고, '🔍 제목 검색'을 누르면 펼쳐진다 ── */
+  var searchWrap = document.getElementById("searchWrap");
+  var searchToggle = document.getElementById("searchToggle");
+  var searchCloseTimer = null;
+
+  function setSearchOpen(open){
+    if (!searchWrap || !searchToggle) return;
+    if (searchCloseTimer){ clearTimeout(searchCloseTimer); searchCloseTimer = null; }
+    if (open){
+      searchWrap.hidden = false;
+      window.requestAnimationFrame(function(){
+        window.requestAnimationFrame(function(){ searchWrap.classList.add("open"); });
+      });
+      searchToggle.setAttribute("aria-expanded", "true");
+      setTimeout(function(){ try{ el.q.focus(); }catch(e){} }, 60);
+      return;
+    }
+    searchWrap.classList.remove("open");
+    searchToggle.setAttribute("aria-expanded", "false");
+    if (el.q.value) resetSearch();          /* 닫으면 찾던 조건도 풀어 전체 목록으로 */
+    searchCloseTimer = setTimeout(function(){
+      searchCloseTimer = null;
+      if (!searchWrap.classList.contains("open")) searchWrap.hidden = true;
+    }, 280);
+  }
+
+  if (searchWrap && searchToggle){
+    searchToggle.addEventListener("click", function(){
+      setSearchOpen(searchToggle.getAttribute("aria-expanded") !== "true");
+    });
+    el.q.addEventListener("keydown", function(ev){
+      if (ev.key === "Escape" || ev.key === "Esc"){
+        ev.preventDefault();
+        setSearchOpen(false);
+        try{ searchToggle.focus(); }catch(e){}
+      }
+    });
+  }
+
 })();
 </script>
 </body>
