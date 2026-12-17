@@ -471,6 +471,12 @@ footer b{color:var(--muted)}
   .areas{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
+/* 휴대폰: 요약은 왼쪽 위, 음성 안내 단추는 카드 오른쪽 아래 */
+@media (max-width:520px){
+  .heroFoot{flex-direction:column;align-items:stretch;gap:12px}
+  .heroMeta{width:100%}
+  .guideBtn{align-self:flex-end;margin-left:0}
+}
 @media (max-width:400px){
   .card{padding:14px}
   .card h3{font-size:19.5px}
