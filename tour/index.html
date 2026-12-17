@@ -3,496 +3,693 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F5C4E">
+<meta name="theme-color" content="#124E42">
 <title>강진 투어 네비게이션</title>
-<meta name="description" content="강진 전역 관광지 15곳 · 맛집·카페 19곳 · 숙박 14곳, 모두 48곳을 한 페이지에. 주소·운영시간·요금·전화와 네이버 지도·카카오맵 길찾기 버튼.">
+<meta name="description" content="전남 강진 11개 읍·면 전체 안내. 관광지 29곳 · 맛집·카페 31곳 · 숙박 19곳, 모두 79곳을 골라 주소·운영시간·전화와 네이버 지도·카카오맵으로 바로 넘어갑니다.">
 <meta property="og:title" content="🗺️ 강진 투어 네비게이션">
-<meta property="og:description" content="강진 전역 관광지 · 맛집 · 숙박 48곳 — 주소·운영시간·요금·전화, 지도 바로가기">
+<meta property="og:description" content="강진 11개 읍·면 · 관광지·맛집·숙박 79곳 · 김형채의 강진 영상">
 <meta property="og:type" content="website">
 <style>
+/* 이 페이지가 전화 밖에서 무엇인가: ① 청자 가마에서 막 나온 상감청자 접시 ② 강진만 갯벌의 물비늘 ③ 손때 묻은 남도 답사 수첩.
+   고른 것: 겨울 아침 가마에서 나온 청자 접시 위에 상아색 명패를 얹은 것 — 바탕은 따뜻한 상아색(#F7F1E3),
+   첫 화면은 청자 유약 그라디언트에 금빛 실선, 글은 상아색. 다크 모드는 같은 청자를 밤에 본 빛. */
+:root{
+  --ground:#F7F1E3;
+  --ground2:#F1E9D7;
+  --card:#FFFDF7;
+  --fill:#EFE7D3;
+  --ink:#16211C;
+  --muted:#55655B;
+  --faint:#8B968D;
+  --line:#E3D9C2;
+  --celadon:#1D6A58;
+  --celadon-deep:#124E42;
+  --celadon-dark:#0E3F35;
+  --on-celadon:#F7F1E3;
+  --gold:#A87A22;
+  --gold-line:rgba(232,206,146,.5);
+  --att:#1D6A58;
+  --food:#9C5228;
+  --stay:#3B5B80;
+  --shadow:0 1px 2px rgba(18,78,66,.06), 0 10px 26px -14px rgba(18,78,66,.28);
+}
+@media (prefers-color-scheme: dark){
   :root{
-    --ground:#F2F4EC;
-    --card:#FFFFFF;
-    --fill:#E9EDE1;
-    --text:#15211C;
-    --quiet:#4F6058;
-    --faint:#8A968E;
-    --key:#1F5C4E;
-    --on-key:#FFFFFF;
-    --celadon:#2E7A66;
-    --food:#A75F31;
-    --stay:#3C5B8A;
-    --line:#DDE2D6;
+    --ground:#0F1613;
+    --ground2:#121C18;
+    --card:#18221D;
+    --fill:rgba(255,255,255,.07);
+    --ink:#F2EEE2;
+    --muted:#BEC8BE;
+    --faint:#8D988F;
+    --line:rgba(255,255,255,.13);
+    --celadon:#8FD6BC;
+    --celadon-deep:#123F36;
+    --celadon-dark:#0B2A24;
+    --on-celadon:#F7F1E3;
+    --gold:#E8CE92;
+    --gold-line:rgba(232,206,146,.35);
+    --att:#8FD6BC;
+    --food:#E9A472;
+    --stay:#A8C2E6;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 28px -16px rgba(0,0,0,.7);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --ground:#0E1512;
-      --card:#18201B;
-      --fill:rgba(255,255,255,.08);
-      --text:#F0F4EC;
-      --quiet:#BFC9C1;
-      --faint:#8D968F;
-      --key:#8FD6BC;
-      --on-key:#0E1512;
-      --celadon:#78CDB0;
-      --food:#E9A472;
-      --stay:#9CB8E4;
-      --line:rgba(255,255,255,.12);
-    }
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none !important}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--ground);
-    color:var(--text);
-    font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    font-size:17px;
-    line-height:1.5;
-    word-break:keep-all;
-    overflow-wrap:break-word;
-    -webkit-tap-highlight-color:transparent;
-    padding-bottom:calc(24px + env(safe-area-inset-bottom));
-  }
-  .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
-  button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;appearance:none}
-  a{color:inherit}
-  button:focus-visible, a:focus-visible{outline:2.5px solid var(--key); outline-offset:2px; border-radius:14px}
-  button:focus:not(:focus-visible), a:focus:not(:focus-visible){outline:none}
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size:17px;
+  line-height:1.55;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+}
+h1,h2,h3{font-family:Hahmlet, Pretendard, system-ui, serif; font-weight:600; margin:0}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;appearance:none}
+a{color:inherit;text-decoration:none}
+input{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--celadon);outline-offset:2px;border-radius:12px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:focus-visible){outline:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
 
-  /* header */
-  .top{padding:20px 0 6px}
-  h1{
-    margin:0;
-    font-family:Jua, Pretendard, system-ui, sans-serif;
-    font-size:24px;line-height:1.25;font-weight:400;
-    letter-spacing:-.01em;text-wrap:balance;
-  }
-  .sub{margin:6px 0 0;font-size:15px;color:var(--quiet)}
-  .sub b{color:var(--text)}
+/* ───────── 히어로 ───────── */
+.hero{
+  position:relative;
+  margin:12px 0 0;
+  border-radius:22px;
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 88% -10%, #2B7A62 0%, rgba(43,122,98,0) 58%),
+    linear-gradient(158deg, #124E42 0%, #1D6A58 58%, #17604F 100%);
+  color:var(--on-celadon);
+  box-shadow:0 18px 40px -24px rgba(14,63,53,.7);
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-84px; top:-78px;
+  width:250px; height:250px;
+  border-radius:50%;
+  border:1px solid var(--gold-line);
+  box-shadow:0 0 0 26px rgba(232,206,146,.055), 0 0 0 56px rgba(232,206,146,.035);
+  pointer-events:none;
+}
+.heroIn{position:relative;z-index:1;padding:26px 20px 22px}
+.eyebrow{
+  margin:0 0 8px;
+  font-size:13.5px;
+  letter-spacing:.22em;
+  color:#E8CE92;
+  font-weight:600;
+}
+.hero h1{
+  font-size:31px;
+  line-height:1.22;
+  letter-spacing:-.01em;
+  color:#FFFDF5;
+  text-wrap:balance;
+}
+.hero h1 .thin{display:block;font-size:19px;letter-spacing:.04em;font-weight:500;color:#DDEBE1;margin-top:6px}
+.heroRule{
+  width:56px;height:2px;margin:14px 0 12px;
+  background:linear-gradient(90deg,#E8CE92,rgba(232,206,146,.15));
+  border-radius:2px;
+}
+.lead{margin:0;font-size:15.5px;color:#E4EFE7;line-height:1.6}
+.lead b{color:#FFFDF5}
+.searchBox{
+  display:flex;align-items:center;gap:10px;
+  margin-top:16px;
+  background:rgba(255,253,245,.97);
+  border-radius:15px;
+  padding:0 14px;
+  min-height:56px;
+  box-shadow:inset 0 0 0 1px rgba(14,63,53,.08);
+}
+.searchBox .ic{font-size:20px;color:#1D6A58;line-height:1}
+.searchBox input{
+  flex:1;min-width:0;height:54px;
+  border:0;background:none;outline:none;
+  font-size:16.5px;color:#16211C;
+}
+.searchBox input::placeholder{color:#7C877E}
+.heroMeta{
+  display:flex;flex-wrap:wrap;gap:8px 16px;
+  margin-top:14px;font-size:14px;color:#CFE1D6;
+}
+.heroMeta span{display:inline-flex;align-items:center;gap:6px}
+.heroMeta i{width:7px;height:7px;border-radius:50%;display:inline-block;font-style:normal}
 
-  /* search */
-  .searchWrap{margin-top:14px}
-  .searchOpen{
-    display:flex;align-items:center;gap:10px;
-    width:100%;min-height:52px;padding:0 16px;
-    background:var(--card);border-radius:14px;
-    font-size:16px;color:var(--quiet);text-align:left;
-  }
-  .searchOpen:active{transform:scale(.99)}
-  .searchField{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:4px 4px 4px 16px}
-  .searchField:focus-within{box-shadow:0 0 0 2px var(--key)}
-  .searchField .mag{font-size:17px;line-height:1}
-  #q{
-    flex:1;min-width:0;height:46px;border:0;background:transparent;color:var(--text);
-    font-family:inherit;font-size:16px;appearance:none;
-  }
-  #q::placeholder{color:var(--faint)}
-  #q:focus{outline:none}
-  .searchClose{
-    flex:0 0 auto;width:46px;height:46px;border-radius:12px;
-    background:var(--fill);color:var(--quiet);font-size:18px;line-height:1;
-  }
-  .searchClear{
-    flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--fill);
-    color:var(--quiet);font-size:20px;line-height:1;
-  }
+/* ───────── 섹션 ───────── */
+.sec{margin-top:30px}
+.secHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.secHead h2{font-size:20px;letter-spacing:-.01em}
+.secHead .aside{font-size:14px;color:var(--muted)}
+.hint{margin:-2px 0 12px;font-size:14.5px;color:var(--muted)}
 
-  /* filters */
-  .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 0;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .tabs{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:7px;margin-top:14px}
-  .tab{
-    min-height:56px;padding:6px 4px;border-radius:14px;
-    background:var(--card);color:var(--text);
-    font-size:14px;font-weight:700;letter-spacing:-.01em;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-    white-space:nowrap;
-  }
-  .tab .n{font-size:12px;font-weight:600;color:var(--quiet)}
-  .tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
-  .tab[aria-selected="true"] .n{color:var(--on-key);opacity:.82}
-  .tab:active{transform:scale(.97)}
+/* ───────── 큰 카테고리 카드 ───────── */
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{
+  position:relative;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  gap:10px;
+  min-height:112px;
+  padding:16px 16px 14px;
+  border-radius:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  text-align:left;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.cat:active{transform:scale(.985)}
+.cat .em{font-size:26px;line-height:1}
+.cat .nm{font-family:Hahmlet, Pretendard, serif;font-size:19px;font-weight:600}
+.cat .ct{font-size:14px;color:var(--muted)}
+.cat .ct b{color:var(--ink);font-weight:700}
+.cat::before{
+  content:"";position:absolute;left:16px;right:16px;top:0;height:3px;
+  border-radius:0 0 3px 3px;
+}
+.cat.att::before{background:var(--att)}
+.cat.food::before{background:var(--food)}
+.cat.stay::before{background:var(--stay)}
+.cat.fav::before{background:linear-gradient(90deg,#1D6A58,#E8CE92)}
 
-  .areas{margin-top:10px}
-  .chip{
-    flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;
-    background:var(--card);color:var(--quiet);font-size:15px;font-weight:600;
-    display:inline-flex;align-items:center;white-space:nowrap;
-  }
-  .chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
-  .chip:active{transform:scale(.97)}
+/* ───────── 11개 읍·면 ───────── */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.area{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:60px;padding:0 14px;
+  border-radius:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(18,78,66,.05);
+  text-align:left;
+  transition:transform .12s ease;
+}
+.area:active{transform:scale(.985)}
+.area .an{font-size:17.5px;font-weight:600}
+.area .ac{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.area .ac b{color:var(--celadon);font-weight:700}
+.area.zero{opacity:.55}
+.allList{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:52px;margin-top:12px;
+  border-radius:14px;
+  border:1px dashed var(--line);
+  background:var(--ground2);
+  font-size:15.5px;color:var(--celadon);font-weight:600;
+}
 
-  .bar{display:flex;align-items:center;gap:10px;margin-top:12px}
-  .favToggle{
-    flex:1 1 auto;min-height:50px;padding:0 14px;border-radius:14px;
-    background:var(--card);color:var(--text);
-    font-size:16px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  }
-  .favToggle .star{font-size:18px;line-height:1}
-  .favToggle .cnt{font-size:13px;font-weight:700;color:var(--quiet);background:var(--fill);border-radius:999px;padding:2px 8px}
-  .favToggle[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
-  .favToggle[aria-pressed="true"] .cnt{color:var(--on-key);background:rgba(0,0,0,.14)}
-  .favToggle:active{transform:scale(.99)}
+/* ───────── 유튜브 ───────── */
+.vidList{display:grid;gap:9px}
+.vid{
+  display:flex;align-items:center;gap:12px;
+  min-height:58px;padding:11px 14px;
+  border-radius:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+}
+.vid:active{background:var(--fill)}
+.vid .play{
+  flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(29,106,88,.1);color:var(--celadon);
+  font-size:12px;
+}
+.vid .txt{flex:1;min-width:0}
+.vid .vt{font-size:16.5px;font-weight:600;line-height:1.35}
+.vid .vd{font-size:13px;color:var(--muted);margin-top:2px}
+.vid .go{color:var(--faint);font-size:18px}
+.moreBtn{
+  width:100%;min-height:52px;margin-top:11px;
+  border-radius:14px;border:1px solid var(--line);
+  background:var(--card);font-size:15.5px;font-weight:600;color:var(--celadon);
+}
+.channel{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:56px;margin-top:12px;
+  border-radius:16px;
+  background:linear-gradient(158deg,#124E42,#1D6A58);
+  color:#FFFDF5;font-size:16px;font-weight:600;
+  box-shadow:0 12px 26px -18px rgba(14,63,53,.9);
+}
+.channel .yt{font-size:15px;color:#E8CE92}
 
-  .count{font-size:14px;color:var(--quiet);white-space:nowrap;padding-right:2px}
+/* ───────── 목록 화면 ───────── */
+.bar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  margin:0 -14px;padding:10px 14px calc(10px + 0px);
+  background:color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter:saturate(1.2) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)){
+  .bar{background:var(--ground)}
+}
+.back{
+  display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:0 14px;
+  border-radius:12px;
+  background:var(--card);border:1px solid var(--line);
+  font-size:15px;font-weight:600;white-space:nowrap;
+}
+.barSearch{
+  flex:1;min-width:0;display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:0 12px;
+  border-radius:12px;background:var(--card);border:1px solid var(--line);
+}
+.barSearch input{border:0;background:none;outline:none;flex:1;min-width:0;font-size:15.5px;color:var(--ink)}
+.barSearch .ic{color:var(--muted);font-size:16px}
+.listHead{padding:18px 0 4px}
+.listHead h2{font-size:24px;line-height:1.25;letter-spacing:-.01em}
+.listHead p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.chips{
+  display:flex;gap:8px;overflow-x:auto;
+  margin:0 -14px;padding:12px 14px;
+  scrollbar-width:none;
+}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  min-height:44px;padding:0 15px;
+  display:inline-flex;align-items:center;
+  border-radius:999px;
+  background:var(--card);border:1px solid var(--line);
+  font-size:15px;color:var(--ink);
+}
+.chip[aria-pressed="true"]{
+  background:var(--celadon-deep);border-color:var(--celadon-deep);color:#FFFDF5;font-weight:600;
+}
+@media (prefers-color-scheme: dark){
+  .chip[aria-pressed="true"]{background:#2B7A62;border-color:#2B7A62;color:#FFFDF5}
+}
+.cards{display:grid;gap:12px;margin-top:4px}
+.card{
+  padding:16px;
+  border-radius:18px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+}
+.card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:3px 9px;border-radius:999px;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;
+  background:var(--fill);color:var(--muted);
+}
+.tag.att{color:var(--att);background:rgba(29,106,88,.1)}
+.tag.food{color:var(--food);background:rgba(156,82,40,.1)}
+.tag.stay{color:var(--stay);background:rgba(59,91,128,.1)}
+.card h3{font-size:20.5px;line-height:1.3;letter-spacing:-.01em}
+.card .sum{margin:7px 0 0;font-size:15px;color:var(--muted);line-height:1.6}
+.dl{margin:12px 0 0;display:grid;gap:5px;font-size:14.5px}
+.dl div{display:flex;gap:8px}
+.dl dt{flex:0 0 62px;color:var(--faint);font-size:13.5px;padding-top:1px}
+.dl dd{margin:0;flex:1;min-width:0;color:var(--ink)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:46px;padding:0 8px;
+  border-radius:12px;
+  background:var(--fill);
+  font-size:14.5px;font-weight:600;
+  text-align:center;
+}
+.btn:active{transform:scale(.98)}
+.btn.mapN{background:rgba(3,199,90,.12);color:#0B6B3A}
+.btn.mapK{background:rgba(254,229,0,.22);color:#6A5600}
+.btn.tel{background:rgba(29,106,88,.1);color:var(--celadon)}
+.btn.web{background:rgba(59,91,128,.1);color:var(--stay)}
+.btn.fav[aria-pressed="true"]{background:var(--celadon-deep);color:#FFFDF5}
+@media (prefers-color-scheme: dark){
+  .btn.mapN{background:rgba(3,199,90,.18);color:#8FE6B4}
+  .btn.mapK{background:rgba(254,229,0,.2);color:#F2E27A}
+  .btn.fav[aria-pressed="true"]{background:#2B7A62;color:#FFFDF5}
+}
+.empty{
+  margin:26px 0;padding:26px 18px;
+  border-radius:18px;border:1px dashed var(--line);
+  background:var(--ground2);
+  text-align:center;color:var(--muted);font-size:15.5px;line-height:1.7;
+}
+.empty b{color:var(--ink)}
 
-  /* list */
-  .list{display:grid;gap:12px;margin-top:14px}
-  @media (min-width:720px){ .list{grid-template-columns:1fr 1fr} }
-  @media (min-width:1080px){ .list{grid-template-columns:1fr 1fr 1fr} }
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.8}
+footer b{color:var(--muted)}
 
-  .card{
-    background:var(--card);border-radius:20px;padding:16px 16px 18px;
-    display:flex;flex-direction:column;
-  }
-  .cardHead{display:flex;align-items:center;gap:8px;min-height:44px}
-  .cat{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--celadon);flex:0 0 auto}
-  .card[data-cat="맛집·카페"] .dot{background:var(--food)}
-  .card[data-cat="숙박"] .dot{background:var(--stay)}
-  .fav{
-    margin-left:auto;flex:0 0 auto;min-width:88px;height:44px;padding:0 12px;
-    border-radius:12px;background:var(--fill);color:var(--text);
-    font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  }
-  .fav .star{font-size:16px;line-height:1}
-  .fav[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
-  .fav:active{transform:scale(.97)}
-
-  .name{margin:6px 0 0;font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-  .summary{margin:7px 0 0;font-size:15.5px;line-height:1.62;color:var(--quiet)}
-
-  .meta{margin:12px 0 0;display:grid;gap:7px}
-  .row{display:grid;grid-template-columns:60px 1fr;gap:8px;align-items:start}
-  .k{font-size:12.5px;font-weight:600;color:var(--faint);padding-top:4px;letter-spacing:-.01em}
-  .v{font-size:15px;line-height:1.55;color:var(--text)}
-  .v.num{font-variant-numeric:tabular-nums}
-
-  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
-  .btn{
-    flex:1 1 44%;min-width:132px;min-height:48px;padding:0 10px;
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    border-radius:13px;background:var(--fill);color:var(--text);
-    font-size:15px;font-weight:700;text-decoration:none;letter-spacing:-.01em;white-space:nowrap;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn .em{font-size:15px;line-height:1}
-  .btn.map{background:var(--key);color:var(--on-key)}
-  .btn.map .em{filter:saturate(.9)}
-
-  /* empty */
-  .empty{margin-top:14px;background:var(--card);border-radius:20px;padding:28px 20px;text-align:center}
-  .empty p{margin:0;font-size:16px;color:var(--quiet);line-height:1.6}
-  .empty .again{margin-top:14px;min-height:48px;padding:0 18px;border-radius:13px;background:var(--fill);font-size:15px;font-weight:700}
-
-  /* footer */
-  .foot{margin-top:18px;padding:0 2px;font-size:13px;line-height:1.65;color:var(--faint)}
-  .foot b{color:var(--quiet)}
-
-  .channel{display:flex;align-items:center;justify-content:center;gap:9px;
-    min-height:56px;padding:0 16px;margin-top:20px;border-radius:16px;
-    background:var(--card);color:var(--text);text-decoration:none;
-    font-size:16px;font-weight:800;letter-spacing:-.01em;text-align:center}
-  .channel:active{transform:scale(.99)}
-  .channel .em{font-size:19px;line-height:1}
-
-  .top{position:relative}
-  .toTop{
-    position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));
-    width:52px;height:52px;border-radius:50%;
-    background:var(--key);color:var(--on-key);font-size:18px;font-weight:700;
-    display:none;align-items:center;justify-content:center;
-    box-shadow:0 6px 20px rgba(0,0,0,.18);
-  }
-  .toTop[data-show="true"]{display:inline-flex}
-  @media (prefers-color-scheme: light){
-    .toTop{box-shadow:0 6px 20px rgba(20,40,32,.18)}
-  }
-
-  @media (min-width:720px){
-    .wrap{padding:0 20px}
-    h1{font-size:30px}
-    .sub{font-size:16px}
-    .rail{margin:0;padding-left:0;padding-right:0}
-    .tabs{grid-template-columns:repeat(4, minmax(0,170px));gap:10px}
-    .tab{min-height:52px;flex-direction:row;gap:6px;font-size:15px}
-    .tab .n{font-size:13px}
-  }
+/* ───────── 넓은 화면 ───────── */
+@media (min-width:620px){
+  .heroIn{padding:34px 28px 28px}
+  .hero h1{font-size:38px}
+  .hero h1 .thin{font-size:21px}
+  .cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vidList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .areas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="top">
-    <h1>🗺️ 강진 투어 네비게이션</h1>
-    <p class="sub">강진 전역 관광지 · 맛집 · 숙박 <b>48곳</b></p>
-
-    <div class="searchWrap">
-      <button class="searchOpen" id="searchOpen" type="button" aria-expanded="false" aria-controls="searchField">
-        <span aria-hidden="true">🔍</span> 장소·메뉴 검색
-      </button>
-      <div class="searchField" id="searchField" hidden>
-        <span class="mag" aria-hidden="true">🔍</span>
-        <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search"
-               placeholder="장소 이름이나 메뉴 (예: 회춘탕)" aria-label="장소·메뉴 검색">
-        <button class="searchClear" id="searchClear" type="button" aria-label="검색어 지우기">✕</button>
+  <!-- ═══════════ 첫 화면: 허브 ═══════════ -->
+  <section id="home">
+    <header class="hero">
+      <div class="heroIn">
+        <p class="eyebrow">전남 강진</p>
+        <h1>강진 투어 네비게이션<span class="thin">11개 읍·면, 한자리에서</span></h1>
+        <div class="heroRule"></div>
+        <p class="lead">관광지 · 맛집·카페 · 숙박 <b>79곳</b>을 골라 보세요. 주소·운영시간·전화와 함께 네이버 지도·카카오맵으로 바로 넘어갑니다.</p>
+        <label class="searchBox">
+          <span class="ic" aria-hidden="true">⌕</span>
+          <input id="qHome" type="search" autocomplete="off" placeholder="장소·메뉴·읍면 검색 (다산초당, 회춘탕, 마량)">
+        </label>
+        <div class="heroMeta">
+          <span><i style="background:#8FD6BC"></i>관광지 29</span>
+          <span><i style="background:#E9A472"></i>맛집·카페 31</span>
+          <span><i style="background:#A8C2E6"></i>숙박 19</span>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <nav class="tabs" id="catTabs" aria-label="분류">
-      <button class="tab" type="button" data-cat="전체" aria-selected="true">전체 <span class="n">48</span></button>
-      <button class="tab" type="button" data-cat="관광지" aria-selected="false">관광지 <span class="n">15</span></button>
-      <button class="tab" type="button" data-cat="맛집·카페" aria-selected="false">맛집·카페 <span class="n">19</span></button>
-      <button class="tab" type="button" data-cat="숙박" aria-selected="false">숙박 <span class="n">14</span></button>
-    </nav>
+    <section class="sec">
+      <div class="secHead"><h2>무엇을 찾으세요?</h2></div>
+      <div class="cats" id="cats">
+        <button class="cat att" type="button" data-go="cat" data-key="관광지">
+          <span class="em" aria-hidden="true">🏛️</span>
+          <span><span class="nm">관광지</span><br><span class="ct"><b>29</b>곳</span></span>
+        </button>
+        <button class="cat food" type="button" data-go="cat" data-key="맛집·카페">
+          <span class="em" aria-hidden="true">🍽️</span>
+          <span><span class="nm">맛집·카페</span><br><span class="ct"><b>31</b>곳</span></span>
+        </button>
+        <button class="cat stay" type="button" data-go="cat" data-key="숙박">
+          <span class="em" aria-hidden="true">🏡</span>
+          <span><span class="nm">숙박</span><br><span class="ct"><b>19</b>곳</span></span>
+        </button>
+        <button class="cat fav" type="button" data-go="fav">
+          <span class="em" aria-hidden="true">★</span>
+          <span><span class="nm">내 코스</span><br><span class="ct">담은 곳 <b id="favCntHome">0</b>곳</span></span>
+        </button>
+      </div>
+    </section>
 
-    <div class="rail areas" id="areaChips" aria-label="읍·면">
-      <button class="chip" type="button" data-area="전체" aria-pressed="true">전체</button>
-      <button class="chip" type="button" data-area="강진읍" aria-pressed="false">강진읍</button>
-      <button class="chip" type="button" data-area="도암면" aria-pressed="false">도암면</button>
-      <button class="chip" type="button" data-area="병영면" aria-pressed="false">병영면</button>
-      <button class="chip" type="button" data-area="대구면" aria-pressed="false">대구면</button>
-      <button class="chip" type="button" data-area="성전면" aria-pressed="false">성전면</button>
-      <button class="chip" type="button" data-area="군동면" aria-pressed="false">군동면</button>
-    </div>
-
-    <div class="bar">
-      <button class="favToggle" id="favToggle" type="button" aria-pressed="false">
-        <span class="star" aria-hidden="true">★</span> 내 코스만 보기
-        <span class="cnt" id="favCnt">0</span>
+    <section class="sec">
+      <div class="secHead"><h2>11개 읍·면 한눈에</h2><span class="aside">누르면 그 면의 장소만</span></div>
+      <div class="areas" id="areas"></div>
+      <button class="allList" type="button" data-go="all">
+        <span aria-hidden="true">☰</span> 전체 79곳 한 번에 보기
       </button>
-      <span class="count" id="count" aria-live="polite">48곳</span>
+    </section>
+
+    <section class="sec">
+      <div class="secHead"><h2>🎬 김형채의 강진 유튜브</h2><span class="aside" id="vidCount"></span></div>
+      <p class="hint">강진·남도 이야기를 담은 자작곡과 영상입니다. 누르면 유튜브에서 열립니다.</p>
+      <div class="vidList" id="vids"></div>
+      <button class="moreBtn" id="moreVids" type="button">강진 영상 모두 보기</button>
+      <a class="channel" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/" target="_blank" rel="noopener">
+        <span class="yt" aria-hidden="true">▶</span> 김형채 유튜브 채널 전체 보기
+      </a>
+    </section>
+
+    <footer>
+      <b>강진 투어 네비게이션</b> · 전남 강진 11개 읍·면 79곳<br>
+      자료는 2026년 12월 18일 확인한 값입니다. 운영시간·요금은 바뀔 수 있으니 전화로 한 번 더 확인하세요.<br>
+      운영시간·가격이 비어 있는 곳은 확인하지 못한 곳입니다(추측해서 적지 않았습니다).
+    </footer>
+  </section>
+
+  <!-- ═══════════ 둘째 화면: 목록 ═══════════ -->
+  <section id="list" hidden>
+    <div class="bar">
+      <button class="back" id="back" type="button"><span aria-hidden="true">←</span> 전체 보기</button>
+      <label class="barSearch">
+        <span class="ic" aria-hidden="true">⌕</span>
+        <input id="qList" type="search" autocomplete="off" placeholder="이 안에서 찾기">
+      </label>
     </div>
-  </header>
-
-  <main>
-    <div class="list" id="list"></div>
-    <div class="empty" id="empty" hidden>
-      <p id="emptyMsg">조건에 맞는 곳이 없습니다.</p>
-      <button class="again" id="resetBtn" type="button">전체 보기</button>
+    <div class="listHead">
+      <h2 id="listTitle">강진 전체</h2>
+      <p id="listSub"></p>
     </div>
-  </main>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cards"></div>
+  </section>
 
-  <a class="channel" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/" target="_blank" rel="noopener">
-    <span class="em" aria-hidden="true">🎬</span> 김형채 유튜브 채널(564편) 보러 가기
-  </a>
-
-  <p class="foot">
-    2026년 12월 18일 조사 기준입니다. 운영시간·요금·전화번호는 바뀔 수 있으니 <b>방문 전에 전화로 확인</b>하시길 권합니다.
-    지도 버튼은 네이버 지도·카카오맵 앱으로 이어집니다. <b>★ 담기</b>는 이 기기에 저장되어 다음에 열어도 그대로 남습니다.
-  </p>
 </div>
 
-<button class="toTop" id="toTop" type="button" aria-label="맨 위로">▲</button>
-
 <script>
-const PLACES = [{"id":"att-01","name":"다산초당","category":"관광지","area":"도암면","summary":"다산 정약용이 1808~1818년 머물며 제자를 가르치고 『목민심서』 등을 지은 사적 제107호. 백련사로 이어지는 800m 오솔길(약 30분)이 유명. 입장료·주차 무료.","address":"전남광주통합특별시 강진군 도암면 다산초당길 68-35","lat":34.5807627,"lng":126.745059,"phone":"061-430-3911","phone_link":"tel:061-430-3911","naver_search_query":"다산초당 강진","kakao_place_id":"17434112","kakao_url":"https://place.map.kakao.com/17434112","google_place_id":"ChIJhaGKpyVXcjURnMFu5XGoM_o","google_url":"https://maps.google.com/?cid=18028938940428239260&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/culture/attractions/twelve_scenery/dasanchodang","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료 안내)","reservation":null,"notes":"10명 이상 단체 해설은 방문 10일 전 신청(061-430-3349). 백련사 쪽 주차장과 오솔길로 연결."},{"id":"att-02","name":"백련사","category":"관광지","area":"도암면","summary":"고려 백련결사로 이름난 만덕산 사찰. 보물 대웅보전, 천연기념물 동백나무 숲, 다산초당 오솔길. 입장료·주차 무료(09:00~18:00).","address":"전남광주통합특별시 강진군 도암면 백련사길 145","lat":34.5879213,"lng":126.7482112,"phone":"061-432-0837","phone_link":"tel:061-432-0837","naver_search_query":"백련사 강진","kakao_place_id":"7885341","kakao_url":"https://place.map.kakao.com/7885341","google_place_id":"ChIJA7rDDC1XcjURnsshmWkuFaU","google_url":"https://maps.google.com/?cid=11895465021844605854&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.baekryunsa.net/","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"동백꽃은 11월 말~3월 말 절정. 2025년 '강진 만덕산 백련사와 다산초당 일원' 명승 지정."},{"id":"att-03","name":"영랑생가","category":"관광지","area":"강진읍","summary":"시인 김영랑이 태어나 45년간 살던 집(중요민속문화재 제252호). 바로 옆 시문학파기념관과 함께 둘러보기 좋고 입장료·주차 무료.","address":"전남광주통합특별시 강진군 강진읍 영랑생가길 15","lat":34.642267,"lng":126.7653151,"phone":"061-430-3377","phone_link":"tel:061-430-3377","naver_search_query":"영랑생가 강진","kakao_place_id":"8007169","kakao_url":"https://place.map.kakao.com/8007169","google_place_id":"ChIJrU4wpRRQcjURxUi5HhtctM4","google_url":"https://maps.google.com/?cid=14894631139170404549&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.or.kr/prog/trspt/gctf/sub01_01/view.do?trsptNo=22","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"안내 전화는 061-430-3185(강진문화원)로도 안내됨."},{"id":"att-04","name":"사의재","category":"관광지","area":"강진읍","summary":"정약용이 강진 유배 첫 4년을 묵은 집. 전통 의상·놀이·다도 체험과 저잣거리, 옆에 사의재 한옥체험관. 입장료 무료(09:00~18:00).","address":"전남광주통합특별시 강진군 강진읍 사의재길 27","lat":34.6441122,"lng":126.7705061,"phone":"061-433-3223","phone_link":"tel:061-433-3223","naver_search_query":"사의재 강진","kakao_place_id":"13133833","kakao_url":"https://place.map.kakao.com/13133833","google_place_id":"ChIJPWIpHRJQcjURGblXWtVy1QM","google_url":"https://maps.google.com/?cid=276253212822452505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.or.kr/prog/trspt/gctf/sub01_01/view.do?trsptNo=25","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"사의재 저잣거리(탐진로 155)와 차 체험관 있음."},{"id":"att-05","name":"가우도 (청자타워·출렁다리)","category":"관광지","area":"도암면","summary":"강진만의 유일한 유인도. 저두·망호 출렁다리로 걸어 들어가 2.5km 해안 탐방로를 돌고 청자타워 전망대·모노레일·짚트랙을 즐긴다. 섬 입장·주차 무료, 모노레일 왕복 성인 3,000원.","address":"전남광주통합특별시 강진군 도암면 가우도길 49-9 (청자타워)","lat":34.5344,"lng":126.7825807,"phone":"061-430-3312","phone_link":"tel:061-430-3312","naver_search_query":"가우도 강진","kakao_place_id":"1468320718","kakao_url":"https://place.map.kakao.com/1468320718","google_place_id":"ChIJX_VlZ6tZcjURr9NOrbksgDo","google_url":"https://maps.google.com/?cid=4215418427206980527&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/culture","hours":"섬·출렁다리 상시 개방(연중무휴, 기상 악화 시 통제) / 모노레일 4~8월 09:00~18:00, 3·9월 09:00~17:00, 10~2월 09:00~16:30 (12:00~13:00 미운행)","fee":"섬 입장·주차 무료 / 모노레일 왕복 어른 3,000원·청소년(군인·어린이) 1,500원·강진군민 2,000원 / 짚트랙 일반 25,000원(청소년·65세 이상 17,000원)","price":null,"parking":"가능(저두·망호 주차장 무료)","reservation":null,"notes":"모노레일 문의 061-433-8856, 짚트랙 061-433-9500(청자타워 출발 약 1km)."},{"id":"att-06","name":"강진만생태공원","category":"관광지","area":"강진읍","summary":"20만 평 갈대숲과 갯벌을 가로지르는 4.16km 생태탐방로 데크길. 남포호 전망대·탐조대·철새 관찰 명소. 입장료·주차 무료.","address":"전남광주통합특별시 강진군 강진읍 생태공원길 47","lat":34.6195195,"lng":126.7725627,"phone":"061-430-3552","phone_link":"tel:061-430-3552","naver_search_query":"강진만생태공원","kakao_place_id":"326197550","kakao_url":"https://place.map.kakao.com/326197550","google_place_id":"ChIJh0KirX1QcjUR5W2hSLg5oGk","google_url":"https://maps.google.com/?cid=7611146833911442917&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/gangjinbay","hours":"09:00~18:00(입장마감 17:30) 안내 / 공공데이터에는 '상시 개방'으로 등록 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(태양광주차장)","reservation":null,"notes":"만조 때는 낮게 설치된 데크 구간이 침수되어 이용이 제한될 수 있음. 관리사무실 061-430-3554."},{"id":"att-07","name":"한국민화뮤지엄","category":"관광지","area":"대구면","summary":"민화 유물 5,000여 점을 순환 전시하는 민화 전문 박물관(영월 조선민화박물관 자매관). 해설 무료(1명이어도 진행), 민화·4D 체험. 성인 6,000원, 만 65세 이상·강진군민 50% 할인.","address":"전남광주통합특별시 강진군 대구면 청자촌길 61-5","lat":34.5086801,"lng":126.8041087,"phone":"061-433-9770","phone_link":"tel:061-433-9770","naver_search_query":"한국민화뮤지엄 강진","kakao_place_id":"26622205","kakao_url":"https://place.map.kakao.com/26622205","google_place_id":"ChIJL4TqPxRYcjURssnK8mentlA","google_url":"https://maps.google.com/?cid=5816020033692420530&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://minhwamuseum.com/","hours":"화~일 09:30~18:00 (입장마감 17:30) / 월 휴관(월요일이 공휴일이면 개관)","fee":"성인 6,000원·초중고 학생 5,000원·유치원 4,000원 / 만 65세 이상·강진군민 50% 할인 / 패키지 14,000~23,000원","price":null,"parking":"가능(무료)","reservation":null,"notes":"20명 이상 단체 5,000원. 도슨트 해설 관람료에 포함."},{"id":"att-08","name":"고려청자박물관","category":"관광지","area":"대구면","summary":"고려청자 발생·발전·쇠퇴를 한눈에 보는 청자 전문 박물관. 사당리 가마터 옆, 청자 빚기 체험장과 디지털박물관(무료)이 나란히 있다. 성인 2,000원, 주차 무료, 월 휴관.","address":"전남광주통합특별시 강진군 대구면 청자촌길 33","lat":34.5086713,"lng":126.8008549,"phone":"061-430-3755","phone_link":"tel:061-430-3755","naver_search_query":"고려청자박물관 강진","kakao_place_id":"23943231","kakao_url":"https://place.map.kakao.com/23943231","google_place_id":"ChIJ_Y19mRNYcjURSxMv4-Y-0t4","google_url":"https://maps.google.com/?cid=16055964782904152907&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.celadon.go.kr/","hours":"09:00~18:00 (입장마감 17:30) / 월 휴관(공휴일이면 다음 첫 평일) / 디지털박물관 10:00~17:00","fee":"성인(19~64세) 2,000원·청소년/군인 1,500원·어린이 1,000원 (요금표상 65세 이상은 유료 대상 아님) / 디지털박물관 무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"디지털박물관·체험장·판매장은 12:00~13:00 준비시간. 체험장 문의 061-430-3735."},{"id":"att-09","name":"무위사","category":"관광지","area":"성전면","summary":"월출산 남쪽 자락의 고찰. 국보 극락보전과 아미타여래삼존벽화가 유명(2026년 '월출산 일원' 명승 지정). 09:00~18:00, 주차 가능.","address":"전남광주통합특별시 강진군 성전면 무위사로 308","lat":34.7384189,"lng":126.6868666,"phone":"061-432-4974","phone_link":"tel:061-432-4974","naver_search_query":"무위사 강진","kakao_place_id":"8343210","kakao_url":"https://place.map.kakao.com/8343210","google_place_id":"ChIJW0297yRMcjURZga7BibcrJU","google_url":"https://maps.google.com/?cid=10785237263525283430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://muwisa.or.kr/","hours":"09:00~18:00 (연중무휴)","fee":"공식 안내에서 확인되지 않음(사찰 문의)","price":null,"parking":"가능","reservation":null,"notes":"극락보전 해체 수리 계획 보도가 있어 방문 전 법당·벽화 관람 가능 여부 확인 권장."},{"id":"att-10","name":"전라병영성","category":"관광지","area":"병영면","summary":"조선시대 호남 최대 군사도시 병영의 성곽(사적 제397호). 4월 병영성축제가 열리고, 성 아래 병영 불고기 거리와 하멜기념관이 함께 있다. 상시 개방·무료.","address":"전남광주통합특별시 강진군 병영면 병영성로 175","lat":34.7200678,"lng":126.8170146,"phone":"061-430-3312","phone_link":"tel:061-430-3312","naver_search_query":"전라병영성 강진","kakao_place_id":"8533931","kakao_url":"https://place.map.kakao.com/8533931","google_place_id":"ChIJcYKfXHhGcjURaGKhtIGHnlo","google_url":"https://maps.google.com/?cid=6529805500884804200&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/culture/attractions/twelve_scenery/jeonlla_castle","hours":"상시 개방 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"병영오일장·병영 불고기 식당가가 바로 아래에 있음."},{"id":"att-11","name":"하멜기념관","category":"관광지","area":"병영면","summary":"『하멜 표류기』의 저자 헨드릭 하멜과 네덜란드 호르큼시 교류를 기리는 기념관. 전라병영성 바로 옆, 무료. 11~2월은 17시 마감.","address":"전남광주통합특별시 강진군 병영면 병영성로 180","lat":34.7195201,"lng":126.8185082,"phone":"061-430-3318","phone_link":"tel:061-430-3318","naver_search_query":"하멜기념관 강진","kakao_place_id":"11834558","kakao_url":"https://place.map.kakao.com/11834558","google_place_id":"ChIJOyI9v3hGcjURSpv40IwKCMM","google_url":"https://maps.google.com/?cid=14053494237127285578&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"09:00~18:00 (3~10월) / 09:00~17:00 (11~2월) / 월 휴무(공공데이터 기준)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"전화는 061-430-3366(강진군 문화관광 안내)으로도 안내됨."},{"id":"att-12","name":"남미륵사","category":"관광지","area":"군동면","summary":"높이 36m 동양 최대 황동 아미타대불이 있는 사찰. 봄이면 천만 그루 철쭉이 절 전체를 물들인다. 무료·주차 무료.","address":"전남광주통합특별시 강진군 군동면 풍동1길 24-13","lat":34.6531306,"lng":126.8554626,"phone":"061-433-6460","phone_link":"tel:061-433-6460","naver_search_query":"남미륵사 강진","kakao_place_id":"8224646","kakao_url":"https://place.map.kakao.com/8224646","google_place_id":"ChIJ-QGYtpBEcjURv6gmjrHAdMI","google_url":"https://maps.google.com/?cid=14012036209483098303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://nmireuksa.or.kr/","hours":"08:30~16:30 (강진문화관광재단 안내) / 구글 지도 08:00~17:00 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"강진군 관광안내 지도에는 주소가 '풍동1길 6'으로도 표기. 지도 검색은 '남미륵사'로."},{"id":"att-13","name":"백운동원림","category":"관광지","area":"성전면","summary":"조선 중기 선비 이담로가 조영한 별서정원. 다산 정약용이 『백운첩』에 담은 월출산과 계곡 풍경. 무료.","address":"전남광주통합특별시 강진군 성전면 월하안운길 100-63","lat":34.7420339,"lng":126.6998751,"phone":"061-434-9942","phone_link":"tel:061-434-9942","naver_search_query":"백운동원림 강진","kakao_place_id":"27224691","kakao_url":"https://place.map.kakao.com/27224691","google_place_id":"ChIJB4Dfv6FOcjURSUby1LCcbeM","google_url":"https://maps.google.com/?cid=16387926902371927625&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/culture/attractions/twelve_scenery/baekundong_garden","hours":"상시 개방(강진군 안내) / 한국관광공사 안내에는 매주 월요일 쉼 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(월출산다원·안운 주차장)","reservation":null,"notes":"문의 061-430-3349(강진군 문화관광과)로도 안내됨."},{"id":"att-14","name":"월출산국립공원 경포대탐방지원센터","category":"관광지","area":"성전면","summary":"월출산 국립공원 강진 구간의 탐방 입구. 맑은 계곡과 경포대, 천황봉으로 이어지는 등산로. 하절기 04:00~15:00·동절기 05:00~14:00 입산.","address":"전남광주통합특별시 강진군 성전면 백운로 148-4","lat":34.7456903,"lng":126.7092897,"phone":"061-432-7921","phone_link":"tel:061-432-7921","naver_search_query":"월출산국립공원 경포대 강진","kakao_place_id":"21025462","kakao_url":"https://place.map.kakao.com/21025462","google_place_id":null,"google_url":null,"website":"http://wolchul.knps.or.kr","hours":"하절기(4~10월) 04:00~15:00 / 동절기(11~3월) 05:00~14:00","fee":"무료","price":null,"parking":"가능","reservation":null,"notes":"정상 가는 길에는 화장실이 없다는 안내가 있음. 탐방로는 기상·계절에 따라 통제될 수 있음."},{"id":"att-15","name":"다산박물관","category":"관광지","area":"도암면","summary":"다산 정약용의 생애와 사상을 다룬 박물관. 다산초당 입구 쪽에 있어 함께 둘러보기 좋다. 성인 2,000원, 만 65세 이상·강진군민 무료, 월 휴관.","address":"전남광주통합특별시 강진군 도암면 다산로 766-20","lat":34.5763267,"lng":126.7498548,"phone":"061-430-3870","phone_link":"tel:061-430-3870","naver_search_query":"다산박물관 강진","kakao_place_id":"8214107","kakao_url":"https://place.map.kakao.com/8214107","google_place_id":"ChIJu3KeZt3-HxURNpFPi2AFJ3s","google_url":"https://maps.google.com/?cid=8874067502969098550&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://dasan.gangjin.go.kr/","hours":"09:00~18:00 (입장마감 17:30) / 월 휴관(공휴일이면 다음 첫 평일)","fee":"성인 2,000원·청소년/군인 1,000원·어린이 500원 / 만 65세 이상·강진군민 무료(증빙 지참)","price":null,"parking":"가능(무료)","reservation":null,"notes":"문의 061-430-3912로도 안내됨."},{"id":"food-01","name":"하나로식당","category":"맛집·카페","area":"강진읍","summary":"강진 향토 보양식 '회춘탕' 전문점. 문어·전복·닭 한 마리에 12가지 한약재 육수, 마무리 녹두죽. 4시간 이상 조리라 예약 필수(4인 10만~13만 원).","address":"전남광주통합특별시 강진군 강진읍 보은로3길 29","lat":34.6398795,"lng":126.7711863,"phone":"061-434-0078","phone_link":"tel:061-434-0078","naver_search_query":"하나로식당 강진","kakao_place_id":"12511307","kakao_url":"https://place.map.kakao.com/12511307","google_place_id":"ChIJhU8MnxJQcjURR9En79wQ6jM","google_url":"https://maps.google.com/?cid=3740820981575831879&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"07:00~21:00 (다이닝코드 기준, 요일별 09:00 시작 안내도 있음)","fee":null,"price":"회춘탕 중 100,000원·대 120,000원(4인 기준), 촌닭 50,000원, 갈치찜 50,000원","parking":null,"reservation":"회춘탕은 4시간 이상 조리 → 미리 예약(오리/촌닭 선택)","notes":null},{"id":"food-02","name":"거목촌식당","category":"맛집·카페","area":"강진읍","summary":"현지인이 치는 회춘탕(해신탕) 맛집. 1시간 전 예약하면 살아있는 전복·문어·토종닭을 끓여 내준다. 한우불백·삼겹살도 가능.","address":"전남광주통합특별시 강진군 강진읍 서성안길 4","lat":34.6391278,"lng":126.7674573,"phone":"061-434-2106","phone_link":"tel:061-434-2106","naver_search_query":"거목촌식당 강진","kakao_place_id":"2018849503","kakao_url":"https://place.map.kakao.com/2018849503","google_place_id":"ChIJyT4i3GxQcjURauzlP7HkCak","google_url":"https://maps.google.com/?cid=12180518117132594282&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~21:00 (구글 지도 기준 / 식신은 10:00 시작)","fee":null,"price":"회춘탕 130,000원, 한우불백 16,000원, 삼겹살(200g) 15,000원","parking":null,"reservation":"회춘탕은 1시간 전 예약","notes":null},{"id":"food-03","name":"으뜸식당","category":"맛집·카페","area":"강진읍","summary":"강진군이 전파한 회춘탕 레시피로 끓이는 집. 12가지 약재와 문어·전복·토종닭을 넣고 소금을 넣지 않는다. 4인 11만 원대.","address":"전남광주통합특별시 강진군 강진읍 오감길 2","lat":34.6391369,"lng":126.7732497,"phone":"061-432-2011","phone_link":"tel:061-432-2011","naver_search_query":"으뜸식당 강진","kakao_place_id":"555715801","kakao_url":"https://place.map.kakao.com/555715801","google_place_id":"ChIJ69xvWA1QcjURoiphL-Ij-yQ","google_url":"https://maps.google.com/?cid=2664763058884258466&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~21:00 (구글 지도 기준)","fee":null,"price":"회춘탕 4인 기준 약 110,000원(2018년 중앙일보 기사)","parking":null,"reservation":"회춘탕은 예약 권장","notes":null},{"id":"food-04","name":"강진만갯벌탕","category":"맛집·카페","area":"강진읍","summary":"짱뚱어 장인이 직접 잡은 짱뚱어를 통째로 갈아 시래기·된장에 끓인 짱뚱어탕 전문점(30년 운영). 전골·튀김도 있고 해장으로 인기.","address":"전남광주통합특별시 강진군 강진읍 동성로 16","lat":34.6402754,"lng":126.7746852,"phone":"061-434-8288","phone_link":"tel:061-434-8288","naver_search_query":"강진만갯벌탕","kakao_place_id":"26622534","kakao_url":"https://place.map.kakao.com/26622534","google_place_id":"ChIJeXwFWAxQcjUR0ky0OpetyK4","google_url":"https://maps.google.com/?cid=12594507222978153682&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"food-05","name":"청자골종가집","category":"맛집·카페","area":"군동면","summary":"100년 넘은 한옥에서 내는 강진 최고급 남도 한정식. 30~40첩에 청자 그릇, 홍어삼합·보리굴비. 4인 고배상 16만 원대, 예약 권장.","address":"전남광주통합특별시 강진군 군동면 종합운동장길 106-11","lat":34.6470646,"lng":126.7839144,"phone":"061-433-1100","phone_link":"tel:061-433-1100","naver_search_query":"청자골종가집 강진","kakao_place_id":"9455368","kakao_url":"https://place.map.kakao.com/9455368","google_place_id":"ChIJd7--salacjURQGfUtVFJI5o","google_url":"https://maps.google.com/?cid=11106801721317549888&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:30~20:30 (브레이크 15:00~17:00), 연중무휴","fee":null,"price":"고배상 4인 163,000원·2인 109,000원, 특고배상 4인 203,000원(AutoReserve 등록 기준)","parking":null,"reservation":"전화 예약 0507-1355-1100 안내(블로그). 강진사랑상품권(착페이) 결제 시 12% 할인","notes":null},{"id":"food-06","name":"예향","category":"맛집·카페","area":"강진읍","summary":"1930년 '호남관'에서 이어온 4대째 한정식집. 예정식·향정식·수라상 3코스(4인 14만~18만 원), 20첩 이상 반상. 강진산 재료 고집.","address":"전남광주통합특별시 강진군 강진읍 보은로3길 11-1","lat":34.6384326,"lng":126.7721054,"phone":"061-433-5777","phone_link":"tel:061-433-5777","naver_search_query":"예향 강진 한정식","kakao_place_id":"16809537","kakao_url":"https://place.map.kakao.com/16809537","google_place_id":"ChIJo3ONLA1QcjURrBlO642qzsM","google_url":"https://maps.google.com/?cid=14109402209113217452&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://yehyang.modoo.at/","hours":"확인 불가(예약 문의)","fee":null,"price":"예정식 140,000원·향정식 160,000원·수라상 180,000원 (4인 기준, 2023년 기사)","parking":null,"reservation":"주말·연휴 예약 권장","notes":null},{"id":"food-07","name":"다강한정식","category":"맛집·카페","area":"강진읍","summary":"강진읍 대표 한정식 중 한 곳(구글 평점 4.2, 평가 500건 이상). 2인 코스 8만 원부터 있고 월요일 휴무. 읍내 중심가라 접근이 좋다.","address":"전남광주통합특별시 강진군 강진읍 중앙로 193","lat":34.6420459,"lng":126.7771945,"phone":"061-433-3737","phone_link":"tel:061-433-3737","naver_search_query":"다강한정식 강진","kakao_place_id":"1274842879","kakao_url":"https://place.map.kakao.com/1274842879","google_place_id":"ChIJq8pg6RJQcjURBbsN8kw_5oM","google_url":"https://maps.google.com/?cid=9504353663323060997&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"화~토 11:30~20:30 / 일 11:30~20:00, 월 휴무 (브레이크 15:00~17:30)","fee":null,"price":"다강정 삼품 120,000원·이품 140,000원·일품 180,000원(4인), 다강 2인 80,000원","parking":null,"reservation":"예약 가능(AutoReserve 등록)","notes":null},{"id":"food-08","name":"석천한정식","category":"맛집·카페","area":"강진읍","summary":"예약제로 운영되는 강진읍 한정식집. 10:00~21:30 매일 운영하며 남도 한정식 코스를 낸다. 영랑생가·강진터미널에서 가깝다.","address":"전남광주통합특별시 강진군 강진읍 영랑로 7","lat":34.6366907,"lng":126.7695646,"phone":"061-434-0445","phone_link":"tel:061-434-0445","naver_search_query":"석천한정식 강진","kakao_place_id":"67786780","kakao_url":"https://place.map.kakao.com/67786780","google_place_id":"ChIJTzA58ytRcjUR7m1ZSyQ6xQY","google_url":"https://maps.google.com/?cid=487860062196952558&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"매일 10:00~21:30","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 061-434-0445 / 010-2944-8875","notes":null},{"id":"food-09","name":"해태식당","category":"맛집·카페","area":"강진읍","summary":"유홍준 『나의 문화유산 답사기』에 소개된 강진 한정식 노포. 서성안길 골목 안에 있어 전화 확인 후 방문 권장.","address":"전남광주통합특별시 강진군 강진읍 서성안길 6","lat":34.6391427,"lng":126.7672402,"phone":"061-434-2486","phone_link":"tel:061-434-2486","naver_search_query":"해태식당 강진","kakao_place_id":"8144750","kakao_url":"https://place.map.kakao.com/8144750","google_place_id":"ChIJZd0g62xQcjURbdGB8OYWels","google_url":"https://maps.google.com/?cid=6591606185743470957&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"food-10","name":"수인관","category":"맛집·카페","area":"병영면","summary":"60년 넘은 병영 돼지불고기 원조집. 연탄불에 구운 양념 돼지불고기 백반 한 가지 메뉴(2인 36,000원~), 반찬 20여 가지. 예약 필수.","address":"전남광주통합특별시 강진군 병영면 병영성로 107-10","lat":34.7142643,"lng":126.8156433,"phone":"061-432-1027","phone_link":"tel:061-432-1027","naver_search_query":"수인관 강진 병영","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJ4bdLytBFcjURuWvfos6BSx8","google_url":"https://maps.google.com/?cid=2255038762924862393&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~20:00 (라스트오더 18:30)","fee":null,"price":"꿀밥 연탄불고기 백반 2인 36,000원·3인 45,000원·4인 60,000원, 1인 추가 15,000원","parking":null,"reservation":"예약 가능(3월부터는 예약 없이 먹기 어렵다는 안내). 병영시장 주차장 이용","notes":null},{"id":"food-11","name":"설성식당","category":"맛집·카페","area":"병영면","summary":"병영 불고기 양대 산맥으로 외지에 먼저 알려진 연탄불고기집. 2인상 26,000원, 홍어·조기 곁들임, 넓은 주차장.","address":"전남광주통합특별시 강진군 병영면 병영성로 92","lat":34.7128182,"lng":126.8168286,"phone":"061-433-1282","phone_link":"tel:061-433-1282","naver_search_query":"설성식당 강진 병영","kakao_place_id":"7943988","kakao_url":"https://place.map.kakao.com/7943988","google_place_id":"ChIJDSUSINFFcjURF9k8vBF9WsM","google_url":"https://maps.google.com/?cid=14076701100425926935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~19:00 (브레이크 15:00~17:00), 월 휴무","fee":null,"price":"기본상 2인 26,000원, 1인 추가 13,000원","parking":null,"reservation":"성수기 번호표 대기","notes":null},{"id":"food-12","name":"병영연탄불고기식당","category":"맛집·카페","area":"병영면","summary":"즉석 가마솥밥과 연탄불고기 한판을 함께 내는 병영 불고기집. 2인 식사 3만 원대, 주차 편리, 목요일 휴무.","address":"전남광주통합특별시 강진군 병영면 병영성로 87","lat":34.7125183,"lng":126.8163839,"phone":"061-434-3335","phone_link":"tel:061-434-3335","naver_search_query":"병영연탄불고기식당","kakao_place_id":"1282476355","kakao_url":"https://place.map.kakao.com/1282476355","google_place_id":"ChIJJ1tX-tBFcjUR3Kng55m4nQA","google_url":"https://maps.google.com/?cid=44394542503340508&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"10:30~19:00 (브레이크 14:30~16:00), 목 휴무","fee":null,"price":"2인 약 30,000원(후기 기준)","parking":null,"reservation":"현장 문의","notes":null},{"id":"food-13","name":"배진강","category":"맛집·카페","area":"병영면","summary":"연탄불 초벌구이 돼지불고기를 식탁 불판에 파채와 함께 다시 구워 먹는 이색 병영 불고기집. 병영 5일시장 안.","address":"전남광주통합특별시 강진군 병영면 남삼인길 6 (공공데이터에는 병영성로 107-12로 표기)","lat":34.7135665,"lng":126.8157091,"phone":"010-8931-1063","phone_link":"tel:010-8931-1063","naver_search_query":"배진강 강진 병영","kakao_place_id":"292664099","kakao_url":"https://place.map.kakao.com/292664099","google_place_id":"ChIJwQwuY9BFcjURGnumiV19B5E","google_url":"https://maps.google.com/?cid=10450459301031344922&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"food-14","name":"병영서가네","category":"맛집·카페","area":"병영면","summary":"평가 350건이 넘는 병영 연탄불고기 백반집. 11:00~20:00, 화요일 휴무. 든든한 한 상 차림.","address":"전남광주통합특별시 강진군 병영면 병영성로 73","lat":34.7111585,"lng":126.8160944,"phone":"061-434-0892","phone_link":"tel:061-434-0892","naver_search_query":"병영서가네","kakao_place_id":"798540773","kakao_url":"https://place.map.kakao.com/798540773","google_place_id":"ChIJ0xeURdBFcjURXryLVypJxv4","google_url":"https://maps.google.com/?cid=18358441377228635230&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~20:00, 화요일 휴무 (구글 지도 기준)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"food-15","name":"가우커피","category":"맛집·카페","area":"대구면","summary":"가우도 저두 출렁다리 입구 근처 카페. 통창으로 가우도와 들판이 보이고 쑥쿠키·가우라떼·생강차가 인기. 주차 넉넉.","address":"전남광주통합특별시 강진군 대구면 중저길 2","lat":34.5361313,"lng":126.7937787,"phone":"0507-1433-2117","phone_link":"tel:0507-1433-2117","naver_search_query":"가우커피 강진","kakao_place_id":"1896155383","kakao_url":"https://place.map.kakao.com/1896155383","google_place_id":"ChIJ9Rn0FdD3cjURoUcU_mkhU00","google_url":"https://maps.google.com/?cid=5571833903105460129&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"월·화·목·금 08:00~18:00 / 토·일 08:30~18:00 / 매달 4째주 수요일 휴무 (2026년 블로그 기준)","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"food-16","name":"카페노을","category":"맛집·카페","area":"대구면","summary":"고바우공원 전망대 옆 3층 오션뷰 대형 베이커리카페. 통창으로 강진만 바다·노을, 직접 굽는 빵과 수제 한방차. 엘리베이터 있음.","address":"전남광주통합특별시 강진군 대구면 청자로 1606","lat":34.5128321,"lng":126.787314,"phone":"010-3647-0077","phone_link":"tel:010-3647-0077","naver_search_query":"카페노을 강진","kakao_place_id":"977308771","kakao_url":"https://place.map.kakao.com/977308771","google_place_id":"ChIJ9WbkbQBZcjURDsBXCONGToM","google_url":"https://maps.google.com/?cid=9461577808063479822&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"10:00~20:00 (라스트오더 19:00)","fee":null,"price":"아메리카노 5,500원·카페라테 6,500원대(블로그)","parking":null,"reservation":null,"notes":null},{"id":"food-17","name":"가우나루","category":"맛집·카페","area":"도암면","summary":"가우도 망호 출렁다리·모노레일 탑승장 옆 휴게 카페. 테라스에서 강진만 바다 뷰를 보며 커피·간식을 즐긴다.","address":"전남광주통합특별시 강진군 도암면 가우도길 2-87","lat":34.5338116,"lng":126.7847466,"phone":null,"phone_link":null,"naver_search_query":"가우나루 강진","kakao_place_id":"647727716","kakao_url":"https://place.map.kakao.com/647727716","google_place_id":"ChIJ-9QhTQpZcjURxAf21Ic5bBM","google_url":"https://maps.google.com/?cid=1399556839761643460&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"food-18","name":"카페 가출","category":"맛집·카페","area":"대구면","summary":"가우도 저두 출렁다리·짚트랙 착륙장 근처 카페. 바다와 출렁다리를 내려다보는 뷰가 좋다.","address":"전남광주통합특별시 강진군 대구면 중저길 15-20","lat":34.5363074,"lng":126.7902478,"phone":"061-432-3510","phone_link":"tel:061-432-3510","naver_search_query":"카페 가출 강진","kakao_place_id":"59204236","kakao_url":"https://place.map.kakao.com/59204236","google_place_id":"ChIJd28kHxRZcjURjE0zBZXVt7Q","google_url":"https://maps.google.com/?cid=13022111683579170188&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":"구글 지도 전화는 061-432-3610으로도 표기."},{"id":"food-19","name":"비취에물들다","category":"맛집·카페","area":"대구면","summary":"청자촌길 갤러리카페. 고려청자 빛깔의 그릇·소품을 보며 차와 디저트를 즐긴다. 구글 평점 4.8.","address":"전남광주통합특별시 강진군 대구면 청자촌길 20-16","lat":34.5068536,"lng":126.8012142,"phone":"010-8833-1730","phone_link":"tel:010-8833-1730","naver_search_query":"비취에물들다 강진","kakao_place_id":"1366444112","kakao_url":"https://place.map.kakao.com/1366444112","google_place_id":"ChIJPfr3flVZcjURxghT3VT9C4c","google_url":"https://maps.google.com/?cid=9731149960796375238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://instagram.com/gangjin_bop","hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"stay-01","name":"사의재 한옥체험관 (사의재한옥스테이)","category":"숙박","area":"강진읍","summary":"사의재 옆 전통한옥 체험 숙소. 강진읍 시내·영랑생가·다산초당 가기 좋은 중심 위치. 061-430-3328.","address":"전남광주통합특별시 강진군 강진읍 사의재길 31-5","lat":34.6443615,"lng":126.7702862,"phone":"061-430-3328","phone_link":"tel:061-430-3328","naver_search_query":"사의재 한옥스테이 강진","kakao_place_id":"1329775268","kakao_url":"https://place.map.kakao.com/1329775268","google_place_id":"ChIJgXkeuPNRcjURhQVWmWjqhF4","google_url":"https://maps.google.com/?cid=6810826271461082501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/sauijaehanok","hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 문의","notes":null},{"id":"stay-02","name":"다산베아채골프앤리조트","category":"숙박","area":"도암면","summary":"다산초당·가우도와 차로 7~15분, 바다 전망의 호텔형 리조트(객실 52개). 골프장·레스토랑·바비큐 운영. 체크인 15시·체크아웃 11시.","address":"전남광주통합특별시 강진군 도암면 학장용산길 103","lat":34.5449988,"lng":126.758847,"phone":"061-430-9800","phone_link":"tel:061-430-9800","naver_search_query":"다산베아채 골프앤리조트 강진","kakao_place_id":"1893430318","kakao_url":"https://place.map.kakao.com/1893430318","google_place_id":"ChIJdV_JS6BXcjURog8xK9o86eo","google_url":"https://maps.google.com/?cid=16927127582173892514&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.beachegolf.com/","hours":null,"fee":null,"price":"2인 스탠다드 트윈 150,000원~ (NOL 기준, 계절별 변동)","parking":"가능(숙소 내)","reservation":"전화 061-430-9800 / 대표 061-430-9999","notes":null},{"id":"stay-03","name":"강진달빛한옥마을 여락재","category":"숙박","area":"성전면","summary":"월출산 아래 달빛한옥마을의 한옥 민박. 누마루에서 월출산과 녹차밭이 보인다. 1박 10만 원 안팎(2인 기준).","address":"전남광주통합특별시 강진군 성전면 달빛한옥길 38","lat":34.7406568,"lng":126.7185507,"phone":"010-2633-7727","phone_link":"tel:010-2633-7727","naver_search_query":"강진 달빛한옥마을 여락재","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJtQuulqJPcjURgE-nc6sGN60","google_url":"https://maps.google.com/?cid=12481452225730137984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://talk.naver.com/profile/wcbpzn","hours":null,"fee":null,"price":"1박 10만 원 안팎(2인 기준, 한옥별 상이)","parking":"가능(마을)","reservation":"전화/온라인 문의","notes":null},{"id":"stay-04","name":"강진달빛한옥마을 보금자리민박","category":"숙박","area":"성전면","summary":"달빛한옥마을 한옥 민박. 전화번호 010-4714-1951(구글)로 안내되며 강진반값 안내에는 010-9138-1961로도 표기. 마을 공식 홈페이지에서 예약 안내.","address":"전남광주통합특별시 강진군 성전면 달빛한옥길 55 (월남3길 55)","lat":34.739834,"lng":126.717796,"phone":"010-4714-1951","phone_link":"tel:010-4714-1951","naver_search_query":"강진 달빛한옥마을 보금자리","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJPVCHWsdOcjURRNZ8urGJaHA","google_url":"https://maps.google.com/?cid=8099875326256797252&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://gangjinhanok.kr/","hours":null,"fee":null,"price":"1박 10만 원 안팎(2인 기준, 한옥별 상이)","parking":"가능(마을)","reservation":"전화/홈페이지 문의","notes":null},{"id":"stay-05","name":"초당골한옥","category":"숙박","area":"도암면","summary":"다산초당 입구 가까이의 한옥 숙소. 푸소(FUSO) 농촌체험숙박으로도 운영하며 2~6인 이용 가능.","address":"전남광주통합특별시 강진군 도암면 다산초당길 63","lat":34.5785902,"lng":126.7476508,"phone":"010-9139-3255","phone_link":"tel:010-9139-3255","naver_search_query":"초당골한옥 강진","kakao_place_id":"1448980017","kakao_url":"https://place.map.kakao.com/1448980017","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가(푸소 요금은 푸소 홈페이지 안내)","parking":"확인 불가","reservation":"전화 010-9139-3255 (푸소 예약은 이용일 2일 전까지)","notes":null},{"id":"stay-06","name":"가우도카라반펜션","category":"숙박","area":"대구면","summary":"가우도 저두 출렁다리 입구 근처 카라반 펜션. 바다 전망, 가족 단위 숙박. 공식 홈페이지에서 객실 안내.","address":"전남광주통합특별시 강진군 대구면 저두바닷길 3","lat":34.5277548,"lng":126.792061,"phone":"061-434-6633","phone_link":"tel:061-434-6633","naver_search_query":"가우도 카라반 펜션 강진","kakao_place_id":"27392094","kakao_url":"https://place.map.kakao.com/27392094","google_place_id":"ChIJnW6D6S9YcjUR_Or-WlNJypw","google_url":"https://maps.google.com/?cid=11297923237570079484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gaudopension.com/","hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 061-434-6633","notes":null},{"id":"stay-07","name":"가우도한옥펜션","category":"숙박","area":"도암면","summary":"가우도 망호 쪽 신기리 한옥 펜션. 섬 입구와 가까워 가우도 일정에 유리하다.","address":"전남광주통합특별시 강진군 도암면 신기리 58-10 (지번주소)","lat":34.5355161,"lng":126.7792766,"phone":"061-432-0407","phone_link":"tel:061-432-0407","naver_search_query":"가우도한옥펜션 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJT6x0KodXcjURzoldLJBAqsM","google_url":"https://maps.google.com/?cid=14099152571400554958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 061-432-0407","notes":null},{"id":"stay-08","name":"더원비지니스호텔","category":"숙박","area":"강진읍","summary":"2023년 문을 연 강진읍 비즈니스 호텔. 터미널 도보 1분, 영랑생가·사의재 도보 10분. 조식 12,000원, 주차 45대.","address":"전남광주통합특별시 강진군 강진읍 영랑로 17","lat":34.6373819,"lng":126.7689836,"phone":"061-434-1000","phone_link":"tel:061-434-1000","naver_search_query":"강진 더원 비즈니스 호텔","kakao_place_id":"462559845","kakao_url":"https://place.map.kakao.com/462559845","google_place_id":"ChIJhbVj4ZdRcjUR1KsTAbfgP3U","google_url":"https://maps.google.com/?cid=8448718502572043220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"2인 100,000원~ (여기어때 기준, 객실별)","parking":"가능(45대)","reservation":"전화 061-434-1000","notes":null},{"id":"stay-09","name":"프린스행복호텔","category":"숙박","area":"강진읍","summary":"강진읍 시내 보은로의 관광호텔. 시내 식당·터미널과 가깝고 공식 홈페이지에서 실시간 예약이 된다. 061-433-7300.","address":"전남광주통합특별시 강진군 강진읍 보은로 113-1","lat":34.6372187,"lng":126.7713136,"phone":"061-433-7300","phone_link":"tel:061-433-7300","naver_search_query":"프린스행복호텔 강진","kakao_place_id":"26044623","kakao_url":"https://place.map.kakao.com/26044623","google_place_id":"ChIJw1a_gnJQcjURpZHzzWQYo4M","google_url":"https://maps.google.com/?cid=9485452061403484581&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://princehappyhotel.co.kr/","hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 061-433-7300 / 홈페이지 실시간 예약","notes":null},{"id":"stay-10","name":"자연이좋은사람들","category":"숙박","area":"성전면","summary":"달빛한옥마을·백운동원림·무위사와 가까운 관광펜션(백운로). 월출산 여행 거점. 061-433-4445.","address":"전남광주통합특별시 강진군 성전면 백운로 93-9","lat":34.7403914,"lng":126.7080099,"phone":"061-433-4445","phone_link":"tel:061-433-4445","naver_search_query":"자연이좋은사람들 강진 펜션","kakao_place_id":"9413955","kakao_url":"https://place.map.kakao.com/9413955","google_place_id":"ChIJDXTW37xOcjURjpacEurw7_4","google_url":"https://maps.google.com/?cid=18370166293192808078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 061-433-4445","notes":null},{"id":"stay-11","name":"더베이펜션","category":"숙박","area":"대구면","summary":"강진만 바다를 바로 앞에 둔 대구면 해안 펜션. 고려청자박물관·청자촌과 가깝고 공식 홈페이지를 운영한다.","address":"전남광주통합특별시 강진군 대구면 청자해안길 317","lat":34.4889453,"lng":126.7925493,"phone":"010-3478-2518","phone_link":"tel:010-3478-2518","naver_search_query":"더베이펜션 강진","kakao_place_id":"1454240445","kakao_url":"https://place.map.kakao.com/1454240445","google_place_id":"ChIJ843ftPr3cjURxmCWAVbscdo","google_url":"https://maps.google.com/?cid=15740622026774569158&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.thebayps.co.kr/","hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 010-3478-2518","notes":null},{"id":"stay-12","name":"풀뿌리게스트하우스","category":"숙박","area":"성전면","summary":"백운동원림 입구 근처 월출산 자락 게스트하우스. 조용한 시골 마을 풍경이 강점.","address":"전남광주통합특별시 강진군 성전면 월하안운길 110-9","lat":34.7408535,"lng":126.6949938,"phone":null,"phone_link":null,"naver_search_query":"풀뿌리게스트하우스 강진","kakao_place_id":"1448738143","kakao_url":"https://place.map.kakao.com/1448738143","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화번호 확인 불가(현장 방문/지도 앱 문의)","notes":null},{"id":"stay-13","name":"한솔푸소체험장","category":"숙박","area":"성전면","summary":"강진 푸소(FUSO) 농촌 체험 숙박. 농가에서 하루를 함께 보내는 체험형 숙소이며 푸소 홈페이지(fuso.or.kr)에서 예약한다.","address":"전남광주통합특별시 강진군 성전면 영풍리 1116-9 (지번주소)","lat":34.7242046,"lng":126.7042093,"phone":"061-433-6053","phone_link":"tel:061-433-6053","naver_search_query":"한솔푸소체험장 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJK4ezZIZOcjURREnnRHyqWmg","google_url":"https://maps.google.com/?cid=7519509978557139268&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.fuso.or.kr/","hours":null,"fee":null,"price":"확인 불가(푸소 홈페이지 안내, 6박 1인 420,000원 예시 있음)","parking":"확인 불가","reservation":"푸소 홈페이지 예약(이용일 2일 전까지)","notes":null},{"id":"stay-14","name":"강진청자촌 오토캠핑장","category":"숙박","area":"대구면","summary":"고려청자박물관·한국민화뮤지엄 바로 옆 청자촌 오토캠핑장. 캠핑·카라반 여행객에게 편리하다. 061-434-9939.","address":"전남광주통합특별시 강진군 대구면 청자촌길 42-5","lat":34.5074847,"lng":126.8035028,"phone":"061-434-9939","phone_link":"tel:061-434-9939","naver_search_query":"강진청자촌 오토캠핑장","kakao_place_id":"2032771409","kakao_url":"https://place.map.kakao.com/2032771409","google_place_id":"ChIJ5xYxPhNYcjURXG59c0POCv8","google_url":"https://maps.google.com/?cid=18377728018534461020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"가능(캠핑장)","reservation":"전화 061-434-9939","notes":null}];
+const PLACES = [{"id":"att-03","name":"영랑생가","category":"관광지","area":"강진읍","summary":"시인 김영랑이 태어나 45년간 살던 집(중요민속문화재 제252호). 바로 옆 시문학파기념관과 함께 둘러보기 좋고 입장료·주차 무료.","address":"전남광주통합특별시 강진군 강진읍 영랑생가길 15","lat":34.642267,"lng":126.7653151,"phone":"061-430-3377","phone_link":"tel:061-430-3377","naver_search_query":"영랑생가 강진","kakao_place_id":"8007169","kakao_url":"https://place.map.kakao.com/8007169","google_place_id":"ChIJrU4wpRRQcjURxUi5HhtctM4","google_url":"https://maps.google.com/?cid=14894631139170404549&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.or.kr/prog/trspt/gctf/sub01_01/view.do?trsptNo=22","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"안내 전화는 061-430-3185(강진문화원)로도 안내됨."},{"id":"att-04","name":"사의재","category":"관광지","area":"강진읍","summary":"정약용이 강진 유배 첫 4년을 묵은 집. 전통 의상·놀이·다도 체험과 저잣거리, 옆에 사의재 한옥체험관. 입장료 무료(09:00~18:00).","address":"전남광주통합특별시 강진군 강진읍 사의재길 27","lat":34.6441122,"lng":126.7705061,"phone":"061-433-3223","phone_link":"tel:061-433-3223","naver_search_query":"사의재 강진","kakao_place_id":"13133833","kakao_url":"https://place.map.kakao.com/13133833","google_place_id":"ChIJPWIpHRJQcjURGblXWtVy1QM","google_url":"https://maps.google.com/?cid=276253212822452505&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.or.kr/prog/trspt/gctf/sub01_01/view.do?trsptNo=25","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"사의재 저잣거리(탐진로 155)와 차 체험관 있음."},{"id":"att-06","name":"강진만생태공원","category":"관광지","area":"강진읍","summary":"20만 평 갈대숲과 갯벌을 가로지르는 4.16km 생태탐방로 데크길. 남포호 전망대·탐조대·철새 관찰 명소. 입장료·주차 무료.","address":"전남광주통합특별시 강진군 강진읍 생태공원길 47","lat":34.6195195,"lng":126.7725627,"phone":"061-430-3552","phone_link":"tel:061-430-3552","naver_search_query":"강진만생태공원","kakao_place_id":"326197550","kakao_url":"https://place.map.kakao.com/326197550","google_place_id":"ChIJh0KirX1QcjUR5W2hSLg5oGk","google_url":"https://maps.google.com/?cid=7611146833911442917&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/gangjinbay","hours":"09:00~18:00(입장마감 17:30) 안내 / 공공데이터에는 '상시 개방'으로 등록 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(태양광주차장)","reservation":null,"notes":"만조 때는 낮게 설치된 데크 구간이 침수되어 이용이 제한될 수 있음. 관리사무실 061-430-3554."},{"id":"food-01","name":"하나로식당","category":"맛집·카페","area":"강진읍","summary":"강진 향토 보양식 '회춘탕' 전문점. 문어·전복·닭 한 마리에 12가지 한약재 육수, 마무리 녹두죽. 4시간 이상 조리라 예약 필수(4인 10만~13만 원).","address":"전남광주통합특별시 강진군 강진읍 보은로3길 29","lat":34.6398795,"lng":126.7711863,"phone":"061-434-0078","phone_link":"tel:061-434-0078","naver_search_query":"하나로식당 강진","kakao_place_id":"12511307","kakao_url":"https://place.map.kakao.com/12511307","google_place_id":"ChIJhU8MnxJQcjURR9En79wQ6jM","google_url":"https://maps.google.com/?cid=3740820981575831879&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"07:00~21:00 (다이닝코드 기준, 요일별 09:00 시작 안내도 있음)","fee":null,"price":"회춘탕 중 100,000원·대 120,000원(4인 기준), 촌닭 50,000원, 갈치찜 50,000원","parking":null,"reservation":"회춘탕은 4시간 이상 조리 → 미리 예약(오리/촌닭 선택)","notes":null},{"id":"food-02","name":"거목촌식당","category":"맛집·카페","area":"강진읍","summary":"현지인이 치는 회춘탕(해신탕) 맛집. 1시간 전 예약하면 살아있는 전복·문어·토종닭을 끓여 내준다. 한우불백·삼겹살도 가능.","address":"전남광주통합특별시 강진군 강진읍 서성안길 4","lat":34.6391278,"lng":126.7674573,"phone":"061-434-2106","phone_link":"tel:061-434-2106","naver_search_query":"거목촌식당 강진","kakao_place_id":"2018849503","kakao_url":"https://place.map.kakao.com/2018849503","google_place_id":"ChIJyT4i3GxQcjURauzlP7HkCak","google_url":"https://maps.google.com/?cid=12180518117132594282&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~21:00 (구글 지도 기준 / 식신은 10:00 시작)","fee":null,"price":"회춘탕 130,000원, 한우불백 16,000원, 삼겹살(200g) 15,000원","parking":null,"reservation":"회춘탕은 1시간 전 예약","notes":null},{"id":"food-03","name":"으뜸식당","category":"맛집·카페","area":"강진읍","summary":"강진군이 전파한 회춘탕 레시피로 끓이는 집. 12가지 약재와 문어·전복·토종닭을 넣고 소금을 넣지 않는다. 4인 11만 원대.","address":"전남광주통합특별시 강진군 강진읍 오감길 2","lat":34.6391369,"lng":126.7732497,"phone":"061-432-2011","phone_link":"tel:061-432-2011","naver_search_query":"으뜸식당 강진","kakao_place_id":"555715801","kakao_url":"https://place.map.kakao.com/555715801","google_place_id":"ChIJ69xvWA1QcjURoiphL-Ij-yQ","google_url":"https://maps.google.com/?cid=2664763058884258466&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~21:00 (구글 지도 기준)","fee":null,"price":"회춘탕 4인 기준 약 110,000원(2018년 중앙일보 기사)","parking":null,"reservation":"회춘탕은 예약 권장","notes":null},{"id":"food-04","name":"강진만갯벌탕","category":"맛집·카페","area":"강진읍","summary":"짱뚱어 장인이 직접 잡은 짱뚱어를 통째로 갈아 시래기·된장에 끓인 짱뚱어탕 전문점(30년 운영). 전골·튀김도 있고 해장으로 인기.","address":"전남광주통합특별시 강진군 강진읍 동성로 16","lat":34.6402754,"lng":126.7746852,"phone":"061-434-8288","phone_link":"tel:061-434-8288","naver_search_query":"강진만갯벌탕","kakao_place_id":"26622534","kakao_url":"https://place.map.kakao.com/26622534","google_place_id":"ChIJeXwFWAxQcjUR0ky0OpetyK4","google_url":"https://maps.google.com/?cid=12594507222978153682&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"food-06","name":"예향","category":"맛집·카페","area":"강진읍","summary":"1930년 '호남관'에서 이어온 4대째 한정식집. 예정식·향정식·수라상 3코스(4인 14만~18만 원), 20첩 이상 반상. 강진산 재료 고집.","address":"전남광주통합특별시 강진군 강진읍 보은로3길 11-1","lat":34.6384326,"lng":126.7721054,"phone":"061-433-5777","phone_link":"tel:061-433-5777","naver_search_query":"예향 강진 한정식","kakao_place_id":"16809537","kakao_url":"https://place.map.kakao.com/16809537","google_place_id":"ChIJo3ONLA1QcjURrBlO642qzsM","google_url":"https://maps.google.com/?cid=14109402209113217452&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://yehyang.modoo.at/","hours":"확인 불가(예약 문의)","fee":null,"price":"예정식 140,000원·향정식 160,000원·수라상 180,000원 (4인 기준, 2023년 기사)","parking":null,"reservation":"주말·연휴 예약 권장","notes":null},{"id":"food-07","name":"다강한정식","category":"맛집·카페","area":"강진읍","summary":"강진읍 대표 한정식 중 한 곳(구글 평점 4.2, 평가 500건 이상). 2인 코스 8만 원부터 있고 월요일 휴무. 읍내 중심가라 접근이 좋다.","address":"전남광주통합특별시 강진군 강진읍 중앙로 193","lat":34.6420459,"lng":126.7771945,"phone":"061-433-3737","phone_link":"tel:061-433-3737","naver_search_query":"다강한정식 강진","kakao_place_id":"1274842879","kakao_url":"https://place.map.kakao.com/1274842879","google_place_id":"ChIJq8pg6RJQcjURBbsN8kw_5oM","google_url":"https://maps.google.com/?cid=9504353663323060997&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"화~토 11:30~20:30 / 일 11:30~20:00, 월 휴무 (브레이크 15:00~17:30)","fee":null,"price":"다강정 삼품 120,000원·이품 140,000원·일품 180,000원(4인), 다강 2인 80,000원","parking":null,"reservation":"예약 가능(AutoReserve 등록)","notes":null},{"id":"food-08","name":"석천한정식","category":"맛집·카페","area":"강진읍","summary":"예약제로 운영되는 강진읍 한정식집. 10:00~21:30 매일 운영하며 남도 한정식 코스를 낸다. 영랑생가·강진터미널에서 가깝다.","address":"전남광주통합특별시 강진군 강진읍 영랑로 7","lat":34.6366907,"lng":126.7695646,"phone":"061-434-0445","phone_link":"tel:061-434-0445","naver_search_query":"석천한정식 강진","kakao_place_id":"67786780","kakao_url":"https://place.map.kakao.com/67786780","google_place_id":"ChIJTzA58ytRcjUR7m1ZSyQ6xQY","google_url":"https://maps.google.com/?cid=487860062196952558&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"매일 10:00~21:30","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 061-434-0445 / 010-2944-8875","notes":null},{"id":"food-09","name":"해태식당","category":"맛집·카페","area":"강진읍","summary":"유홍준 『나의 문화유산 답사기』에 소개된 강진 한정식 노포. 서성안길 골목 안에 있어 전화 확인 후 방문 권장.","address":"전남광주통합특별시 강진군 강진읍 서성안길 6","lat":34.6391427,"lng":126.7672402,"phone":"061-434-2486","phone_link":"tel:061-434-2486","naver_search_query":"해태식당 강진","kakao_place_id":"8144750","kakao_url":"https://place.map.kakao.com/8144750","google_place_id":"ChIJZd0g62xQcjURbdGB8OYWels","google_url":"https://maps.google.com/?cid=6591606185743470957&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"stay-01","name":"사의재 한옥체험관 (사의재한옥스테이)","category":"숙박","area":"강진읍","summary":"사의재 옆 전통한옥 체험 숙소. 강진읍 시내·영랑생가·다산초당 가기 좋은 중심 위치. 061-430-3328.","address":"전남광주통합특별시 강진군 강진읍 사의재길 31-5","lat":34.6443615,"lng":126.7702862,"phone":"061-430-3328","phone_link":"tel:061-430-3328","naver_search_query":"사의재 한옥스테이 강진","kakao_place_id":"1329775268","kakao_url":"https://place.map.kakao.com/1329775268","google_place_id":"ChIJgXkeuPNRcjURhQVWmWjqhF4","google_url":"https://maps.google.com/?cid=6810826271461082501&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/sauijaehanok","hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 문의","notes":null},{"id":"stay-08","name":"더원비지니스호텔","category":"숙박","area":"강진읍","summary":"2023년 문을 연 강진읍 비즈니스 호텔. 터미널 도보 1분, 영랑생가·사의재 도보 10분. 조식 12,000원, 주차 45대.","address":"전남광주통합특별시 강진군 강진읍 영랑로 17","lat":34.6373819,"lng":126.7689836,"phone":"061-434-1000","phone_link":"tel:061-434-1000","naver_search_query":"강진 더원 비즈니스 호텔","kakao_place_id":"462559845","kakao_url":"https://place.map.kakao.com/462559845","google_place_id":"ChIJhbVj4ZdRcjUR1KsTAbfgP3U","google_url":"https://maps.google.com/?cid=8448718502572043220&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"2인 100,000원~ (여기어때 기준, 객실별)","parking":"가능(45대)","reservation":"전화 061-434-1000","notes":null},{"id":"stay-09","name":"프린스행복호텔","category":"숙박","area":"강진읍","summary":"강진읍 시내 보은로의 관광호텔. 시내 식당·터미널과 가깝고 공식 홈페이지에서 실시간 예약이 된다. 061-433-7300.","address":"전남광주통합특별시 강진군 강진읍 보은로 113-1","lat":34.6372187,"lng":126.7713136,"phone":"061-433-7300","phone_link":"tel:061-433-7300","naver_search_query":"프린스행복호텔 강진","kakao_place_id":"26044623","kakao_url":"https://place.map.kakao.com/26044623","google_place_id":"ChIJw1a_gnJQcjURpZHzzWQYo4M","google_url":"https://maps.google.com/?cid=9485452061403484581&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://princehappyhotel.co.kr/","hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 061-433-7300 / 홈페이지 실시간 예약","notes":null},{"id":"att-12","name":"남미륵사","category":"관광지","area":"군동면","summary":"높이 36m 동양 최대 황동 아미타대불이 있는 사찰. 봄이면 천만 그루 철쭉이 절 전체를 물들인다. 무료·주차 무료.","address":"전남광주통합특별시 강진군 군동면 풍동1길 24-13","lat":34.6531306,"lng":126.8554626,"phone":"061-433-6460","phone_link":"tel:061-433-6460","naver_search_query":"남미륵사 강진","kakao_place_id":"8224646","kakao_url":"https://place.map.kakao.com/8224646","google_place_id":"ChIJ-QGYtpBEcjURv6gmjrHAdMI","google_url":"https://maps.google.com/?cid=14012036209483098303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://nmireuksa.or.kr/","hours":"08:30~16:30 (강진문화관광재단 안내) / 구글 지도 08:00~17:00 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"강진군 관광안내 지도에는 주소가 '풍동1길 6'으로도 표기. 지도 검색은 '남미륵사'로."},{"id":"att-28","name":"금곡사 (까치내재 벚꽃길)","category":"관광지","area":"군동면","summary":"신라 말 창건한 사찰로 보물 제829호 삼층석탑이 있다. 군동면 호계리에서 작천면 군자리로 이어지는 '삼십리길' 벚꽃 드라이브(약 12km) 끝에 자리한다.","address":"전남광주통합특별시 강진군 군동면 까치내로 261-21 (파산리 1012-2)","lat":34.6665643,"lng":126.7774831,"phone":"061-433-3407","phone_link":"tel:061-433-3407","naver_search_query":"금곡사 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJAYdFUvdPcjURG0zhlkB2JpM","google_url":"https://maps.google.com/?cid=10603292392471743515&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123608290000&pageNo=1_1_1_0","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"벚꽃은 3월 하순~4월 초, 고갯마루로 갈수록 늦게 핀다. 2026년 벚꽃 삼십리길 축제는 취소, 길과 사찰 관람은 그대로 가능. 1988년 탑 해체 복원 때 진신사리 32과가 나왔다."},{"id":"att-29","name":"까치내재 전망대","category":"관광지","area":"군동면","summary":"군동면과 작천면을 잇는 까치내재 고갯마루의 전망대. 강진읍 들판이 한눈에 내려다보이고, 봄이면 벚꽃길 드라이브의 절정이 된다.","address":"전남광주통합특별시 강진군 군동면 까치내로 344 (파산리 산96-4)","lat":34.6722185,"lng":126.7865255,"phone":null,"phone_link":null,"naver_search_query":"까치내재 전망대 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJy_TPQK9FcjUREEv082DWuwk","google_url":"https://maps.google.com/?cid=701389878884322064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"상시(야외)","fee":"무료","price":null,"parking":"가능(갓길·전망대 앞)","reservation":null,"notes":"까치내재 터널 개통(2026년 목표)으로 길이 바뀔 수 있다. 급커브 구간이라 야간 운전 주의."},{"id":"food-05","name":"청자골종가집","category":"맛집·카페","area":"군동면","summary":"100년 넘은 한옥에서 내는 강진 최고급 남도 한정식. 30~40첩에 청자 그릇, 홍어삼합·보리굴비. 4인 고배상 16만 원대, 예약 권장.","address":"전남광주통합특별시 강진군 군동면 종합운동장길 106-11","lat":34.6470646,"lng":126.7839144,"phone":"061-433-1100","phone_link":"tel:061-433-1100","naver_search_query":"청자골종가집 강진","kakao_place_id":"9455368","kakao_url":"https://place.map.kakao.com/9455368","google_place_id":"ChIJd7--salacjURQGfUtVFJI5o","google_url":"https://maps.google.com/?cid=11106801721317549888&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:30~20:30 (브레이크 15:00~17:00), 연중무휴","fee":null,"price":"고배상 4인 163,000원·2인 109,000원, 특고배상 4인 203,000원(AutoReserve 등록 기준)","parking":null,"reservation":"전화 예약 0507-1355-1100 안내(블로그). 강진사랑상품권(착페이) 결제 시 12% 할인","notes":null},{"id":"att-20","name":"강진 삼흥리도요지","category":"관광지","area":"칠량면","summary":"9세기부터 고려청자를 구운 칠량면 삼흥리 가마터. 사적으로 지정된 '강진 고려청자 요지'의 한 축으로, 대구면 사당리 요지와 함께 강진 청자의 시작을 보여준다.","address":"전남광주통합특별시 강진군 칠량면 삼흥리 44","lat":34.5839046,"lng":126.8501764,"phone":null,"phone_link":null,"naver_search_query":"삼흥리 도요지 강진","kakao_place_id":"12728841","kakao_url":"https://place.map.kakao.com/12728841","google_place_id":null,"google_url":null,"website":"https://www.heritage.go.kr","hours":"확인 불가(야외 유적, 방문 전 강진군 문화관광과 061-430-3349 문의)","fee":"무료","price":null,"parking":"확인 불가","reservation":null,"notes":"도요지 일원은 논·밭 사이에 흩어져 있어 해설 없이 찾기 어려울 수 있다. 청자 이야기는 대구면 고려청자박물관에서 이어 보면 좋다."},{"id":"att-21","name":"칠량옹기(칠량봉황옹기)","category":"관광지","area":"칠량면","summary":"600년 옹기 마을 봉황리의 마지막 가마. 국가무형유산 제96호 정윤석 옹기장과 아들 정영균이 쳇바퀴타래미 기법으로 옹기를 빚는다. 옹기 빚기 시연·발물레 체험은 전화 예약.","address":"전남광주통합특별시 강진군 칠량면 칠량옹기로 179","lat":34.5566327,"lng":126.7925906,"phone":"061-433-4943","phone_link":"tel:061-433-4943","naver_search_query":"칠량옹기 강진","kakao_place_id":"18560695","kakao_url":"https://place.map.kakao.com/18560695","google_place_id":null,"google_url":null,"website":"https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=e37f1937-13c2-46a9-911b-6d8fd4426a74","hours":"확인 불가(공방·전시장, 방문 전 전화 예약 권장)","fee":"무료(옹기 체험 별도 체험료 없음, 전화 예약 필수)","price":null,"parking":"가능(공방 앞 소형 5대·마을 주차장 20대)","reservation":"전화 061-433-4943 (20명 내외 옹기 빚기 시연·발물레 체험)","notes":"작업 공간이자 사유지라 조용히 둘러봐야 한다. 칠량옹기로 107에는 또 다른 옹기점(강진봉황옹기, 061-434-3200)이 있다."},{"id":"food-23","name":"청자식당","category":"맛집·카페","area":"칠량면","summary":"칠량면 소재지의 한식당. 칠량옹기·삼흥리 도요지를 둘러본 뒤 들르기 좋은 위치다.","address":"전남광주통합특별시 강진군 칠량면 칠량로 86-3","lat":34.5710555,"lng":126.79887,"phone":"061-433-1515","phone_link":"tel:061-433-1515","naver_search_query":"청자식당 칠량 강진","kakao_place_id":"10851530","kakao_url":"https://place.map.kakao.com/10851530","google_place_id":"ChIJ5fZV6PVZcjURl3ORfd37i0Y","google_url":"https://maps.google.com/?cid=5083433533130765207&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"food-24","name":"매자리식당","category":"맛집·카페","area":"칠량면","summary":"칠량면 청자로(23번 국도변)의 기사식당. 마량·대구면으로 이동하는 길에 값싸게 한 끼 하기 좋다.","address":"전남광주통합특별시 강진군 칠량면 청자로 1157","lat":34.5485627,"lng":126.8010868,"phone":"061-433-7035","phone_link":"tel:061-433-7035","naver_search_query":"매자리식당 강진","kakao_place_id":"16517245","kakao_url":"https://place.map.kakao.com/16517245","google_place_id":"ChIJC69L58BZcjURm2o-Mk_jQMs","google_url":"https://maps.google.com/?cid=14645955917493725851&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"가능(도로변)","reservation":null,"notes":null},{"id":"food-25","name":"가우도국밥","category":"맛집·카페","area":"칠량면","summary":"칠량면 청자로2길의 국밥집. 가우도·청자촌으로 가는 길목이라 아침·점심 해장으로 들르기 좋다. 네이버 블로그로 소식 올린다.","address":"전남광주통합특별시 강진군 칠량면 청자로2길 90","lat":34.6109138,"lng":126.7893178,"phone":"061-433-9244","phone_link":"tel:061-433-9244","naver_search_query":"가우도국밥 강진","kakao_place_id":"101084045","kakao_url":"https://place.map.kakao.com/101084045","google_place_id":"ChIJ94HYMABbcjURSn2kQkxwWx4","google_url":"https://maps.google.com/?cid=2187465516856409418&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://blog.naver.com/gaudoplace","hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"stay-17","name":"강진 온길글램핑&펜션","category":"숙박","area":"칠량면","summary":"칠량면 봉황리 옹기마을 옆의 글램핑·펜션. 칠량옹기·청자촌을 가까이 두고 조용히 묵기 좋다.","address":"전남광주통합특별시 강진군 칠량면 칠량옹기로 115","lat":34.5599776,"lng":126.7901229,"phone":"070-4468-1611","phone_link":"tel:070-4468-1611","naver_search_query":"강진 온길글램핑 펜션","kakao_place_id":"1844263","kakao_url":"https://place.map.kakao.com/1844263","google_place_id":"ChIJHagrLgBZcjUR6HhXkbZmw-M","google_url":"https://maps.google.com/?cid=16412074401376729320&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가(전화 문의)","parking":"가능","reservation":"전화 070-4468-1611","notes":null},{"id":"att-07","name":"한국민화뮤지엄","category":"관광지","area":"대구면","summary":"민화 유물 5,000여 점을 순환 전시하는 민화 전문 박물관(영월 조선민화박물관 자매관). 해설 무료(1명이어도 진행), 민화·4D 체험. 성인 6,000원, 만 65세 이상·강진군민 50% 할인.","address":"전남광주통합특별시 강진군 대구면 청자촌길 61-5","lat":34.5086801,"lng":126.8041087,"phone":"061-433-9770","phone_link":"tel:061-433-9770","naver_search_query":"한국민화뮤지엄 강진","kakao_place_id":"26622205","kakao_url":"https://place.map.kakao.com/26622205","google_place_id":"ChIJL4TqPxRYcjURssnK8mentlA","google_url":"https://maps.google.com/?cid=5816020033692420530&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://minhwamuseum.com/","hours":"화~일 09:30~18:00 (입장마감 17:30) / 월 휴관(월요일이 공휴일이면 개관)","fee":"성인 6,000원·초중고 학생 5,000원·유치원 4,000원 / 만 65세 이상·강진군민 50% 할인 / 패키지 14,000~23,000원","price":null,"parking":"가능(무료)","reservation":null,"notes":"20명 이상 단체 5,000원. 도슨트 해설 관람료에 포함."},{"id":"att-08","name":"고려청자박물관","category":"관광지","area":"대구면","summary":"고려청자 발생·발전·쇠퇴를 한눈에 보는 청자 전문 박물관. 사당리 가마터 옆, 청자 빚기 체험장과 디지털박물관(무료)이 나란히 있다. 성인 2,000원, 주차 무료, 월 휴관.","address":"전남광주통합특별시 강진군 대구면 청자촌길 33","lat":34.5086713,"lng":126.8008549,"phone":"061-430-3755","phone_link":"tel:061-430-3755","naver_search_query":"고려청자박물관 강진","kakao_place_id":"23943231","kakao_url":"https://place.map.kakao.com/23943231","google_place_id":"ChIJ_Y19mRNYcjURSxMv4-Y-0t4","google_url":"https://maps.google.com/?cid=16055964782904152907&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.celadon.go.kr/","hours":"09:00~18:00 (입장마감 17:30) / 월 휴관(공휴일이면 다음 첫 평일) / 디지털박물관 10:00~17:00","fee":"성인(19~64세) 2,000원·청소년/군인 1,500원·어린이 1,000원 (요금표상 65세 이상은 유료 대상 아님) / 디지털박물관 무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"디지털박물관·체험장·판매장은 12:00~13:00 준비시간. 체험장 문의 061-430-3735."},{"id":"food-15","name":"가우커피","category":"맛집·카페","area":"대구면","summary":"가우도 저두 출렁다리 입구 근처 카페. 통창으로 가우도와 들판이 보이고 쑥쿠키·가우라떼·생강차가 인기. 주차 넉넉.","address":"전남광주통합특별시 강진군 대구면 중저길 2","lat":34.5361313,"lng":126.7937787,"phone":"0507-1433-2117","phone_link":"tel:0507-1433-2117","naver_search_query":"가우커피 강진","kakao_place_id":"1896155383","kakao_url":"https://place.map.kakao.com/1896155383","google_place_id":"ChIJ9Rn0FdD3cjURoUcU_mkhU00","google_url":"https://maps.google.com/?cid=5571833903105460129&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"월·화·목·금 08:00~18:00 / 토·일 08:30~18:00 / 매달 4째주 수요일 휴무 (2026년 블로그 기준)","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"food-16","name":"카페노을","category":"맛집·카페","area":"대구면","summary":"고바우공원 전망대 옆 3층 오션뷰 대형 베이커리카페. 통창으로 강진만 바다·노을, 직접 굽는 빵과 수제 한방차. 엘리베이터 있음.","address":"전남광주통합특별시 강진군 대구면 청자로 1606","lat":34.5128321,"lng":126.787314,"phone":"010-3647-0077","phone_link":"tel:010-3647-0077","naver_search_query":"카페노을 강진","kakao_place_id":"977308771","kakao_url":"https://place.map.kakao.com/977308771","google_place_id":"ChIJ9WbkbQBZcjURDsBXCONGToM","google_url":"https://maps.google.com/?cid=9461577808063479822&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"10:00~20:00 (라스트오더 19:00)","fee":null,"price":"아메리카노 5,500원·카페라테 6,500원대(블로그)","parking":null,"reservation":null,"notes":null},{"id":"food-18","name":"카페 가출","category":"맛집·카페","area":"대구면","summary":"가우도 저두 출렁다리·짚트랙 착륙장 근처 카페. 바다와 출렁다리를 내려다보는 뷰가 좋다.","address":"전남광주통합특별시 강진군 대구면 중저길 15-20","lat":34.5363074,"lng":126.7902478,"phone":"061-432-3510","phone_link":"tel:061-432-3510","naver_search_query":"카페 가출 강진","kakao_place_id":"59204236","kakao_url":"https://place.map.kakao.com/59204236","google_place_id":"ChIJd28kHxRZcjURjE0zBZXVt7Q","google_url":"https://maps.google.com/?cid=13022111683579170188&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":"구글 지도 전화는 061-432-3610으로도 표기."},{"id":"food-19","name":"비취에물들다","category":"맛집·카페","area":"대구면","summary":"청자촌길 갤러리카페. 고려청자 빛깔의 그릇·소품을 보며 차와 디저트를 즐긴다. 구글 평점 4.8.","address":"전남광주통합특별시 강진군 대구면 청자촌길 20-16","lat":34.5068536,"lng":126.8012142,"phone":"010-8833-1730","phone_link":"tel:010-8833-1730","naver_search_query":"비취에물들다 강진","kakao_place_id":"1366444112","kakao_url":"https://place.map.kakao.com/1366444112","google_place_id":"ChIJPfr3flVZcjURxghT3VT9C4c","google_url":"https://maps.google.com/?cid=9731149960796375238&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://instagram.com/gangjin_bop","hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"stay-06","name":"가우도카라반펜션","category":"숙박","area":"대구면","summary":"가우도 저두 출렁다리 입구 근처 카라반 펜션. 바다 전망, 가족 단위 숙박. 공식 홈페이지에서 객실 안내.","address":"전남광주통합특별시 강진군 대구면 저두바닷길 3","lat":34.5277548,"lng":126.792061,"phone":"061-434-6633","phone_link":"tel:061-434-6633","naver_search_query":"가우도 카라반 펜션 강진","kakao_place_id":"27392094","kakao_url":"https://place.map.kakao.com/27392094","google_place_id":"ChIJnW6D6S9YcjUR_Or-WlNJypw","google_url":"https://maps.google.com/?cid=11297923237570079484&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gaudopension.com/","hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 061-434-6633","notes":null},{"id":"stay-11","name":"더베이펜션","category":"숙박","area":"대구면","summary":"강진만 바다를 바로 앞에 둔 대구면 해안 펜션. 고려청자박물관·청자촌과 가깝고 공식 홈페이지를 운영한다.","address":"전남광주통합특별시 강진군 대구면 청자해안길 317","lat":34.4889453,"lng":126.7925493,"phone":"010-3478-2518","phone_link":"tel:010-3478-2518","naver_search_query":"더베이펜션 강진","kakao_place_id":"1454240445","kakao_url":"https://place.map.kakao.com/1454240445","google_place_id":"ChIJ843ftPr3cjURxmCWAVbscdo","google_url":"https://maps.google.com/?cid=15740622026774569158&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.thebayps.co.kr/","hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 010-3478-2518","notes":null},{"id":"stay-14","name":"강진청자촌 오토캠핑장","category":"숙박","area":"대구면","summary":"고려청자박물관·한국민화뮤지엄 바로 옆 청자촌 오토캠핑장. 캠핑·카라반 여행객에게 편리하다. 061-434-9939.","address":"전남광주통합특별시 강진군 대구면 청자촌길 42-5","lat":34.5074847,"lng":126.8035028,"phone":"061-434-9939","phone_link":"tel:061-434-9939","naver_search_query":"강진청자촌 오토캠핑장","kakao_place_id":"2032771409","kakao_url":"https://place.map.kakao.com/2032771409","google_place_id":"ChIJ5xYxPhNYcjURXG59c0POCv8","google_url":"https://maps.google.com/?cid=18377728018534461020&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"가능(캠핑장)","reservation":"전화 061-434-9939","notes":null},{"id":"att-16","name":"마량미항(마량항)","category":"관광지","area":"마량면","summary":"강진 최남단 마량면의 작은 항구. 중방파제 등대와 방파제 산책로가 있고, 4~10월 토요일에는 중방파제에서 마량놀토수산시장이 열린다. 완도·고금대교로 이어지는 뱃길의 출발점.","address":"전남광주통합특별시 강진군 마량면 마량리 987-152 (마량항)","lat":34.4494416,"lng":126.8173925,"phone":null,"phone_link":null,"naver_search_query":"마량항 강진","kakao_place_id":"10353983","kakao_url":null,"google_place_id":"ChIJv-coC3r3cjURKDoFXF3rHR8","google_url":"https://maps.google.com/?cid=2242206975708707368&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"항구·방파제 상시 개방(연중무휴)","fee":"무료","price":null,"parking":"가능(항 주변 무료 주차)","reservation":null,"notes":"놀토수산시장·토요음악회는 4~10월 토요일에만 열린다. 마량면은 강진군 최남단(완도·장흥 경계)."},{"id":"att-17","name":"마량놀토수산시장","category":"관광지","area":"마량면","summary":"4월부터 10월까지 매주 토요일 마량항 중방파제에서 열리는 수산물 장터. 싱싱한 회·해산물과 함께 토요음악회 공연이 열린다. 2026년은 4월 11일~10월 31일 운영.","address":"전남광주통합특별시 강진군 마량면 미항로 150","lat":34.4491698,"lng":126.8183637,"phone":"061-430-3263","phone_link":"tel:061-430-3263","naver_search_query":"마량놀토수산시장","kakao_place_id":"26886557","kakao_url":"https://place.map.kakao.com/26886557","google_place_id":"ChIJyVjrQAf3cjURR7mFP0ZsuzY","google_url":"https://maps.google.com/?cid=3943864947662240071&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr","hours":"4월~10월 매주 토요일 (그 밖의 요일·겨울철에는 열리지 않음)","fee":"무료(입장)","price":null,"parking":"가능(무료)","reservation":null,"notes":"주최 문의 강진군 해양수산과 061-430-3264. 2027년 개장일은 아직 공지 전 — 방문 전 확인."},{"id":"att-18","name":"까막섬 상록수림","category":"관광지","area":"마량면","summary":"마량리 앞바다 작은 섬의 천연기념물 상록수림. 동백·후박나무가 우거진 섬 둘레를 서중어촌체험마을 쪽에서 바라보고 걸을 수 있다. 마량항에서 가깝다.","address":"전남광주통합특별시 강진군 마량면 마량리 산191","lat":34.4493454,"lng":126.8129006,"phone":null,"phone_link":null,"naver_search_query":"까막섬 상록수림 강진","kakao_place_id":"8210386","kakao_url":"https://place.map.kakao.com/8210386","google_place_id":"ChIJR64CG8H3cjURL8D7aruodM8","google_url":"https://maps.google.com/?cid=14948758586056753199&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1363601720000","hours":"상시(야외)","fee":"무료","price":null,"parking":"가능(서중어촌체험마을 주차장)","reservation":null,"notes":"국가지정 천연기념물(강진 까막섬 상록수림). 섬 자체는 사람이 사는 곳이 아니어서 바라보는 풍경 위주."},{"id":"att-19","name":"서중어촌체험마을","category":"관광지","area":"마량면","summary":"까막섬 바로 앞 어촌마을. 갯벌·고기잡이 체험과 마을 숙박(육지펜션·장군봉·가막섬 등)을 함께 운영해 가족 여행에 좋다.","address":"전남광주통합특별시 강진군 마량면 까막섬로 75-7","lat":34.4536516,"lng":126.8075717,"phone":"061-433-8525","phone_link":"tel:061-433-8525","naver_search_query":"서중어촌체험마을 강진","kakao_place_id":"12373715","kakao_url":"https://place.map.kakao.com/12373715","google_place_id":"ChIJrYBcCwr3cjURKi2ItnXSpK0","google_url":"https://maps.google.com/?cid=12512357067757464874&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://cms.seantour.com/JN003/reservation-of-accommodation.do","hours":"체험·숙박 예약제(전화 문의)","fee":"체험 프로그램별 상이(전화 문의)","price":null,"parking":"가능","reservation":"전화 061-433-8525 / 010-5220-8525","notes":"숙박은 육지펜션·장군봉(8평)·자녁(4평)·노루목(6평)·가막섬·바두섬(12평) 등 마을별 운영."},{"id":"food-20","name":"거북횟집","category":"맛집·카페","area":"마량면","summary":"마량항 미항로의 횟집. 방파제 바로 앞이라 회를 뜨는 대로 받는다. 놀토수산시장 보러 온 날 점심으로 무난하다.","address":"전남광주통합특별시 강진군 마량면 미항로 139-1","lat":34.4498103,"lng":126.8174722,"phone":"061-432-2154","phone_link":"tel:061-432-2154","naver_search_query":"거북횟집 마량 강진","kakao_place_id":"16604730","kakao_url":"https://place.map.kakao.com/16604730","google_place_id":"ChIJS11BIaj3cjURr_yZn03vgps","google_url":"https://maps.google.com/?cid=11205781939520404655&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"food-21","name":"마량회타운","category":"맛집·카페","area":"마량면","summary":"마량항 미항로의 큰 회 전문점. 단체석이 있어 여행객이 몰리는 주말에도 자리 잡기 편하다.","address":"전남광주통합특별시 강진군 마량면 미항로 136","lat":34.449822,"lng":126.8168323,"phone":"061-433-7550","phone_link":"tel:061-433-7550","naver_search_query":"마량회타운 강진","kakao_place_id":"10448832","kakao_url":"https://place.map.kakao.com/10448832","google_place_id":"ChIJCxRRmQf3cjURu95f4xTqwrQ","google_url":"https://maps.google.com/?cid=13025230447743852219&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"food-22","name":"카페 벙커 (Bunker)","category":"맛집·카페","area":"마량면","summary":"마량놀토수산시장 가는 길목의 바다 전망 카페. 3층과 옥탑이 카페로, 통유리 너머로 마량 앞바다가 보인다. 1층 파티룸·2층 노래방.","address":"전남광주통합특별시 강진군 마량면 까막섬로 73","lat":34.4543246,"lng":126.8086587,"phone":"0507-1356-6556","phone_link":"tel:0507-1356-6556","naver_search_query":"카페 벙커 마량 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJg3xtBwD3cjURVF6IigpDM1Y","google_url":"https://maps.google.com/?cid=6211382023626972756&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"10:30~19:00 / 매주 수요일 휴무","fee":null,"price":"확인 불가(아이스아메리카노·자몽티·크로플 등)","parking":"가능(길가 주차)","reservation":null,"notes":"건물 3층이 카페. 인근에 까막섬 상록수림·서중어촌체험마을."},{"id":"stay-15","name":"오성민박","category":"숙박","area":"마량면","summary":"마량항 바로 뒤편 미항로의 조용한 민박. 놀토수산시장·마량항을 걸어서 오가기 좋은 위치.","address":"전남광주통합특별시 강진군 마량면 미항로 185-1","lat":34.4493245,"lng":126.8224223,"phone":"010-8347-0300","phone_link":"tel:010-8347-0300","naver_search_query":"오성민박 마량 강진","kakao_place_id":"1902401660","kakao_url":"https://place.map.kakao.com/1902401660","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가(전화 문의)","parking":"확인 불가","reservation":"전화 010-8347-0300","notes":null},{"id":"stay-16","name":"허클베리핀","category":"숙박","area":"마량면","summary":"마량면 까막섬로의 농어촌민박. 마량항 야경과 강진만 일출·낙조를 보는 조망이 좋다는 후기가 많다(구글 평점 4.3).","address":"전남광주통합특별시 강진군 마량면 까막섬로 70","lat":34.454306,"lng":126.808197,"phone":"061-434-6556","phone_link":"tel:061-434-6556","naver_search_query":"허클베리핀 강진 마량","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJzxGzR6b3cjURnLJM3vkukI8","google_url":"https://maps.google.com/?cid=10344819994781332124&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가(전화 문의)","parking":"가능(협소할 수 있음)","reservation":"전화 061-434-6556","notes":"농어촌민박업 등록(2019년). 구글 평점 4.3(후기 28건, 2026-12 기준)."},{"id":"att-01","name":"다산초당","category":"관광지","area":"도암면","summary":"다산 정약용이 1808~1818년 머물며 제자를 가르치고 『목민심서』 등을 지은 사적 제107호. 백련사로 이어지는 800m 오솔길(약 30분)이 유명. 입장료·주차 무료.","address":"전남광주통합특별시 강진군 도암면 다산초당길 68-35","lat":34.5807627,"lng":126.745059,"phone":"061-430-3911","phone_link":"tel:061-430-3911","naver_search_query":"다산초당 강진","kakao_place_id":"17434112","kakao_url":"https://place.map.kakao.com/17434112","google_place_id":"ChIJhaGKpyVXcjURnMFu5XGoM_o","google_url":"https://maps.google.com/?cid=18028938940428239260&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/culture/attractions/twelve_scenery/dasanchodang","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료 안내)","reservation":null,"notes":"10명 이상 단체 해설은 방문 10일 전 신청(061-430-3349). 백련사 쪽 주차장과 오솔길로 연결."},{"id":"att-02","name":"백련사","category":"관광지","area":"도암면","summary":"고려 백련결사로 이름난 만덕산 사찰. 보물 대웅보전, 천연기념물 동백나무 숲, 다산초당 오솔길. 입장료·주차 무료(09:00~18:00).","address":"전남광주통합특별시 강진군 도암면 백련사길 145","lat":34.5879213,"lng":126.7482112,"phone":"061-432-0837","phone_link":"tel:061-432-0837","naver_search_query":"백련사 강진","kakao_place_id":"7885341","kakao_url":"https://place.map.kakao.com/7885341","google_place_id":"ChIJA7rDDC1XcjURnsshmWkuFaU","google_url":"https://maps.google.com/?cid=11895465021844605854&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.baekryunsa.net/","hours":"09:00~18:00 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"동백꽃은 11월 말~3월 말 절정. 2025년 '강진 만덕산 백련사와 다산초당 일원' 명승 지정."},{"id":"att-05","name":"가우도 (청자타워·출렁다리)","category":"관광지","area":"도암면","summary":"강진만의 유일한 유인도. 저두·망호 출렁다리로 걸어 들어가 2.5km 해안 탐방로를 돌고 청자타워 전망대·모노레일·짚트랙을 즐긴다. 섬 입장·주차 무료, 모노레일 왕복 성인 3,000원.","address":"전남광주통합특별시 강진군 도암면 가우도길 49-9 (청자타워)","lat":34.5344,"lng":126.7825807,"phone":"061-430-3312","phone_link":"tel:061-430-3312","naver_search_query":"가우도 강진","kakao_place_id":"1468320718","kakao_url":"https://place.map.kakao.com/1468320718","google_place_id":"ChIJX_VlZ6tZcjURr9NOrbksgDo","google_url":"https://maps.google.com/?cid=4215418427206980527&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.go.kr/culture","hours":"섬·출렁다리 상시 개방(연중무휴, 기상 악화 시 통제) / 모노레일 4~8월 09:00~18:00, 3·9월 09:00~17:00, 10~2월 09:00~16:30 (12:00~13:00 미운행)","fee":"섬 입장·주차 무료 / 모노레일 왕복 어른 3,000원·청소년(군인·어린이) 1,500원·강진군민 2,000원 / 짚트랙 일반 25,000원(청소년·65세 이상 17,000원)","price":null,"parking":"가능(저두·망호 주차장 무료)","reservation":null,"notes":"모노레일 문의 061-433-8856, 짚트랙 061-433-9500(청자타워 출발 약 1km)."},{"id":"att-15","name":"다산박물관","category":"관광지","area":"도암면","summary":"다산 정약용의 생애와 사상을 다룬 박물관. 다산초당 입구 쪽에 있어 함께 둘러보기 좋다. 성인 2,000원, 만 65세 이상·강진군민 무료, 월 휴관.","address":"전남광주통합특별시 강진군 도암면 다산로 766-20","lat":34.5763267,"lng":126.7498548,"phone":"061-430-3870","phone_link":"tel:061-430-3870","naver_search_query":"다산박물관 강진","kakao_place_id":"8214107","kakao_url":"https://place.map.kakao.com/8214107","google_place_id":"ChIJu3KeZt3-HxURNpFPi2AFJ3s","google_url":"https://maps.google.com/?cid=8874067502969098550&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://dasan.gangjin.go.kr/","hours":"09:00~18:00 (입장마감 17:30) / 월 휴관(공휴일이면 다음 첫 평일)","fee":"성인 2,000원·청소년/군인 1,000원·어린이 500원 / 만 65세 이상·강진군민 무료(증빙 지참)","price":null,"parking":"가능(무료)","reservation":null,"notes":"문의 061-430-3912로도 안내됨."},{"id":"food-17","name":"가우나루","category":"맛집·카페","area":"도암면","summary":"가우도 망호 출렁다리·모노레일 탑승장 옆 휴게 카페. 테라스에서 강진만 바다 뷰를 보며 커피·간식을 즐긴다.","address":"전남광주통합특별시 강진군 도암면 가우도길 2-87","lat":34.5338116,"lng":126.7847466,"phone":null,"phone_link":null,"naver_search_query":"가우나루 강진","kakao_place_id":"647727716","kakao_url":"https://place.map.kakao.com/647727716","google_place_id":"ChIJ-9QhTQpZcjURxAf21Ic5bBM","google_url":"https://maps.google.com/?cid=1399556839761643460&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가","fee":null,"price":"확인 불가","parking":null,"reservation":null,"notes":null},{"id":"stay-02","name":"다산베아채골프앤리조트","category":"숙박","area":"도암면","summary":"다산초당·가우도와 차로 7~15분, 바다 전망의 호텔형 리조트(객실 52개). 골프장·레스토랑·바비큐 운영. 체크인 15시·체크아웃 11시.","address":"전남광주통합특별시 강진군 도암면 학장용산길 103","lat":34.5449988,"lng":126.758847,"phone":"061-430-9800","phone_link":"tel:061-430-9800","naver_search_query":"다산베아채 골프앤리조트 강진","kakao_place_id":"1893430318","kakao_url":"https://place.map.kakao.com/1893430318","google_place_id":"ChIJdV_JS6BXcjURog8xK9o86eo","google_url":"https://maps.google.com/?cid=16927127582173892514&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.beachegolf.com/","hours":null,"fee":null,"price":"2인 스탠다드 트윈 150,000원~ (NOL 기준, 계절별 변동)","parking":"가능(숙소 내)","reservation":"전화 061-430-9800 / 대표 061-430-9999","notes":null},{"id":"stay-05","name":"초당골한옥","category":"숙박","area":"도암면","summary":"다산초당 입구 가까이의 한옥 숙소. 푸소(FUSO) 농촌체험숙박으로도 운영하며 2~6인 이용 가능.","address":"전남광주통합특별시 강진군 도암면 다산초당길 63","lat":34.5785902,"lng":126.7476508,"phone":"010-9139-3255","phone_link":"tel:010-9139-3255","naver_search_query":"초당골한옥 강진","kakao_place_id":"1448980017","kakao_url":"https://place.map.kakao.com/1448980017","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가(푸소 요금은 푸소 홈페이지 안내)","parking":"확인 불가","reservation":"전화 010-9139-3255 (푸소 예약은 이용일 2일 전까지)","notes":null},{"id":"stay-07","name":"가우도한옥펜션","category":"숙박","area":"도암면","summary":"가우도 망호 쪽 신기리 한옥 펜션. 섬 입구와 가까워 가우도 일정에 유리하다.","address":"전남광주통합특별시 강진군 도암면 신기리 58-10 (지번주소)","lat":34.5355161,"lng":126.7792766,"phone":"061-432-0407","phone_link":"tel:061-432-0407","naver_search_query":"가우도한옥펜션 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJT6x0KodXcjURzoldLJBAqsM","google_url":"https://maps.google.com/?cid=14099152571400554958&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화 061-432-0407","notes":null},{"id":"att-22","name":"주작산","category":"관광지","area":"신전면","summary":"강진만을 굽어보는 신전면의 산(해발 349m). 정상에 오르면 강진만과 마량 앞바다가 한눈에 들어오고, 봄 진달래·억새 산행지로 알려져 있다.","address":"전남광주통합특별시 강진군 신전면 용월리 산 256","lat":34.5060247,"lng":126.6973251,"phone":null,"phone_link":null,"naver_search_query":"주작산 강진","kakao_place_id":"25034905","kakao_url":"https://place.map.kakao.com/25034905","google_place_id":null,"google_url":null,"website":null,"hours":"상시(산행로) / 휴양림 입구는 09:00~18:00 안내","fee":"무료","price":null,"parking":"가능(주작산자연휴양림 주차장 이용)","reservation":null,"notes":"등산로는 급경사 구간이 있어 등산화 권장. 해발고도·코스 소요시간은 산행 안내판 기준으로 확인."},{"id":"att-23","name":"사초해변공원(사초리 바닷가)","category":"관광지","area":"신전면","summary":"신전면 사초리 강진만 바닷가 공원. 호래비섬을 마주 보는 둑방길과 캠핑하기 좋은 잔디밭이 있고, 해남 두륜산과 강진만 노을이 보인다.","address":"전남광주통합특별시 강진군 신전면 사초리 852","lat":34.4711226,"lng":126.7457934,"phone":null,"phone_link":null,"naver_search_query":"사초해변공원 강진","kakao_place_id":"742114143","kakao_url":"https://place.map.kakao.com/742114143","google_place_id":"ChIJTRqHRu_5cjURMgB5qMZkuJY","google_url":"https://maps.google.com/?cid=10860541305796755506&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"상시(야외)","fee":"무료","price":null,"parking":"가능(공원 앞)","reservation":null,"notes":"남파랑길 84코스가 사초항에서 끝난다. 대중교통은 강진버스터미널에서 사초리 방면 버스(드물다) — 시간 미리 확인."},{"id":"food-26","name":"우정횟집","category":"맛집·카페","area":"신전면","summary":"사초항 안쪽의 횟집. 가을 전어 코스(회·구이·회무침)로 알려졌다. 남파랑길 84코스를 마친 뒤 들르는 사람이 많다.","address":"전남광주통합특별시 강진군 신전면 운주로 599","lat":34.4726529,"lng":126.7485444,"phone":"061-432-4547","phone_link":"tel:061-432-4547","naver_search_query":"우정횟집 사초 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJIyZscq35cjUR_Lz1fP0EIaE","google_url":"https://maps.google.com/?cid=11610566801107565820&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"브레이크 15:00~17:00 (2025년 방문 후기 기준) — 전화 확인 권장","fee":null,"price":"전어코스 18,000원(1인, 공깃밥 1,000원 별도) — 2025년 후기 기준","parking":"가능(사초항 주변)","reservation":"전화 061-432-4547","notes":"회류는 시가. 전어철(가을)이 아니면 메뉴가 달라질 수 있다."},{"id":"food-27","name":"선창횟집","category":"맛집·카페","area":"신전면","summary":"사초리 바닷가의 횟집. 사초항 바로 옆이라 전어·제철 회를 찾는 발길이 이어진다.","address":"전남광주통합특별시 강진군 신전면 사초리 1-16 (운주로 636)","lat":34.4724029,"lng":126.7524051,"phone":"061-434-0790","phone_link":"tel:061-434-0790","naver_search_query":"선창횟집 사초 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJk6hB37L5cjURKBTpkvqDmDU","google_url":"https://maps.google.com/?cid=3861981792700011560&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"가능(사초항 주변)","reservation":null,"notes":null},{"id":"food-28","name":"진미식당","category":"맛집·카페","area":"신전면","summary":"신전면 백도로의 한식당. 장어탕·장어볶음과 우럭탕으로 알려진 현지 단골집이다.","address":"전남광주통합특별시 강진군 신전면 백도로 1547","lat":34.5143128,"lng":126.7219758,"phone":"061-434-9390","phone_link":"tel:061-434-9390","naver_search_query":"진미식당 신전 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJneMEkJn4cjUR8uHrca8orUc","google_url":"https://maps.google.com/?cid=5164829081659498994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":"강진반값(강진군 관광 안내) 맛집 목록에 주소·전화가 같은 값으로 올라 있다."},{"id":"stay-18","name":"주작산자연휴양림","category":"숙박","area":"신전면","summary":"신전면 주작산 자락의 국립자연휴양림. 숲속의집 24동과 휴양관 10동, 야영장을 갖춰 가족 숙박·캠핑에 두루 맞는다. 숲나들e에서 예약.","address":"전남광주통합특별시 강진군 신전면 주작산길 398 (숲나들e 안내에는 주작산길 262)","lat":34.5145534,"lng":126.6862831,"phone":"061-430-3306","phone_link":"tel:061-430-3306","naver_search_query":"주작산자연휴양림 강진","kakao_place_id":"20992741","kakao_url":"https://place.map.kakao.com/20992741","google_place_id":"ChIJMb29yzf_cjUR_KRjlzwPBBA","google_url":"https://maps.google.com/?cid=1154064157426033916&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID02030060","hours":"입실 15:00~22:00 / 퇴실 11:00","fee":null,"price":"숲속의집 1박 50,000~250,000원(평형·비수기 주중~성수기 주말) / 휴양관 50,000~140,000원 / 야영장 15,000~25,000원","parking":"가능","reservation":"숲나들e(foresttrip.go.kr) 선착순 — 매월 1일 10시부터 다음 달 말일까지 예약, 6박 7일 이내","notes":"수건·세면도구는 지참, 애완동물 출입 불가. 당일 입실은 18시 전 예약·결제 후 관리사무실 연락. 문의 061-430-3306~7."},{"id":"att-09","name":"무위사","category":"관광지","area":"성전면","summary":"월출산 남쪽 자락의 고찰. 국보 극락보전과 아미타여래삼존벽화가 유명(2026년 '월출산 일원' 명승 지정). 09:00~18:00, 주차 가능.","address":"전남광주통합특별시 강진군 성전면 무위사로 308","lat":34.7384189,"lng":126.6868666,"phone":"061-432-4974","phone_link":"tel:061-432-4974","naver_search_query":"무위사 강진","kakao_place_id":"8343210","kakao_url":"https://place.map.kakao.com/8343210","google_place_id":"ChIJW0297yRMcjURZga7BibcrJU","google_url":"https://maps.google.com/?cid=10785237263525283430&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://muwisa.or.kr/","hours":"09:00~18:00 (연중무휴)","fee":"공식 안내에서 확인되지 않음(사찰 문의)","price":null,"parking":"가능","reservation":null,"notes":"극락보전 해체 수리 계획 보도가 있어 방문 전 법당·벽화 관람 가능 여부 확인 권장."},{"id":"att-13","name":"백운동원림","category":"관광지","area":"성전면","summary":"조선 중기 선비 이담로가 조영한 별서정원. 다산 정약용이 『백운첩』에 담은 월출산과 계곡 풍경. 무료.","address":"전남광주통합특별시 강진군 성전면 월하안운길 100-63","lat":34.7420339,"lng":126.6998751,"phone":"061-434-9942","phone_link":"tel:061-434-9942","naver_search_query":"백운동원림 강진","kakao_place_id":"27224691","kakao_url":"https://place.map.kakao.com/27224691","google_place_id":"ChIJB4Dfv6FOcjURSUby1LCcbeM","google_url":"https://maps.google.com/?cid=16387926902371927625&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/culture/attractions/twelve_scenery/baekundong_garden","hours":"상시 개방(강진군 안내) / 한국관광공사 안내에는 매주 월요일 쉼 — 방문 전 확인","fee":"무료","price":null,"parking":"가능(월출산다원·안운 주차장)","reservation":null,"notes":"문의 061-430-3349(강진군 문화관광과)로도 안내됨."},{"id":"att-14","name":"월출산국립공원 경포대탐방지원센터","category":"관광지","area":"성전면","summary":"월출산 국립공원 강진 구간의 탐방 입구. 맑은 계곡과 경포대, 천황봉으로 이어지는 등산로. 하절기 04:00~15:00·동절기 05:00~14:00 입산.","address":"전남광주통합특별시 강진군 성전면 백운로 148-4","lat":34.7456903,"lng":126.7092897,"phone":"061-432-7921","phone_link":"tel:061-432-7921","naver_search_query":"월출산국립공원 경포대 강진","kakao_place_id":"21025462","kakao_url":"https://place.map.kakao.com/21025462","google_place_id":null,"google_url":null,"website":"http://wolchul.knps.or.kr","hours":"하절기(4~10월) 04:00~15:00 / 동절기(11~3월) 05:00~14:00","fee":"무료","price":null,"parking":"가능","reservation":null,"notes":"정상 가는 길에는 화장실이 없다는 안내가 있음. 탐방로는 기상·계절에 따라 통제될 수 있음."},{"id":"stay-03","name":"강진달빛한옥마을 여락재","category":"숙박","area":"성전면","summary":"월출산 아래 달빛한옥마을의 한옥 민박. 누마루에서 월출산과 녹차밭이 보인다. 1박 10만 원 안팎(2인 기준).","address":"전남광주통합특별시 강진군 성전면 달빛한옥길 38","lat":34.7406568,"lng":126.7185507,"phone":"010-2633-7727","phone_link":"tel:010-2633-7727","naver_search_query":"강진 달빛한옥마을 여락재","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJtQuulqJPcjURgE-nc6sGN60","google_url":"https://maps.google.com/?cid=12481452225730137984&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://talk.naver.com/profile/wcbpzn","hours":null,"fee":null,"price":"1박 10만 원 안팎(2인 기준, 한옥별 상이)","parking":"가능(마을)","reservation":"전화/온라인 문의","notes":null},{"id":"stay-04","name":"강진달빛한옥마을 보금자리민박","category":"숙박","area":"성전면","summary":"달빛한옥마을 한옥 민박. 전화번호 010-4714-1951(구글)로 안내되며 강진반값 안내에는 010-9138-1961로도 표기. 마을 공식 홈페이지에서 예약 안내.","address":"전남광주통합특별시 강진군 성전면 달빛한옥길 55 (월남3길 55)","lat":34.739834,"lng":126.717796,"phone":"010-4714-1951","phone_link":"tel:010-4714-1951","naver_search_query":"강진 달빛한옥마을 보금자리","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJPVCHWsdOcjURRNZ8urGJaHA","google_url":"https://maps.google.com/?cid=8099875326256797252&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://gangjinhanok.kr/","hours":null,"fee":null,"price":"1박 10만 원 안팎(2인 기준, 한옥별 상이)","parking":"가능(마을)","reservation":"전화/홈페이지 문의","notes":null},{"id":"stay-10","name":"자연이좋은사람들","category":"숙박","area":"성전면","summary":"달빛한옥마을·백운동원림·무위사와 가까운 관광펜션(백운로). 월출산 여행 거점. 061-433-4445.","address":"전남광주통합특별시 강진군 성전면 백운로 93-9","lat":34.7403914,"lng":126.7080099,"phone":"061-433-4445","phone_link":"tel:061-433-4445","naver_search_query":"자연이좋은사람들 강진 펜션","kakao_place_id":"9413955","kakao_url":"https://place.map.kakao.com/9413955","google_place_id":"ChIJDXTW37xOcjURjpacEurw7_4","google_url":"https://maps.google.com/?cid=18370166293192808078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"가능","reservation":"전화 061-433-4445","notes":null},{"id":"stay-12","name":"풀뿌리게스트하우스","category":"숙박","area":"성전면","summary":"백운동원림 입구 근처 월출산 자락 게스트하우스. 조용한 시골 마을 풍경이 강점.","address":"전남광주통합특별시 강진군 성전면 월하안운길 110-9","lat":34.7408535,"lng":126.6949938,"phone":null,"phone_link":null,"naver_search_query":"풀뿌리게스트하우스 강진","kakao_place_id":"1448738143","kakao_url":"https://place.map.kakao.com/1448738143","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화번호 확인 불가(현장 방문/지도 앱 문의)","notes":null},{"id":"stay-13","name":"한솔푸소체험장","category":"숙박","area":"성전면","summary":"강진 푸소(FUSO) 농촌 체험 숙박. 농가에서 하루를 함께 보내는 체험형 숙소이며 푸소 홈페이지(fuso.or.kr)에서 예약한다.","address":"전남광주통합특별시 강진군 성전면 영풍리 1116-9 (지번주소)","lat":34.7242046,"lng":126.7042093,"phone":"061-433-6053","phone_link":"tel:061-433-6053","naver_search_query":"한솔푸소체험장 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJK4ezZIZOcjURREnnRHyqWmg","google_url":"https://maps.google.com/?cid=7519509978557139268&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.fuso.or.kr/","hours":null,"fee":null,"price":"확인 불가(푸소 홈페이지 안내, 6박 1인 420,000원 예시 있음)","parking":"확인 불가","reservation":"푸소 홈페이지 예약(이용일 2일 전까지)","notes":null},{"id":"att-24","name":"부흥마을","category":"관광지","area":"작천면","summary":"범산·장산에 둘러싸여 소쿠리 형국을 이룬 작천면의 농촌마을. 옛 이름 '富興'에서 일제강점기에 '復興'으로 바뀌었다고 전한다. 여름에 코끼리마늘꽃 축제(3일)가 열린다.","address":"전남광주통합특별시 강진군 작천면 작천부흥길 36","lat":34.6979602,"lng":126.788924,"phone":null,"phone_link":null,"naver_search_query":"부흥마을 작천 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJixWUtoVFcjURa49Yod-ugPg","google_url":"https://maps.google.com/?cid=17906504393932967787&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gangjin.or.kr/prog/trspt/gctf/sub01_01/view.do?trsptNo=18","hours":"상시 개방(연중무휴)","fee":"무료","price":null,"parking":"없음(강진문화관광재단 안내) — 마을 길가 주차","reservation":null,"notes":"화장실·이용시설 없음. 코끼리마늘꽃 축제는 매년 여름 3일간. 문의 강진군 문화관광과 061-430-3349."},{"id":"att-25","name":"박산서원","category":"관광지","area":"작천면","summary":"1590년 서봉서원으로 창건해 1924년 지금 자리로 옮긴 서원(강진군 향토문화유산 제4호). 강당·신실·내외삼문 4동이 남아 있다.","address":"전남광주통합특별시 강진군 작천면 박산죽현길 107-56 (현산리 1103)","lat":34.7036695,"lng":126.7488243,"phone":"061-430-3362","phone_link":"tel:061-430-3362","naver_search_query":"박산서원 강진 작천","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJvS2uEahPcjURgukYGWc26qU","google_url":"https://maps.google.com/?cid=11955427977238997378&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"https://www.gjculture.or.kr/88","hours":"확인 불가(사유지·문중 관리 — 방문 전 문의)","fee":"무료","price":null,"parking":"확인 불가","reservation":null,"notes":"광산김씨 박산대문중 소유 사유지다. 관람 가능 여부를 미리 확인하고 조용히 둘러볼 것."},{"id":"food-29","name":"도원참치","category":"맛집·카페","area":"작천면","summary":"작천면 군자리 까치내로의 참치·일식집. 구글 평점 4.2(후기 46건)로 작천면 안에서 평가가 좋은 편이다. 11:00~21:00.","address":"전남광주통합특별시 강진군 작천면 까치내로 1020 (군자리 352-2)","lat":34.7172974,"lng":126.7611601,"phone":null,"phone_link":null,"naver_search_query":"도원참치 작천 강진","kakao_place_id":"1916928165","kakao_url":"https://place.map.kakao.com/1916928165","google_place_id":"ChIJaWNn2mpPcjURiuL1Mh2jIoM","google_url":"https://maps.google.com/?cid=9449294313981076106&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~21:00 (구글 지도 기준)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"food-30","name":"작천식당","category":"맛집·카페","area":"작천면","summary":"작천면 소재지 평리길의 한식당. 면 소재지 한복판이라 까치내재·박산서원 들르는 길에 들기 좋다.","address":"전남광주통합특별시 강진군 작천면 평리길 72","lat":34.7051789,"lng":126.771606,"phone":"061-433-5321","phone_link":"tel:061-433-5321","naver_search_query":"작천식당 강진","kakao_place_id":"11276310","kakao_url":"https://place.map.kakao.com/11276310","google_place_id":"ChIJ2Y1vo3pPcjURogEe85X6nQo","google_url":"https://maps.google.com/?cid=765043033658753442&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null},{"id":"stay-19","name":"메뚜기펜션","category":"숙박","area":"작천면","summary":"작천면 작천내동길의 조용한 펜션. 까치내재·병영성·금곡사 사이에 있어 서북부 강진을 도는 여행의 거점이 된다.","address":"전남광주통합특별시 강진군 작천면 작천내동길 11","lat":34.7145339,"lng":126.7814422,"phone":null,"phone_link":null,"naver_search_query":"메뚜기펜션 작천 강진","kakao_place_id":"1443072302","kakao_url":"https://place.map.kakao.com/1443072302","google_place_id":null,"google_url":null,"website":null,"hours":null,"fee":null,"price":"확인 불가","parking":"확인 불가","reservation":"전화번호 확인 불가(지도 앱·현장 문의)","notes":null},{"id":"att-10","name":"전라병영성","category":"관광지","area":"병영면","summary":"조선시대 호남 최대 군사도시 병영의 성곽(사적 제397호). 4월 병영성축제가 열리고, 성 아래 병영 불고기 거리와 하멜기념관이 함께 있다. 상시 개방·무료.","address":"전남광주통합특별시 강진군 병영면 병영성로 175","lat":34.7200678,"lng":126.8170146,"phone":"061-430-3312","phone_link":"tel:061-430-3312","naver_search_query":"전라병영성 강진","kakao_place_id":"8533931","kakao_url":"https://place.map.kakao.com/8533931","google_place_id":"ChIJcYKfXHhGcjURaGKhtIGHnlo","google_url":"https://maps.google.com/?cid=6529805500884804200&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.gangjin.go.kr/culture/attractions/twelve_scenery/jeonlla_castle","hours":"상시 개방 (연중무휴)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"병영오일장·병영 불고기 식당가가 바로 아래에 있음."},{"id":"att-11","name":"하멜기념관","category":"관광지","area":"병영면","summary":"『하멜 표류기』의 저자 헨드릭 하멜과 네덜란드 호르큼시 교류를 기리는 기념관. 전라병영성 바로 옆, 무료. 11~2월은 17시 마감.","address":"전남광주통합특별시 강진군 병영면 병영성로 180","lat":34.7195201,"lng":126.8185082,"phone":"061-430-3318","phone_link":"tel:061-430-3318","naver_search_query":"하멜기념관 강진","kakao_place_id":"11834558","kakao_url":"https://place.map.kakao.com/11834558","google_place_id":"ChIJOyI9v3hGcjURSpv40IwKCMM","google_url":"https://maps.google.com/?cid=14053494237127285578&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"09:00~18:00 (3~10월) / 09:00~17:00 (11~2월) / 월 휴무(공공데이터 기준)","fee":"무료","price":null,"parking":"가능(무료)","reservation":null,"notes":"전화는 061-430-3366(강진군 문화관광 안내)으로도 안내됨."},{"id":"food-10","name":"수인관","category":"맛집·카페","area":"병영면","summary":"60년 넘은 병영 돼지불고기 원조집. 연탄불에 구운 양념 돼지불고기 백반 한 가지 메뉴(2인 36,000원~), 반찬 20여 가지. 예약 필수.","address":"전남광주통합특별시 강진군 병영면 병영성로 107-10","lat":34.7142643,"lng":126.8156433,"phone":"061-432-1027","phone_link":"tel:061-432-1027","naver_search_query":"수인관 강진 병영","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJ4bdLytBFcjURuWvfos6BSx8","google_url":"https://maps.google.com/?cid=2255038762924862393&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~20:00 (라스트오더 18:30)","fee":null,"price":"꿀밥 연탄불고기 백반 2인 36,000원·3인 45,000원·4인 60,000원, 1인 추가 15,000원","parking":null,"reservation":"예약 가능(3월부터는 예약 없이 먹기 어렵다는 안내). 병영시장 주차장 이용","notes":null},{"id":"food-11","name":"설성식당","category":"맛집·카페","area":"병영면","summary":"병영 불고기 양대 산맥으로 외지에 먼저 알려진 연탄불고기집. 2인상 26,000원, 홍어·조기 곁들임, 넓은 주차장.","address":"전남광주통합특별시 강진군 병영면 병영성로 92","lat":34.7128182,"lng":126.8168286,"phone":"061-433-1282","phone_link":"tel:061-433-1282","naver_search_query":"설성식당 강진 병영","kakao_place_id":"7943988","kakao_url":"https://place.map.kakao.com/7943988","google_place_id":"ChIJDSUSINFFcjURF9k8vBF9WsM","google_url":"https://maps.google.com/?cid=14076701100425926935&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~19:00 (브레이크 15:00~17:00), 월 휴무","fee":null,"price":"기본상 2인 26,000원, 1인 추가 13,000원","parking":null,"reservation":"성수기 번호표 대기","notes":null},{"id":"food-12","name":"병영연탄불고기식당","category":"맛집·카페","area":"병영면","summary":"즉석 가마솥밥과 연탄불고기 한판을 함께 내는 병영 불고기집. 2인 식사 3만 원대, 주차 편리, 목요일 휴무.","address":"전남광주통합특별시 강진군 병영면 병영성로 87","lat":34.7125183,"lng":126.8163839,"phone":"061-434-3335","phone_link":"tel:061-434-3335","naver_search_query":"병영연탄불고기식당","kakao_place_id":"1282476355","kakao_url":"https://place.map.kakao.com/1282476355","google_place_id":"ChIJJ1tX-tBFcjUR3Kng55m4nQA","google_url":"https://maps.google.com/?cid=44394542503340508&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"10:30~19:00 (브레이크 14:30~16:00), 목 휴무","fee":null,"price":"2인 약 30,000원(후기 기준)","parking":null,"reservation":"현장 문의","notes":null},{"id":"food-13","name":"배진강","category":"맛집·카페","area":"병영면","summary":"연탄불 초벌구이 돼지불고기를 식탁 불판에 파채와 함께 다시 구워 먹는 이색 병영 불고기집. 병영 5일시장 안.","address":"전남광주통합특별시 강진군 병영면 남삼인길 6 (공공데이터에는 병영성로 107-12로 표기)","lat":34.7135665,"lng":126.8157091,"phone":"010-8931-1063","phone_link":"tel:010-8931-1063","naver_search_query":"배진강 강진 병영","kakao_place_id":"292664099","kakao_url":"https://place.map.kakao.com/292664099","google_place_id":"ChIJwQwuY9BFcjURGnumiV19B5E","google_url":"https://maps.google.com/?cid=10450459301031344922&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"food-14","name":"병영서가네","category":"맛집·카페","area":"병영면","summary":"평가 350건이 넘는 병영 연탄불고기 백반집. 11:00~20:00, 화요일 휴무. 든든한 한 상 차림.","address":"전남광주통합특별시 강진군 병영면 병영성로 73","lat":34.7111585,"lng":126.8160944,"phone":"061-434-0892","phone_link":"tel:061-434-0892","naver_search_query":"병영서가네","kakao_place_id":"798540773","kakao_url":"https://place.map.kakao.com/798540773","google_place_id":"ChIJ0xeURdBFcjURXryLVypJxv4","google_url":"https://maps.google.com/?cid=18358441377228635230&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":null,"hours":"11:00~20:00, 화요일 휴무 (구글 지도 기준)","fee":null,"price":"확인 불가","parking":null,"reservation":"전화 문의","notes":null},{"id":"att-26","name":"옴천사","category":"관광지","area":"옴천면","summary":"옴천면 정정리 산속의 사찰(옛 만연사). 도선국사가 창건했다는 옛 목암사 터에 1960년 세워졌고, 경내에 돌탑이 끝없이 이어진다. 시도유형문화유산 목조보살좌상을 간직한다.","address":"전남광주통합특별시 강진군 옴천면 장강로 1445-14","lat":34.7363165,"lng":126.7926269,"phone":"061-433-2233","phone_link":"tel:061-433-2233","naver_search_query":"옴천사 강진","kakao_place_id":null,"kakao_url":null,"google_place_id":"ChIJ9zXRIxlGcjUROcifmeW6d0g","google_url":"https://maps.google.com/?cid=5221847788247042105&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","website":"http://www.sunkag.org","hours":"상시 개방(연중무휴)","fee":"무료","price":null,"parking":"가능","reservation":null,"notes":"국가지정 전통사찰 제92호. 강진군 최북단 산간이라 영암·장흥과 가깝다. 사찰 안내에 따라 조용히 관람."},{"id":"att-27","name":"청자골엄지마을","category":"관광지","area":"옴천면","summary":"옴천면 옴천로의 농촌체험마을. 넓은 잔디밭과 황토방 숙박 시설을 갖추고 전통 생활 체험을 운영한다. 옴천사·병영성과 묶어 하루를 보내기 좋다.","address":"전남광주통합특별시 강진군 옴천면 옴천로 760-23","lat":34.7596014,"lng":126.7736123,"phone":null,"phone_link":null,"naver_search_query":"청자골엄지마을 강진","kakao_place_id":"19304727","kakao_url":"https://place.map.kakao.com/19304727","google_place_id":null,"google_url":null,"website":null,"hours":"체험·숙박 예약제(전화 문의)","fee":"체험 프로그램별 상이","price":"확인 불가(숙박은 마을 문의)","parking":"가능","reservation":"마을로 전화 문의(강진군 문화관광과 061-430-3349 안내 가능)","notes":"한국관광공사 체험관광 목록의 '강진 청자골엄지마을'과 같은 곳이며, 지도에는 '엄지마을'로 나온다."},{"id":"food-31","name":"옴천식당","category":"맛집·카페","area":"옴천면","summary":"옴천면 소재지 개산중앙길의 한식당. 옴천사·청자골엄지마을을 둘러본 뒤 식사할 수 있는 몇 안 되는 곳이다.","address":"전남광주통합특별시 강진군 옴천면 개산중앙길 12-4","lat":34.7441603,"lng":126.7950956,"phone":"061-432-3520","phone_link":"tel:061-432-3520","naver_search_query":"옴천식당 강진","kakao_place_id":"16209061","kakao_url":"https://place.map.kakao.com/16209061","google_place_id":null,"google_url":null,"website":null,"hours":"확인 불가(전화 문의)","fee":null,"price":"확인 불가","parking":"확인 불가","reservation":null,"notes":null}];
+const VIDEOS = [{"i":"oJa_4w0rthM","t":"강진의 크리스마스","c":"노래·작품","d":"2026-12-18"},{"i":"TVWaqkA0AbA","t":"강진만에 내리는 성탄의 밤","c":"노래·작품","d":"2026-12-15"},{"i":"LBP41IeuYcU","t":"내 마음의 강진","c":"노래·작품"},{"i":"aOjNLChXbPU","t":"강진 블루스","c":"노래·작품"},{"i":"Fb1CznQidpI","t":"강진역","c":"노래·작품"},{"i":"LJNoN_neAGM","t":"다산이 그리운 날","c":"노래·작품"},{"i":"yZSunIVNKMQ","t":"다산의 숨결","c":"노래·작품"},{"i":"o0Q9cfHQN8A","t":"영랑과 강진","c":"노래·작품"},{"i":"-GFmAlY1_ms","t":"강진 사의제","c":"노래·작품"},{"i":"BIjtFbtkJlk","t":"강진의 돌담길","c":"노래·작품"},{"i":"NZ8j0px6MbQ","t":"강진의 봄맞이","c":"노래·작품"},{"i":"K8HsjRNeycM","t":"강진, 벚꽃","c":"노래·작품"},{"i":"fOgGzNEEuFw","t":"강진 봄나들이","c":"노래·작품"},{"i":"dyWHpmBWK4Q","t":"강진에 가면 1","c":"노래·작품"},{"i":"LwIaBnqYhWo","t":"강진에 가면 2","c":"노래·작품"},{"i":"Z2iR_qYr7Cc","t":"강진 아리랑 No.1","c":"노래·작품"},{"i":"dSr-crQtnp4","t":"강진품에 안기고파","c":"노래·작품"},{"i":"1meqUTrj3RM","t":"강진만 갈대숲 1","c":"노래·작품"},{"i":"6gehud8PuFw","t":"강진만 갈대숲 2","c":"노래·작품"},{"i":"L6HMtsG292M","t":"강진 보은산의 초대","c":"노래·작품"},{"i":"9EX3zhkX2_A","t":"주작산에 부는","c":"노래·작품"},{"i":"C6LgevoBcA4","t":"마량미항 사랑","c":"노래·작품"},{"i":"IMOCbvDHPQE","t":"강진 명소 10선 시조","c":"노래·작품"},{"i":"mDJmITD93hU","t":"강진을 기리는 시조","c":"노래·작품"},{"i":"JBUuxKlgU28","t":"남도답사 1번지","c":"노래·작품"}];
+const CHANNEL = "https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/";
+const AREAS = ["강진읍","군동면","칠량면","대구면","마량면","도암면","신전면","성전면","작천면","병영면","옴천면"];
+const CATS = ["관광지","맛집·카페","숙박"];
+const FAV_KEY = "gangjin_tour_fav_";
 
-const state = { q: '', cat: '전체', area: '전체', favOnly: false };
-const FAV_KEY = 'gangjin_tour_fav_';
-const memFav = new Set();
-let storageOk = true;
-try { localStorage.setItem('gangjin_tour_probe', '1'); localStorage.removeItem('gangjin_tour_probe'); }
-catch (e) { storageOk = false; }
-
-function isFav(id) {
-  if (!storageOk) return memFav.has(id);
-  return localStorage.getItem(FAV_KEY + id) === '1';
+/* ── 저장(담기). 저장이 막힌 환경(보기 전용 링크)에서는 메모리로만 동작 ── */
+const mem = {};
+function readFav(id){
+  try { return localStorage.getItem(FAV_KEY + id) === "1"; }
+  catch(e){ return !!mem[id]; }
 }
-function setFav(id, on) {
-  if (storageOk) {
-    try { on ? localStorage.setItem(FAV_KEY + id, '1') : localStorage.removeItem(FAV_KEY + id); }
-    catch (e) { storageOk = false; }
+function writeFav(id, on){
+  try { if(on) localStorage.setItem(FAV_KEY + id, "1"); else localStorage.removeItem(FAV_KEY + id); }
+  catch(e){ if(on) mem[id] = true; else delete mem[id]; }
+}
+function favCount(){ return PLACES.filter(p => readFav(p.id)).length; }
+
+/* ── 작은 도우미 ── */
+const $ = s => document.querySelector(s);
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+}
+const ok = v => v && String(v).trim() && String(v).indexOf("확인 불가") !== 0;
+function naverHref(p){ return "https://map.naver.com/p/search/" + encodeURIComponent(p.naver_search_query || p.name); }
+function kakaoHref(p){
+  if (p.kakao_url) return p.kakao_url.replace(/^http:\/\//, "https://");
+  return "https://map.kakao.com/link/to/" + encodeURIComponent(p.name) + "," + p.lat + "," + p.lng;
+}
+function telHref(p){ return "tel:" + String(p.phone || "").replace(/[^0-9+]/g, ""); }
+function catClass(c){ return c === "관광지" ? "att" : (c === "맛집·카페" ? "food" : "stay"); }
+function countBy(arr, key){ return arr.filter(x => x === key).length; }
+
+/* ── 첫 화면: 읍·면 격자 ── */
+function renderAreas(){
+  const box = $("#areas");
+  box.innerHTML = AREAS.map(a => {
+    const n = PLACES.filter(p => p.area === a).length;
+    return '<button class="area' + (n ? "" : " zero") + '" type="button" data-go="area" data-key="' + esc(a) + '">'
+      + '<span class="an">' + esc(a) + '</span>'
+      + '<span class="ac"><b>' + n + '</b>곳</span></button>';
+  }).join("");
+}
+
+/* ── 첫 화면: 유튜브 ── */
+let vidsOpen = false;
+function renderVids(){
+  const list = $("#vids");
+  const show = vidsOpen ? VIDEOS : VIDEOS.slice(0, 6);
+  list.innerHTML = show.map(v => {
+    const meta = [v.d, v.c].filter(Boolean).join(" · ");
+    return '<a class="vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.i) + '" target="_blank" rel="noopener">'
+      + '<span class="play" aria-hidden="true">▶</span>'
+      + '<span class="txt"><span class="vt">' + esc(v.t) + '</span>'
+      + (meta ? '<span class="vd">' + esc(meta) + '</span>' : "")
+      + '</span><span class="go" aria-hidden="true">›</span></a>';
+  }).join("");
+  $("#vidCount").textContent = VIDEOS.length + "편";
+  const more = $("#moreVids");
+  if (VIDEOS.length <= 6) more.hidden = true;
+  else {
+    more.hidden = false;
+    more.textContent = vidsOpen ? "접기" : ("강진 영상 " + VIDEOS.length + "편 모두 보기");
   }
-  if (!storageOk) { on ? memFav.add(id) : memFav.delete(id); }
-}
-function favCount() {
-  return PLACES.filter(p => isFav(p.id)).length;
 }
 
-const OK_SKIP = ['확인 불가'];
-function ok(v) {
-  if (v === null || v === undefined) return false;
-  const s = String(v).trim();
-  if (!s) return false;
-  return !s.includes('확인 불가');
+/* ── 목록 화면 상태 ── */
+const state = { mode: "all", key: "", q: "", filter: "전체" };
+
+function scopePlaces(){
+  if (state.mode === "area") return PLACES.filter(p => p.area === state.key);
+  if (state.mode === "cat")  return PLACES.filter(p => p.category === state.key);
+  if (state.mode === "fav")  return PLACES.filter(p => readFav(p.id));
+  return PLACES;
 }
-function esc(s) {
-  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function hay(p){
+  return [p.name, p.summary, p.address, p.area, p.category, p.price, p.fee, p.notes, p.naver_search_query]
+    .filter(Boolean).join(" ").toLowerCase();
 }
-function naverHref(p) {
-  return 'https://map.naver.com/p/search/' + encodeURIComponent(p.naver_search_query || p.name);
-}
-function kakaoHref(p) {
-  if (p.kakao_url) return p.kakao_url.replace(/^http:\/\//, 'https://');
-  return 'https://map.kakao.com/link/to/' + encodeURIComponent(p.name) + ',' + p.lat + ',' + p.lng;
-}
-function telHref(p) {
-  if (p.phone_link) return p.phone_link;
-  return 'tel:' + String(p.phone || '').replace(/[^0-9+]/g, '');
+function titleOf(){
+  if (state.mode === "area") return state.key;
+  if (state.mode === "cat") return state.key;
+  if (state.mode === "fav") return "★ 내 코스";
+  if (state.q.trim()) return "‘" + state.q.trim() + "’ 검색";
+  return "강진 전체";
 }
 
-function rowHtml(k, v, num) {
-  return '<div class="row"><span class="k">' + esc(k) + '</span><span class="v' + (num ? ' num' : '') + '">' + esc(v) + '</span></div>';
+function renderChips(scope){
+  const box = $("#chips");
+  if (state.mode === "cat"){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  const q = state.q.trim().toLowerCase();
+  const inScope = scope.filter(p => !q || hay(p).indexOf(q) >= 0);
+  box.innerHTML = ["전체"].concat(CATS).map(c => {
+    const n = (c === "전체") ? inScope.length : inScope.filter(p => p.category === c).length;
+    return '<button class="chip" type="button" data-filter="' + esc(c) + '" aria-pressed="' + (state.filter === c) + '">'
+      + esc(c) + ' ' + n + '</button>';
+  }).join("");
 }
-function cardHtml(p) {
-  const saved = isFav(p.id);
-  let rows = '';
-  if (ok(p.address)) rows += rowHtml('주소', p.address);
-  if (ok(p.hours)) rows += rowHtml('운영시간', p.hours);
-  if (ok(p.fee)) rows += rowHtml('요금', p.fee);
-  if (ok(p.price)) rows += rowHtml('가격', p.price);
-  if (ok(p.parking)) rows += rowHtml('주차', p.parking);
-  if (ok(p.reservation)) rows += rowHtml('예약', p.reservation);
-  if (ok(p.notes)) rows += rowHtml('참고', p.notes);
 
+function cardHTML(p){
+  const saved = readFav(p.id);
+  const rows = [
+    ["주소", p.address],
+    ["운영", p.hours],
+    ["요금", p.fee],
+    ["가격", p.price],
+    ["주차", p.parking],
+    ["예약", p.reservation],
+    ["참고", p.notes]
+  ].filter(r => ok(r[1]));
   let acts = '';
-  acts += '<a class="btn map" href="' + esc(naverHref(p)) + '" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🟢</span>네이버 지도</a>';
-  acts += '<a class="btn map" href="' + esc(kakaoHref(p)) + '" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🟡</span>카카오맵</a>';
-  if (ok(p.phone)) acts += '<a class="btn" href="' + esc(telHref(p)) + '"><span class="em" aria-hidden="true">📞</span>전화</a>';
-  if (ok(p.website)) acts += '<a class="btn" href="' + esc(p.website) + '" target="_blank" rel="noopener"><span class="em" aria-hidden="true">🌐</span>홈페이지</a>';
-
-  return '<article class="card" data-cat="' + esc(p.category) + '" data-id="' + esc(p.id) + '">' +
-    '<div class="cardHead">' +
-      '<span class="cat"><span class="dot" aria-hidden="true"></span>' + esc(p.category) + ' · ' + esc(p.area) + '</span>' +
-      '<button class="fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + saved + '">' +
-        '<span class="star" aria-hidden="true">' + (saved ? '★' : '☆') + '</span>' + (saved ? '담김' : '담기') +
-      '</button>' +
-    '</div>' +
-    '<h2 class="name">' + esc(p.name) + '</h2>' +
-    '<p class="summary">' + esc(p.summary) + '</p>' +
-    (rows ? '<div class="meta">' + rows + '</div>' : '') +
-    '<div class="acts">' + acts + '</div>' +
-  '</article>';
+  acts += '<a class="btn mapN" href="' + esc(naverHref(p)) + '" target="_blank" rel="noopener">네이버 지도</a>';
+  acts += '<a class="btn mapK" href="' + esc(kakaoHref(p)) + '" target="_blank" rel="noopener">카카오맵</a>';
+  if (p.phone) acts += '<a class="btn tel" href="' + esc(telHref(p)) + '">전화</a>';
+  if (ok(p.website)) acts += '<a class="btn web" href="' + esc(p.website) + '" target="_blank" rel="noopener">홈페이지</a>';
+  acts += '<button class="btn fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + saved + '">'
+        + (saved ? "★ 담음" : "☆ 담기") + '</button>';
+  return '<article class="card">'
+    + '<div class="tags"><span class="tag ' + catClass(p.category) + '">' + esc(p.category) + '</span>'
+    + '<span class="tag">' + esc(p.area) + '</span></div>'
+    + '<h3>' + esc(p.name) + '</h3>'
+    + '<p class="sum">' + esc(p.summary) + '</p>'
+    + (rows.length ? '<dl class="dl">' + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>').join("") + '</dl>' : "")
+    + '<div class="acts">' + acts + '</div>'
+    + '</article>';
 }
 
-function haystack(p) {
-  return [p.name, p.summary, p.area, p.category, p.address, p.fee, p.price, p.notes, p.reservation, p.parking]
-    .filter(Boolean).join(' ').toLowerCase();
-}
-function filtered() {
-  const toks = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return PLACES.filter(p => {
-    if (state.cat !== '전체' && p.category !== state.cat) return false;
-    if (state.area !== '전체' && p.area !== state.area) return false;
-    if (state.favOnly && !isFav(p.id)) return false;
-    if (toks.length) {
-      const h = haystack(p);
-      for (const t of toks) if (h.indexOf(t) === -1) return false;
-    }
-    return true;
-  });
-}
+function showList(){
+  $("#home").hidden = true;
+  $("#list").hidden = false;
 
-const listEl = document.getElementById('list');
-const emptyEl = document.getElementById('empty');
-const emptyMsg = document.getElementById('emptyMsg');
-const countEl = document.getElementById('count');
-const favCntEl = document.getElementById('favCnt');
+  const scope = scopePlaces();
+  const q = state.q.trim().toLowerCase();
+  const items = scope.filter(p =>
+    (!q || hay(p).indexOf(q) >= 0) &&
+    (state.filter === "전체" || p.category === state.filter));
 
-function render() {
-  const items = filtered();
-  listEl.innerHTML = items.map(cardHtml).join('');
-  countEl.textContent = items.length + '곳';
-  favCntEl.textContent = favCount();
-  if (items.length === 0) {
-    emptyEl.hidden = false;
-    if (state.favOnly && favCount() === 0) {
-      emptyMsg.textContent = '아직 담은 곳이 없습니다. 카드의 ☆ 담기를 눌러 내 코스에 넣어 보세요.';
-    } else {
-      emptyMsg.textContent = '조건에 맞는 곳이 없습니다. 검색어나 고른 지역을 바꿔 보세요.';
-    }
+  renderChips(scope);
+  $("#listTitle").textContent = titleOf();
+
+  const qNote = q ? " · ‘" + state.q.trim() + "’" : "";
+  const catCounts = CATS.map(c => c + " " + scope.filter(p => p.category === c).length).join(" · ");
+  let sub = "";
+  if (state.mode === "area"){
+    sub = items.length + "곳" + qNote + " · " + catCounts;
+  } else if (state.mode === "cat"){
+    sub = items.length + "곳" + qNote + " · " + AREAS.filter(a => items.some(p => p.area === a)).length + "개 읍·면";
+  } else if (state.mode === "fav"){
+    sub = items.length + "곳 · 카드의 ☆ 담기를 누르면 여기에 모입니다";
   } else {
-    emptyEl.hidden = true;
+    sub = items.length + "곳" + qNote + " · " + catCounts;
   }
+  $("#listSub").textContent = sub;
+
+  const cards = $("#cards");
+  if (!items.length){
+    cards.innerHTML = '<div class="empty">' + (state.mode === "fav"
+      ? '아직 담은 곳이 없습니다.<br>장소 카드의 <b>☆ 담기</b>를 누르면 내 코스에 모입니다.'
+      : '조건에 맞는 곳이 없습니다.<br>다른 읍·면이나 분류를 골라 보세요.') + '</div>';
+  } else {
+    cards.innerHTML = items.map(cardHTML).join("");
+  }
+  window.scrollTo(0, 0);
 }
 
-/* search */
-const searchOpen = document.getElementById('searchOpen');
-const searchField = document.getElementById('searchField');
-const qEl = document.getElementById('q');
-const searchClear = document.getElementById('searchClear');
+function goHome(){
+  state.mode = "all"; state.key = ""; state.q = ""; state.filter = "전체";
+  $("#qList").value = "";
+  $("#qHome").value = "";
+  $("#list").hidden = true;
+  $("#home").hidden = false;
+  $("#favCntHome").textContent = favCount();
+  window.scrollTo(0, 0);
+}
 
-searchOpen.addEventListener('click', () => {
-  searchOpen.hidden = true;
-  searchField.hidden = false;
-  searchOpen.setAttribute('aria-expanded', 'true');
-  qEl.focus();
-});
-searchClear.addEventListener('click', () => {
-  qEl.value = '';
-  state.q = '';
-  render();
-  qEl.focus();
-});
-qEl.addEventListener('input', () => { state.q = qEl.value; render(); });
-qEl.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    qEl.value = ''; state.q = ''; render();
-    searchField.hidden = true; searchOpen.hidden = false;
-    searchOpen.setAttribute('aria-expanded', 'false');
-    searchOpen.focus();
+/* ── 사건 연결 ── */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go], [data-filter], [data-fav]");
+  if (!t) return;
+  if (t.dataset.go){
+    const go = t.dataset.go;
+    if (go === "cat"){ state.mode = "cat"; state.key = t.dataset.key; }
+    else if (go === "area"){ state.mode = "area"; state.key = t.dataset.key; }
+    else if (go === "fav"){ state.mode = "fav"; }
+    else { state.mode = "all"; }
+    state.filter = "전체"; state.q = ""; $("#qList").value = "";
+    showList();
+    return;
+  }
+  if (t.dataset.filter){
+    state.filter = t.dataset.filter;
+    showList();
+    return;
+  }
+  if (t.dataset.fav){
+    const id = t.dataset.fav;
+    const on = !readFav(id);
+    writeFav(id, on);
+    t.setAttribute("aria-pressed", String(on));
+    t.textContent = on ? "★ 담음" : "☆ 담기";
+    $("#favCntHome").textContent = favCount();
+    if (state.mode === "fav" && !on) showList();
   }
 });
 
-/* category tabs */
-document.getElementById('catTabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab');
-  if (!b) return;
-  state.cat = b.dataset.cat;
-  [...b.parentElement.querySelectorAll('.tab')].forEach(t => t.setAttribute('aria-selected', t === b ? 'true' : 'false'));
-  render();
-});
+$("#back").addEventListener("click", goHome);
 
-/* area chips */
-document.getElementById('areaChips').addEventListener('click', e => {
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  state.area = b.dataset.area;
-  [...b.parentElement.querySelectorAll('.chip')].forEach(t => t.setAttribute('aria-pressed', t === b ? 'true' : 'false'));
-  render();
+/* 첫 화면 검색창: 글자를 치면 바로 목록으로 넘기고, 커서를 목록 검색창에 이어 둔다. */
+function searchFromHome(v){
+  if (!v.trim()) return;
+  state.mode = "search"; state.q = v; state.filter = "전체";
+  showList();
+  const ql = $("#qList");
+  ql.value = v;
+  ql.focus();
+  try { ql.setSelectionRange(v.length, v.length); } catch(err){}
+}
+$("#qHome").addEventListener("input", e => searchFromHome(e.target.value));
+$("#qHome").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); searchFromHome(e.target.value); }
 });
-
-/* favorites */
-document.getElementById('favToggle').addEventListener('click', e => {
-  const b = e.currentTarget;
-  state.favOnly = !state.favOnly;
-  b.setAttribute('aria-pressed', String(state.favOnly));
-  render();
+$("#qList").addEventListener("input", e => {
+  state.q = e.target.value;
+  if (!e.target.value.trim() && state.mode === "search") state.mode = "all";
+  showList();
 });
-listEl.addEventListener('click', e => {
-  const b = e.target.closest('.fav');
-  if (!b) return;
-  const id = b.dataset.fav;
-  const on = !isFav(id);
-  setFav(id, on);
-  b.setAttribute('aria-pressed', String(on));
-  b.querySelector('.star').textContent = on ? '★' : '☆';
-  b.lastChild.textContent = on ? '담김' : '담기';
-  favCntEl.textContent = favCount();
-  if (state.favOnly && !on) render();
-});
+$("#moreVids").addEventListener("click", () => { vidsOpen = !vidsOpen; renderVids(); });
 
-/* reset */
-document.getElementById('resetBtn').addEventListener('click', () => {
-  state.q = ''; state.cat = '전체'; state.area = '전체'; state.favOnly = false;
-  qEl.value = '';
-  document.getElementById('favToggle').setAttribute('aria-pressed', 'false');
-  document.querySelectorAll('#catTabs .tab').forEach(t => t.setAttribute('aria-selected', t.dataset.cat === '전체' ? 'true' : 'false'));
-  document.querySelectorAll('#areaChips .chip').forEach(t => t.setAttribute('aria-pressed', t.dataset.area === '전체' ? 'true' : 'false'));
-  render();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-/* to top */
-const toTop = document.getElementById('toTop');
-toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-window.addEventListener('scroll', () => {
-  toTop.dataset.show = String(window.scrollY > 700);
-}, { passive: true });
-
-render();
+/* ── 시작 ── */
+renderAreas();
+renderVids();
+$("#favCntHome").textContent = favCount();
 </script>
 </body>
 </html>
