@@ -57,6 +57,8 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
   button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;appearance:none}
   a{color:inherit}
+  button:focus-visible, a:focus-visible{outline:2.5px solid var(--key); outline-offset:2px; border-radius:14px}
+  button:focus:not(:focus-visible), a:focus:not(:focus-visible){outline:none}
 
   /* header */
   .top{padding:20px 0 6px}
