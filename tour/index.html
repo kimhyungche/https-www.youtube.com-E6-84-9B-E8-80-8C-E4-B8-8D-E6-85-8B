@@ -787,9 +787,21 @@ VILLAGES.forEach(v => { (VIL_BY_AREA[v.eup] = VIL_BY_AREA[v.eup] || []).push(v);
 function vilNaver(v){ return "https://map.naver.com/p/search/" + encodeURIComponent(v.q); }
 function vilKakao(v){ return "https://map.kakao.com/link/search/" + encodeURIComponent(v.q); }
 function vilHay(v){ return (v.name + " " + v.ri + " " + v.eup).toLowerCase(); }
+/* 마을 찾기: 마을명에 맞는 마을이 있으면 그것만, 없을 때만 법정리·읍면까지 본다. */
 function matchVillages(q){
   const key = q.trim().toLowerCase();
-  return VILLAGES.filter(v => !key || vilHay(v).indexOf(key) >= 0);
+  if (!key) return [];
+  const byName = VILLAGES.filter(v => String(v.name || "").toLowerCase().indexOf(key) >= 0);
+  if (byName.length) return byName;
+  return VILLAGES.filter(v => vilHay(v).indexOf(key) >= 0);
+}
+/* 장소 찾기: 이름(name)에 맞는 곳이 있으면 그것만, 없을 때만 요약·주소·메뉴 등으로 찾는다. */
+function matchPlaces(q){
+  const key = q.trim().toLowerCase();
+  if (!key) return [];
+  const byName = PLACES.filter(p => String(p.name || "").toLowerCase().indexOf(key) >= 0);
+  if (byName.length) return byName;
+  return PLACES.filter(p => hay(p).indexOf(key) >= 0);
 }
 function vilRowHTML(v){
   return '<div class="vilRow">'
@@ -808,9 +820,12 @@ function renderVilChips(){
 }
 function renderVillages(){
   const q = vilQ.trim().toLowerCase();
-  const items = VILLAGES.filter(v =>
-    (vilArea === "전체" || v.eup === vilArea) &&
-    (!q || vilHay(v).indexOf(q) >= 0));
+  const scope = VILLAGES.filter(v => vilArea === "전체" || v.eup === vilArea);
+  let items = scope;
+  if (q){
+    const byName = scope.filter(v => String(v.name || "").toLowerCase().indexOf(q) >= 0);
+    items = byName.length ? byName : scope.filter(v => vilHay(v).indexOf(q) >= 0);
+  }
   const host = $("#vilGroups");
   if (!items.length){
     host.innerHTML = '<div class="empty">‘' + esc(vilQ.trim()) + '’에 맞는 마을이 없습니다.<br>다른 이름으로 찾아보세요.</div>';
@@ -913,9 +928,11 @@ function showList(){
   const isSearch = state.mode === "search";
   const scope = scopePlaces();
   const q = state.q.trim().toLowerCase();
-  const items = scope.filter(p =>
-    (!q || hay(p).indexOf(q) >= 0) &&
-    (state.filter === "전체" || p.category === state.filter));
+  const items = isSearch
+    ? matchPlaces(q)
+    : scope.filter(p =>
+        (!q || hay(p).indexOf(q) >= 0) &&
+        (state.filter === "전체" || p.category === state.filter));
   const vItems = isSearch ? matchVillages(q) : [];
 
   renderChips(scope);
