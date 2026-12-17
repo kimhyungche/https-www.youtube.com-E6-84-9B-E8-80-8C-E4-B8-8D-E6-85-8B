@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#124E42">
-<title>강진 투어 네비게이션</title>
+<title>강진투어</title>
 <meta name="description" content="전남 강진 11개 읍·면 전체 안내. 관광지 29곳 · 맛집·카페 31곳 · 숙박 19곳, 모두 79곳을 골라 주소·운영시간·전화와 네이버 지도·카카오맵으로 바로 넘어갑니다.">
-<meta property="og:title" content="🗺️ 강진 투어 네비게이션">
+<meta name="application-name" content="강진투어">
+<meta name="apple-mobile-web-app-title" content="강진투어">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="tour-icon.png">
+<link rel="apple-touch-icon" href="tour-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="🗺️ 강진투어">
 <meta property="og:description" content="강진 11개 읍·면 · 관광지·맛집·숙박 79곳 · 김형채의 강진 영상">
 <meta property="og:type" content="website">
 <style>
@@ -146,6 +153,27 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .heroMeta span{display:inline-flex;align-items:center;gap:6px}
 .heroMeta i{width:7px;height:7px;border-radius:50%;display:inline-block;font-style:normal}
 
+/* ───────── 음성 안내 단추 (히어로 안) ───────── */
+.guideBtn{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:16px;
+  min-height:52px;padding:0 18px;
+  border-radius:14px;
+  background:rgba(255,253,245,.13);
+  border:1px solid rgba(232,206,146,.55);
+  color:#FFFDF5;
+  font-size:16px;font-weight:600;
+  transition:background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.guideBtn:active{transform:scale(.98)}
+.guideBtn .gIc{font-size:17px;line-height:1}
+.guideBtn .gDur{font-size:13px;font-weight:500;color:#CFE1D6;letter-spacing:.02em}
+.guideBtn[aria-pressed="true"]{background:#E8CE92;border-color:#E8CE92;color:#124E42}
+.guideBtn[aria-pressed="true"] .gDur{color:#3F6A5C}
+.guideBtn[aria-pressed="true"] .gIc{animation:guidePulse 1.5s ease-in-out infinite}
+@keyframes guidePulse{0%,100%{opacity:1}50%{opacity:.45}}
+.guideNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#CFE1D6}
+
 /* ───────── 섹션 ───────── */
 .sec{margin-top:30px}
 .secHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -208,8 +236,26 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   font-size:15.5px;color:var(--celadon);font-weight:600;
 }
 
+/* ───────── 유튜브 메뉴 (한 줄) ───────── */
+.ytMenu{
+  display:flex;align-items:center;gap:12px;
+  width:100%;min-height:62px;padding:0 16px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(18,78,66,.05);
+  text-align:left;
+  transition:background .12s ease, transform .12s ease;
+}
+.ytMenu:active{background:var(--fill);transform:scale(.995)}
+.ytMenu .ytIc{font-size:20px;line-height:1;color:var(--celadon)}
+.ytMenu .ytNm{flex:1;min-width:0;font-size:16.5px;font-weight:600;line-height:1.4}
+.ytMenu .ytGo{color:var(--faint);font-size:18px}
+.ytHint{margin:9px 2px 0;font-size:13.5px;color:var(--faint);line-height:1.55}
+
 /* ───────── 유튜브 ───────── */
 .vidList{display:grid;gap:9px}
+.vidList .vid{box-shadow:0 1px 2px rgba(18,78,66,.05)}
 .vid{
   display:flex;align-items:center;gap:12px;
   min-height:58px;padding:11px 14px;
@@ -228,11 +274,6 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .vid .vt{display:block;font-size:16.5px;font-weight:600;line-height:1.35}
 .vid .vd{display:block;font-size:13px;color:var(--muted);margin-top:3px}
 .vid .go{color:var(--faint);font-size:18px}
-.moreBtn{
-  width:100%;min-height:52px;margin-top:11px;
-  border-radius:14px;border:1px solid var(--line);
-  background:var(--card);font-size:15.5px;font-weight:600;color:var(--celadon);
-}
 .channel{
   display:flex;align-items:center;justify-content:center;gap:9px;
   min-height:56px;margin-top:12px;
@@ -394,8 +435,15 @@ footer b{color:var(--muted)}
           <span><i style="background:#E9A472"></i>맛집·카페 31</span>
           <span><i style="background:#A8C2E6"></i>숙박 19</span>
         </div>
+        <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
+          <span class="gIc" aria-hidden="true">🔊</span>
+          <span class="gLabel">음성 안내 듣기</span>
+          <span class="gDur">22초</span>
+        </button>
+        <p class="guideNote" id="guideNote" hidden></p>
       </div>
     </header>
+    <audio id="guideAudio" src="tour_guide.mp3" preload="metadata" playsinline></audio>
 
     <section class="sec">
       <div class="secHead"><h2>무엇을 찾으세요?</h2></div>
@@ -428,17 +476,16 @@ footer b{color:var(--muted)}
     </section>
 
     <section class="sec">
-      <div class="secHead"><h2>🎬 김형채의 강진 유튜브</h2><span class="aside" id="vidCount"></span></div>
-      <p class="hint">강진·남도 이야기를 담은 자작곡과 영상입니다. 누르면 유튜브에서 열립니다.</p>
-      <div class="vidList" id="vids"></div>
-      <button class="moreBtn" id="moreVids" type="button">강진 영상 모두 보기</button>
-      <a class="channel" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/" target="_blank" rel="noopener">
-        <span class="yt" aria-hidden="true">▶</span> 김형채 유튜브 채널 전체 보기
-      </a>
+      <button class="ytMenu" type="button" data-go="videos">
+        <span class="ytIc" aria-hidden="true">🎬</span>
+        <span class="ytNm">강진 소개 영상 (검색·보기)</span>
+        <span class="ytGo" aria-hidden="true">›</span>
+      </button>
+      <p class="ytHint">김형채가 강진을 노래한 영상 25편을 모아 두었습니다.</p>
     </section>
 
     <footer>
-      <b>강진 투어 네비게이션</b> · 전남 강진 11개 읍·면 79곳<br>
+      <b>강진투어</b> · 전남 강진 11개 읍·면 79곳<br>
       자료는 2026년 12월 18일 확인한 값입니다. 운영시간·요금은 바뀔 수 있으니 전화로 한 번 더 확인하세요.<br>
       운영시간·가격이 비어 있는 곳은 확인하지 못한 곳입니다(추측해서 적지 않았습니다).
     </footer>
@@ -459,6 +506,25 @@ footer b{color:var(--muted)}
     </div>
     <div class="chips" id="chips"></div>
     <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ═══════════ 셋째 화면: 강진 소개 영상 ═══════════ -->
+  <section id="videos" hidden>
+    <div class="bar">
+      <button class="back" id="backVid" type="button"><span aria-hidden="true">←</span> 전체 보기</button>
+      <label class="barSearch">
+        <span class="ic" aria-hidden="true">⌕</span>
+        <input id="qVid" type="search" autocomplete="off" placeholder="영상 제목 찾기">
+      </label>
+    </div>
+    <div class="listHead">
+      <h2>강진 소개 영상</h2>
+      <p id="vidSub"></p>
+    </div>
+    <div class="vidList" id="vidItems"></div>
+    <a class="channel" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/" target="_blank" rel="noopener">
+      <span class="yt" aria-hidden="true">▶</span> 김형채 유튜브 채널 전체 보기
+    </a>
   </section>
 
 </div>
@@ -498,6 +564,49 @@ function telHref(p){ return "tel:" + String(p.phone || "").replace(/[^0-9+]/g, "
 function catClass(c){ return c === "관광지" ? "att" : (c === "맛집·카페" ? "food" : "stay"); }
 function countBy(arr, key){ return arr.filter(x => x === key).length; }
 
+/* ── 음성 안내 (히어로 안 단추) ── */
+const guide = $("#guideAudio");
+const guideBtn = $("#guideBtn");
+const guideIc = guideBtn.querySelector(".gIc");
+const guideLabel = guideBtn.querySelector(".gLabel");
+const guideDur = guideBtn.querySelector(".gDur");
+const guideNote = $("#guideNote");
+function setGuideUI(playing){
+  guideBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+  guideIc.textContent = playing ? "⏸️" : "🔊";
+  guideLabel.textContent = playing ? "안내 멈추기" : "음성 안내 듣기";
+}
+function sayGuide(msg){
+  if (!msg){ guideNote.hidden = true; guideNote.textContent = ""; return; }
+  guideNote.hidden = false;
+  guideNote.textContent = msg;
+}
+function pauseGuide(){ try { guide.pause(); } catch(e){} }
+guideBtn.addEventListener("click", () => {
+  sayGuide("");
+  if (!guide.paused){ pauseGuide(); return; }
+  const p = guide.play();
+  if (p && p.catch) p.catch(() => {
+    setGuideUI(false);
+    sayGuide("음성 안내를 재생하지 못했습니다. 잠시 뒤 다시 눌러 보세요.");
+  });
+});
+guide.addEventListener("play", () => setGuideUI(true));
+guide.addEventListener("pause", () => setGuideUI(false));
+guide.addEventListener("ended", () => {
+  setGuideUI(false);
+  sayGuide("안내를 끝까지 들었습니다. 편안하고 즐거운 강진 여행 되세요.");
+});
+guide.addEventListener("error", () => {
+  setGuideUI(false);
+  sayGuide("음성 안내를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+});
+guide.addEventListener("loadedmetadata", () => {
+  if (guide.duration && isFinite(guide.duration) && guide.duration > 0){
+    guideDur.textContent = Math.round(guide.duration) + "초";
+  }
+});
+
 /* ── 첫 화면: 읍·면 격자 ── */
 function renderAreas(){
   const box = $("#areas");
@@ -509,26 +618,38 @@ function renderAreas(){
   }).join("");
 }
 
-/* ── 첫 화면: 유튜브 ── */
-let vidsOpen = false;
-function renderVids(){
-  const list = $("#vids");
-  const show = vidsOpen ? VIDEOS : VIDEOS.slice(0, 6);
-  list.innerHTML = show.map(v => {
-    const meta = [v.d, v.c].filter(Boolean).join(" · ");
-    return '<a class="vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.i) + '" target="_blank" rel="noopener">'
-      + '<span class="play" aria-hidden="true">▶</span>'
-      + '<span class="txt"><span class="vt">' + esc(v.t) + '</span>'
-      + (meta ? '<span class="vd">' + esc(meta) + '</span>' : "")
-      + '</span><span class="go" aria-hidden="true">›</span></a>';
-  }).join("");
-  $("#vidCount").textContent = VIDEOS.length + "편";
-  const more = $("#moreVids");
-  if (VIDEOS.length <= 6) more.hidden = true;
-  else {
-    more.hidden = false;
-    more.textContent = vidsOpen ? "접기" : ("강진 영상 " + VIDEOS.length + "편 모두 보기");
-  }
+/* ── 강진 소개 영상 (별도 화면) ── */
+let vq = "";
+function vidHTML(v){
+  const meta = [v.d, v.c].filter(Boolean).join(" · ");
+  return '<a class="vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.i) + '" target="_blank" rel="noopener">'
+    + '<span class="play" aria-hidden="true">▶</span>'
+    + '<span class="txt"><span class="vt">' + esc(v.t) + '</span>'
+    + (meta ? '<span class="vd">' + esc(meta) + '</span>' : "")
+    + '</span><span class="go" aria-hidden="true">›</span></a>';
+}
+function renderVideos(){
+  const q = vq.trim().toLowerCase();
+  const items = VIDEOS.filter(v =>
+    !q || (v.t + " " + (v.c || "") + " " + (v.d || "")).toLowerCase().indexOf(q) >= 0);
+  $("#vidItems").innerHTML = items.length
+    ? items.map(vidHTML).join("")
+    : '<div class="empty">‘' + esc(vq.trim()) + '’에 맞는 영상이 없습니다.<br>다른 말로 찾아보세요.</div>';
+  $("#vidSub").textContent = items.length + "편"
+    + (q ? " · ‘" + vq.trim() + "’" : " · 제목을 누르면 유튜브에서 열립니다");
+}
+function openVideos(){
+  pauseGuide();
+  $("#home").hidden = true; $("#list").hidden = true; $("#videos").hidden = false;
+  $("#qVid").value = vq;
+  renderVideos();
+  window.scrollTo(0, 0);
+}
+function closeVideos(){
+  $("#videos").hidden = true;
+  $("#home").hidden = false;
+  $("#favCntHome").textContent = favCount();
+  window.scrollTo(0, 0);
 }
 
 /* ── 목록 화면 상태 ── */
@@ -594,7 +715,9 @@ function cardHTML(p){
 }
 
 function showList(){
+  pauseGuide();
   $("#home").hidden = true;
+  $("#videos").hidden = true;
   $("#list").hidden = false;
 
   const scope = scopePlaces();
@@ -636,6 +759,7 @@ function goHome(){
   $("#qList").value = "";
   $("#qHome").value = "";
   $("#list").hidden = true;
+  $("#videos").hidden = true;
   $("#home").hidden = false;
   $("#favCntHome").textContent = favCount();
   window.scrollTo(0, 0);
@@ -647,6 +771,7 @@ document.addEventListener("click", e => {
   if (!t) return;
   if (t.dataset.go){
     const go = t.dataset.go;
+    if (go === "videos"){ openVideos(); return; }
     if (go === "cat"){ state.mode = "cat"; state.key = t.dataset.key; }
     else if (go === "area"){ state.mode = "area"; state.key = t.dataset.key; }
     else if (go === "fav"){ state.mode = "fav"; }
@@ -672,6 +797,8 @@ document.addEventListener("click", e => {
 });
 
 $("#back").addEventListener("click", goHome);
+$("#backVid").addEventListener("click", closeVideos);
+$("#qVid").addEventListener("input", e => { vq = e.target.value; renderVideos(); });
 
 /* 첫 화면 검색창: 글자를 치면 바로 목록으로 넘기고, 커서를 목록 검색창에 이어 둔다. */
 function searchFromHome(v){
@@ -692,11 +819,10 @@ $("#qList").addEventListener("input", e => {
   if (!e.target.value.trim() && state.mode === "search") state.mode = "all";
   showList();
 });
-$("#moreVids").addEventListener("click", () => { vidsOpen = !vidsOpen; renderVids(); });
 
 /* ── 시작 ── */
 renderAreas();
-renderVids();
+setGuideUI(false);
 $("#favCntHome").textContent = favCount();
 </script>
 </body>
