@@ -158,12 +158,6 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
   gap:10px 14px;margin-top:15px;
 }
-.heroMeta{
-  display:flex;flex-wrap:wrap;gap:8px 14px;
-  font-size:14px;color:#CFE1D6;min-width:0;
-}
-.heroMeta span{display:inline-flex;align-items:center;gap:6px}
-.heroMeta i{width:7px;height:7px;border-radius:50%;display:inline-block;font-style:normal}
 
 /* ───────── 음성 안내 단추 (히어로 안) ───────── */
 .guideBtn{
@@ -471,10 +465,9 @@ footer b{color:var(--muted)}
   .areas{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 }
-/* 휴대폰: 요약은 왼쪽 위, 음성 안내 단추는 카드 오른쪽 아래 */
+/* 휴대폰: 음성 안내 단추는 카드 오른쪽 아래 */
 @media (max-width:520px){
   .heroFoot{flex-direction:column;align-items:stretch;gap:12px}
-  .heroMeta{width:100%}
   .guideBtn{align-self:flex-end;margin-left:0}
 }
 @media (max-width:400px){
@@ -529,11 +522,6 @@ footer b{color:var(--muted)}
           <input id="qHome" type="search" autocomplete="off" placeholder="장소·메뉴·읍면 검색 (다산초당, 회춘탕, 마량)">
         </label>
         <div class="heroFoot">
-          <div class="heroMeta">
-            <span><i style="background:#8FD6BC"></i>관광지 29</span>
-            <span><i style="background:#E9A472"></i>맛집·카페 31</span>
-            <span><i style="background:#A8C2E6"></i>숙박 19</span>
-          </div>
           <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
             <span class="gIc" aria-hidden="true">🔊</span>
             <span class="gLabel">음성 안내 듣기</span>
