@@ -435,12 +435,14 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .btn:active{transform:scale(.98)}
 .btn.mapN{background:rgba(3,199,90,.12);color:#0B6B3A}
 .btn.mapK{background:rgba(254,229,0,.22);color:#6A5600}
+.btn.road{background:rgba(168,122,34,.13);color:#7A5A17}
 .btn.tel{background:rgba(29,106,88,.1);color:var(--celadon)}
 .btn.web{background:rgba(59,91,128,.1);color:var(--stay)}
 .btn.fav[aria-pressed="true"]{background:var(--celadon-deep);color:#FFFDF5}
 @media (prefers-color-scheme: dark){
   .btn.mapN{background:rgba(3,199,90,.18);color:#8FE6B4}
   .btn.mapK{background:rgba(254,229,0,.2);color:#F2E27A}
+  .btn.road{background:rgba(232,206,146,.16);color:#E8CE92}
   .btn.fav[aria-pressed="true"]{background:#2B7A62;color:#FFFDF5}
 }
 .empty{
@@ -685,6 +687,7 @@ function kakaoHref(p){
   return "https://map.kakao.com/link/to/" + encodeURIComponent(p.name) + "," + p.lat + "," + p.lng;
 }
 function telHref(p){ return "tel:" + String(p.phone || "").replace(/[^0-9+]/g, ""); }
+function roadHref(p){ return "https://map.kakao.com/link/roadview/" + p.lat + "," + p.lng; }
 function catClass(c){ return c === "관광지" ? "att" : (c === "맛집·카페" ? "food" : "stay"); }
 function countBy(arr, key){ return arr.filter(x => x === key).length; }
 
@@ -882,6 +885,7 @@ function cardHTML(p){
   let acts = '';
   acts += '<a class="btn mapN" href="' + esc(naverHref(p)) + '" target="_blank" rel="noopener">네이버 지도</a>';
   acts += '<a class="btn mapK" href="' + esc(kakaoHref(p)) + '" target="_blank" rel="noopener">카카오맵</a>';
+  if (p.lat && p.lng) acts += '<a class="btn road" href="' + esc(roadHref(p)) + '" target="_blank" rel="noopener">🛣️ 로드뷰</a>';
   if (p.phone) acts += '<a class="btn tel" href="' + esc(telHref(p)) + '">전화</a>';
   if (ok(p.website)) acts += '<a class="btn web" href="' + esc(p.website) + '" target="_blank" rel="noopener">홈페이지</a>';
   acts += '<button class="btn fav" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + saved + '">'
