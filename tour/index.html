@@ -919,7 +919,7 @@ function showList(){
   const vItems = isSearch ? matchVillages(q) : [];
 
   renderChips(scope);
-  $("#qList").placeholder = isSearch ? "장소·마을 검색 (다산초당, 율포)" : "이 안에서 찾기";
+  $("#qList").placeholder = (isSearch || state.mode === "all") ? "장소·마을 검색 (다산초당, 율포)" : "이 안에서 찾기";
   $("#listTitle").textContent = titleOf();
 
   const placeHead = $("#placeHead"), vilHead = $("#vilHead"), vilRes = $("#vilResults");
@@ -1049,8 +1049,15 @@ $("#qHome").addEventListener("keydown", e => {
   if (e.key === "Enter"){ e.preventDefault(); searchFromHome(e.target.value); }
 });
 $("#qList").addEventListener("input", e => {
-  state.q = e.target.value;
-  if (!e.target.value.trim() && state.mode === "search") state.mode = "all";
+  const v = e.target.value;
+  state.q = v;
+  /* 첫 화면 검색·전체 목록의 검색창은 장소+마을 통합 검색(검색 모드).
+     글자를 다 지우면 전체 목록으로, 다시 치면 통합 검색으로 돌아온다. */
+  if (!v.trim()){
+    if (state.mode === "search") state.mode = "all";
+  } else if (state.mode === "all" || state.mode === "search"){
+    state.mode = "search"; state.filter = "전체";
+  }
   showList();
 });
 
