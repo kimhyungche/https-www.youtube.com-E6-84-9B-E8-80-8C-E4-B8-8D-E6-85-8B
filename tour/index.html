@@ -819,7 +819,7 @@ function renderVillages(){
   }
   const ri = new Set(items.map(v => v.eup + v.ri)).size;
   $("#vilSub").textContent = items.length + "개 마을 · 법정리 " + ri + "곳"
-    + (q ? " · ‘" + vilQ.trim() + "’" : " · 🟢 네이버 지도 / 🟡 카카오맵으로 바로");
+    + (q ? " · ‘" + vilQ.trim() + "’" : "");
 }
 function openVillages(){
   pauseGuide();
