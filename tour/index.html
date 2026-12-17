@@ -59,7 +59,7 @@
   h1{
     margin:0;
     font-family:Jua, Pretendard, system-ui, sans-serif;
-    font-size:26px;line-height:1.25;font-weight:400;
+    font-size:24px;line-height:1.25;font-weight:400;
     letter-spacing:-.01em;text-wrap:balance;
   }
   .sub{margin:6px 0 0;font-size:15px;color:var(--quiet)}
@@ -95,21 +95,22 @@
   /* filters */
   .rail{display:flex;gap:8px;overflow-x:auto;padding:2px 0;margin:0 -14px;padding-left:14px;padding-right:14px;scrollbar-width:none}
   .rail::-webkit-scrollbar{display:none}
-  .tabs{margin-top:14px}
+  .tabs{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:7px;margin-top:14px}
   .tab{
-    flex:0 0 auto;min-height:46px;padding:0 15px;border-radius:999px;
+    min-height:56px;padding:6px 4px;border-radius:14px;
     background:var(--card);color:var(--text);
-    font-size:15px;font-weight:700;letter-spacing:-.01em;
-    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:14px;font-weight:700;letter-spacing:-.01em;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    white-space:nowrap;
   }
-  .tab .n{font-size:13px;font-weight:600;color:var(--quiet)}
+  .tab .n{font-size:12px;font-weight:600;color:var(--quiet)}
   .tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
-  .tab[aria-selected="true"] .n{color:var(--on-key);opacity:.8}
+  .tab[aria-selected="true"] .n{color:var(--on-key);opacity:.82}
   .tab:active{transform:scale(.97)}
 
-  .areas{margin-top:8px}
+  .areas{margin-top:10px}
   .chip{
-    flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;
+    flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:999px;
     background:var(--card);color:var(--quiet);font-size:15px;font-weight:600;
     display:inline-flex;align-items:center;white-space:nowrap;
   }
@@ -201,6 +202,9 @@
     h1{font-size:30px}
     .sub{font-size:16px}
     .rail{margin:0;padding-left:0;padding-right:0}
+    .tabs{grid-template-columns:repeat(4, minmax(0,170px));gap:10px}
+    .tab{min-height:52px;flex-direction:row;gap:6px;font-size:15px}
+    .tab .n{font-size:13px}
   }
 </style>
 </head>
@@ -223,7 +227,7 @@
       </div>
     </div>
 
-    <nav class="rail tabs" id="catTabs" aria-label="분류">
+    <nav class="tabs" id="catTabs" aria-label="분류">
       <button class="tab" type="button" data-cat="전체" aria-selected="true">전체 <span class="n">48</span></button>
       <button class="tab" type="button" data-cat="관광지" aria-selected="false">관광지 <span class="n">15</span></button>
       <button class="tab" type="button" data-cat="맛집·카페" aria-selected="false">맛집·카페 <span class="n">19</span></button>
