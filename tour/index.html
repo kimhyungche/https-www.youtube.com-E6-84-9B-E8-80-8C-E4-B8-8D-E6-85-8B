@@ -263,9 +263,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .ytMenu .ytIc{font-size:20px;line-height:1;color:var(--celadon)}
 .ytMenu .ytNm{flex:1;min-width:0;font-size:16.5px;font-weight:600;line-height:1.4}
 .ytMenu .ytGo{color:var(--faint);font-size:18px}
-.ytHint{margin:9px 2px 0;font-size:13.5px;color:var(--muted);line-height:1.55}
 
 /* ───────── 마을 네비게이션 메뉴 (허브) ───────── */
+.menuList{display:grid;gap:10px}
 .vilMenu{
   display:flex;align-items:center;gap:12px;
   width:100%;min-height:68px;padding:10px 16px;
@@ -574,24 +574,21 @@ footer b{color:var(--muted)}
     </section>
 
     <section class="sec">
-      <button class="vilMenu" type="button" data-go="villages">
-        <span class="vIc" aria-hidden="true">🏘️</span>
-        <span class="vTxt">
-          <span class="vNm">강진 전체 마을 네비게이션</span>
-          <span class="vSub">11개 읍·면 293개 마을 · 네이버 지도·카카오맵 바로 열기</span>
-        </span>
-        <span class="vGo" aria-hidden="true">›</span>
-      </button>
-      <p class="ytHint">법정리 112곳 아래 마을 293곳을 이름으로 찾거나 읍·면별로 골라 지도로 넘어갑니다.</p>
-    </section>
-
-    <section class="sec">
-      <button class="ytMenu" type="button" data-go="videos">
-        <span class="ytIc" aria-hidden="true">🎬</span>
-        <span class="ytNm">강진 소개 영상 (검색·보기)</span>
-        <span class="ytGo" aria-hidden="true">›</span>
-      </button>
-      <p class="ytHint">김형채가 강진을 노래한 영상 25편을 모아 두었습니다.</p>
+      <div class="menuList">
+        <button class="vilMenu" type="button" data-go="villages">
+          <span class="vIc" aria-hidden="true">🏘️</span>
+          <span class="vTxt">
+            <span class="vNm">강진 전체 마을 네비게이션</span>
+            <span class="vSub">11개 읍·면 293개 마을 · 네이버 지도·카카오맵 바로 열기</span>
+          </span>
+          <span class="vGo" aria-hidden="true">›</span>
+        </button>
+        <button class="ytMenu" type="button" data-go="videos">
+          <span class="ytIc" aria-hidden="true">🎬</span>
+          <span class="ytNm">강진 소개 영상 (검색·보기)</span>
+          <span class="ytGo" aria-hidden="true">›</span>
+        </button>
+      </div>
     </section>
 
     <footer>
