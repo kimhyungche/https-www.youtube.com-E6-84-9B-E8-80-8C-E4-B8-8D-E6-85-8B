@@ -943,7 +943,7 @@ function vidThumb(id){ return "https://i.ytimg.com/vi/" + encodeURIComponent(id)
 function vidHTML(v){
   const meta = [v.d, v.c].filter(Boolean).join(" · ");
   return '<a class="vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.i) + '" target="_blank" rel="noopener">'
-    + '<img class="vth" src="' + esc(vidThumb(v.i)) + '" alt="" width="104" height="58" loading="lazy" decoding="async">'
+    + '<img class="vth" src="' + esc(vidThumb(v.i)) + '" data-vid="' + esc(v.i) + '" alt="" width="104" height="58" loading="lazy" decoding="async">'
     + '<span class="txt"><span class="vt">' + esc(v.t) + '</span>'
     + (meta ? '<span class="vd">' + esc(meta) + '</span>' : "")
     + '</span><span class="go" aria-hidden="true">›</span></a>';
@@ -972,6 +972,14 @@ function closeVideos(){
   $("#favCntHome").textContent = favCount();
   window.scrollTo(0, 0);
 }
+
+/* 유튜브 썸네일이 안 열리면(피클 미니앱은 바깥 인터넷을 막는다) 페이지와 함께 담아 둔 thumbs/<id>.jpg 로 바꾼다 */
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (!t || t.tagName !== "IMG" || !t.classList || !t.classList.contains("vth") || t.dataset.fb) return;
+  t.dataset.fb = "1";
+  t.src = "thumbs/" + encodeURIComponent(t.dataset.vid) + ".jpg";
+}, true);
 
 /* ── 강진 전체 마을 네비게이션 (별도 화면) ── */
 let vilArea = "전체";
