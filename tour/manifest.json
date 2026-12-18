@@ -1,0 +1,27 @@
+{
+  "name": "강진투어",
+  "short_name": "강진투어",
+  "description": "전남 강진 11개 읍·면 관광지·맛집·숙박 79곳 안내",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a1e18",
+  "theme_color": "#1c5644",
+  "icons": [
+    {
+      "src": "tour-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "tour-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
