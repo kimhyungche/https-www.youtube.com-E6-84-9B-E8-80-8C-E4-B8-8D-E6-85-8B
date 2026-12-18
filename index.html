@@ -645,6 +645,71 @@
     }
   }
 
+  /* ── 인앱 유튜브 영상 팝업 플레이어 ─────────────────────────────
+     GitHub Pages 웹사이트·홈 화면 PWA에서 영상 줄을 누르면 m.youtube.com 으로 나가지 않고
+     이 모달에서 바로 재생한다. 피클 미니앱(pickle://)·파일 뷰어에서는 가로채지 않고
+     원래 <a href> 직링크로 연다(아래 스크립트의 playerAllowed 참고). */
+  html.vp-open, html.vp-open body{ overflow:hidden; }
+  .vplayer{
+    position:fixed; inset:0; z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    padding:12px;
+    padding-top:calc(12px + env(safe-area-inset-top));
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  }
+  .vplayer-bg{ position:absolute; inset:0; background:rgba(16,11,5,.74); }
+  .vplayer-card{
+    position:relative; width:100%; max-width:680px; max-height:100%;
+    display:flex; flex-direction:column;
+    background:var(--card); color:var(--ink);
+    border:1px solid var(--brass-2); border-radius:18px;
+    box-shadow:0 24px 60px -18px rgba(0,0,0,.7);
+  }
+  .vplayer-head{
+    display:flex; align-items:flex-start; gap:10px;
+    padding:14px 14px 10px 16px;
+  }
+  .vplayer-headTxt{ flex:1 1 auto; min-width:0; }
+  .vplayer-kicker{
+    margin:0 0 2px; font-size:11.5px; font-weight:700;
+    letter-spacing:.12em; color:var(--brass);
+  }
+  .vplayer-title{
+    margin:0; font-family:Hahmlet, "Nanum Myeongjo", serif;
+    font-size:17px; line-height:1.35; font-weight:700; color:var(--ink);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .vplayer-frame{
+    position:relative; width:100%; aspect-ratio:16/9; background:#000;
+  }
+  .vplayer-frame iframe{
+    position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
+  }
+  .vplayer-foot{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    padding:10px 14px 12px 16px;
+    border-top:1px solid var(--line-soft);
+  }
+  .vplayer-close{
+    flex:1 1 120px; min-height:48px; padding:0 18px;
+    border:1px solid var(--brass); border-radius:12px;
+    background:var(--brass); color:var(--brass-ink);
+    font-family:inherit; font-size:15.5px; font-weight:700;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+  }
+  .vplayer-open{
+    flex:1 1 170px; min-height:48px; padding:0 12px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--paper-2); color:var(--brass);
+    font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap;
+  }
+  .vplayer-close:active, .vplayer-open:active{ transform:translateY(1px); }
+  @media (min-width:720px){
+    .vplayer-title{ font-size:19px; }
+  }
+
   /* ── GitHub Pages: 접힌 검색창과 '🔍 제목 검색' 토글 막대 ── */
   .search input{padding:13px 8px; font-size:16px;}
 
@@ -1345,6 +1410,25 @@
 
 <button class="top" id="top" type="button" aria-label="맨 위로">▲</button>
 <div class="toast" id="toast" role="status"></div>
+
+<!-- 인앱 유튜브 영상 팝업 플레이어 — GitHub Pages 웹사이트·홈 화면 PWA 에서만 열린다.
+     피클 미니앱에서는 가로채지 않고 원래 <a href> 직링크로 나간다. -->
+<div class="vplayer" id="vplayer" hidden>
+  <div class="vplayer-bg" id="vplayerBg" aria-hidden="true"></div>
+  <div class="vplayer-card" role="dialog" aria-modal="true" aria-labelledby="vplayerTitle">
+    <div class="vplayer-head">
+      <div class="vplayer-headTxt">
+        <p class="vplayer-kicker">▶ 유튜브 영상</p>
+        <h2 class="vplayer-title" id="vplayerTitle"></h2>
+      </div>
+    </div>
+    <div class="vplayer-frame" id="vplayerFrame"></div>
+    <div class="vplayer-foot">
+      <button class="vplayer-close" id="vplayerClose" type="button">✕ 닫기</button>
+      <a class="vplayer-open" id="vplayerOpen" rel="noopener">유튜브에서 직접 열기 ↗</a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -2103,14 +2187,17 @@
     return false;
   }
   function histView(){
-    return {chip: chip, q: query, sw: histSwOpen(), dr: histDrawerOpen()};
+    return {chip: chip, q: query, sw: histSwOpen(), dr: histDrawerOpen(), pv: playerId};
   }
   function histSame(a, b){
     return !!a && !!b && a.chip === b.chip && a.q === b.q &&
-           !!a.sw === !!b.sw && !!a.dr === !!b.dr;
+           !!a.sw === !!b.sw && !!a.dr === !!b.dr &&
+           (a.pv || "") === (b.pv || "");
   }
   function histMake(depth, v, y){
+    var pv = v.pv || "";
     return {yt:1, d:depth, chip:v.chip, q:v.q, sw:!!v.sw, dr:!!v.dr,
+            pv:pv, pt:(pv ? (v.pt || (pv === playerId ? playerTitle : "")) : ""),
             y:(typeof y === "number" ? Math.max(0, Math.round(y)) : histScroll())};
   }
   function histWrite(st){
@@ -2249,6 +2336,13 @@
     }
     render();
 
+    /* 영상 팝업 칸 — 뒤로가기로 팝업만 닫히고, 앞으로가기로 다시 열린다 */
+    var wantPv = st.pv || "";
+    if (wantPv !== playerId){
+      if (wantPv) showPlayer(wantPv, st.pt || "");
+      else hidePlayer();
+    }
+
     var y = (typeof st.y === "number" && st.y >= 0) ? st.y : 0;
     try { window.scrollTo(0, y); } catch(e){}
     try {
@@ -2288,12 +2382,140 @@
     histWrite(histCur);
   }
 
+  /* ── 인앱 유튜브 영상 팝업 플레이어 ─────────────────────────
+     GitHub Pages 웹사이트·홈 화면 PWA 에서만: 영상 줄(a.row)·새 영상 띠 제목(a.news-title)을
+     누르면 m.youtube.com 으로 나가지 않고 앱 안 모달에서 바로 재생한다(embed, autoplay).
+     모달을 열 때 히스토리 칸을 하나 쌓고(pv) 뒤로가기·✕ 닫기·배경·Esc 로 팝업만 닫히며
+     보던 목록·검색·스크롤 자리에 그대로 머문다.
+
+     피클 미니앱(WebView, pickle://)·파일 뷰어·다른 화면 안의 미리보기에서는 가로채지
+     않는다 — HTML 의 <a href> 직링크 구조와 미니앱 링크 한도(99개)는 그대로다. */
+  var vp = {
+    box: document.getElementById("vplayer"),
+    bg: document.getElementById("vplayerBg"),
+    frame: document.getElementById("vplayerFrame"),
+    title: document.getElementById("vplayerTitle"),
+    close: document.getElementById("vplayerClose"),
+    open: document.getElementById("vplayerOpen")
+  };
+  var playerId = "";
+  var playerTitle = "";
+  var playerAnchor = null;
+
+  /* 웹사이트(https/http)의 맨 화면일 때만 팝업으로 가로챈다 — 피클 미니앱·미리보기 제외 */
+  function playerAllowed(){
+    try {
+      if (!(location.protocol === "http:" || location.protocol === "https:")) return false;
+      if (window.top !== window.self) return false;
+      if (/pickle/i.test(String(navigator.userAgent || ""))) return false;
+      var h = String(location.hostname || "");
+      if (h && !/(^|\.)github\.io$/i.test(h) && h !== "localhost" && h !== "127.0.0.1") return false;
+      return true;
+    } catch(e){ return false; }
+  }
+  function ytIdFromHref(href){
+    var m = String(href || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+  function showPlayer(vid, title){
+    if (!vp.box || !vid) return;
+    playerId = vid;
+    playerTitle = title || (BYID[vid] ? BYID[vid].t : "") || "유튜브 영상";
+    vp.title.textContent = playerTitle;
+    vp.open.setAttribute("href", watchUrl(vid));
+    vp.open.setAttribute("target", "_blank");
+    vp.frame.textContent = "";
+    var ifr = document.createElement("iframe");
+    ifr.src = "https://www.youtube.com/embed/" + encodeURIComponent(vid) +
+              "?autoplay=1&playsinline=1&rel=0";
+    ifr.title = playerTitle;
+    ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen");
+    ifr.setAttribute("allowfullscreen", "");
+    ifr.setAttribute("frameborder", "0");
+    ifr.setAttribute("playsinline", "");
+    vp.frame.appendChild(ifr);
+    vp.box.hidden = false;
+    document.documentElement.classList.add("vp-open");
+    try { vp.close.focus({preventScroll: true}); } catch(e){ try { vp.close.focus(); } catch(e2){} }
+  }
+  function hidePlayer(){
+    if (!vp.box) return;
+    var was = playerId;
+    playerId = "";
+    playerTitle = "";
+    vp.frame.textContent = "";        /* iframe 을 없애 재생을 멈춘다 */
+    vp.box.hidden = true;
+    vp.open.removeAttribute("href");
+    vp.open.removeAttribute("target");
+    document.documentElement.classList.remove("vp-open");
+    if (was && playerAnchor && playerAnchor.focus){
+      try { playerAnchor.focus({preventScroll: true}); } catch(e){}
+    }
+    playerAnchor = null;
+  }
+  /* 영상 줄을 눌렀을 때 — 지금 스크롤 자리를 적어 두고 팝업 칸을 하나 쌓은 뒤 연다 */
+  function openPlayer(vid, title, anchor){
+    if (!vid || playerId) return false;
+    playerAnchor = anchor || null;
+    var y0 = histScroll();
+    if (!title) title = (BYID[vid] ? BYID[vid].t : "") || "유튜브 영상";
+    if (!histCur){
+      showPlayer(vid, title);
+      return true;
+    }
+    histSaveY(y0);                    /* 떠나는 칸(목록)에 스크롤 자리를 적어 둔다 */
+    var v = histView();
+    v.pv = vid;
+    v.pt = title;
+    histPush(v, y0, y0);              /* 새 칸(pv) → 뒤로가기로 팝업만 닫힌다 */
+    showPlayer(vid, title);
+    return true;
+  }
+  /* ✕ 닫기·배경·Esc: 쌓아 둔 팝업 칸이 있으면 history.back() 으로 닫는다(빈 칸 없음) */
+  function closePlayer(){
+    if (!playerId) return;
+    var st = null;
+    try { st = history.state; } catch(e){}
+    if (st && st.yt === 1 && st.pv && st.d === histDepth && st.d > 0){
+      try { window.history.back(); return; } catch(e){}
+    }
+    hidePlayer();
+    if (histCur && histCur.pv) histReplace(histView(), histScroll());
+  }
+  function wirePlayer(){
+    if (!vp.box) return;
+    document.addEventListener("click", function(ev){
+      if (!playerAllowed()) return;
+      var t = ev.target;
+      var a = (t && t.closest) ? t.closest("a.row, a.news-title") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("youtube.com/watch") < 0 && href.indexOf("youtu.be/") < 0) return;
+      var vid = a.getAttribute("data-id") || ytIdFromHref(href);
+      if (!vid) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   /* 새 탭·새 창은 그대로 */
+      ev.preventDefault();
+      var tEl = a.querySelector(".t");
+      var title = tEl ? tEl.textContent : (a.textContent || "").replace(/\s+/g, " ").trim();
+      openPlayer(vid, title, a);
+    });
+    vp.bg.addEventListener("click", closePlayer);
+    vp.close.addEventListener("click", closePlayer);
+    document.addEventListener("keydown", function(ev){
+      if ((ev.key === "Escape" || ev.key === "Esc") && playerId){
+        ev.preventDefault();
+        closePlayer();
+      }
+    });
+  }
+
   /* ── 시작 ───────────────────────────────── */
   indexStatic();
   buildChips();
   render();
   wireNews();
   histInit();
+  wirePlayer();
   if (HAS_BACKEND) setTimeout(function(){ softCheck(true); }, 500);
   /* ── GitHub Pages: 검색창은 처음엔 접혀 있고, '🔍 제목 검색'을 누르면 펼쳐진다 ── */
   var searchWrap = document.getElementById("searchWrap");
