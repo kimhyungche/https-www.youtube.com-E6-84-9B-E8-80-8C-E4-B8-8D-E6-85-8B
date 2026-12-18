@@ -486,6 +486,86 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   color:#FFFDF5;font-size:24px;line-height:1;cursor:pointer;opacity:.82;
 }
 .instX:active{background:rgba(255,255,255,.12)}
+.instVoice{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;margin:8px 0 2px;padding:0 13px;
+  border:1px solid rgba(232,206,146,.6);border-radius:12px;
+  background:rgba(255,253,245,.1);color:#FFFDF5;
+  font:inherit;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;white-space:nowrap;
+}
+.instVoice:active{transform:translateY(1px)}
+.instVoice[aria-pressed="true"]{background:#E8CE92;border-color:#E8CE92;color:#124E42}
+.instVoice.instCall{animation:instCallBar 1.3s ease-in-out infinite}
+@keyframes instCallBar{
+  0%,100%{box-shadow:0 0 0 0 rgba(232,206,146,.65)}
+  50%{box-shadow:0 0 0 9px rgba(232,206,146,0)}
+}
+
+/* ───────── 카톡 설치 안내 팝업 (모달) ───────── */
+.instModal{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  padding:18px 14px calc(18px + env(safe-area-inset-bottom));
+  background:rgba(8,28,24,.62);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.instCard{
+  width:100%;max-width:430px;max-height:calc(100vh - 40px);overflow-y:auto;
+  padding:22px 18px 18px;
+  border-radius:22px;
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--gold-line);
+  box-shadow:0 26px 60px -20px rgba(0,0,0,.6);
+  animation:instPop .18s ease-out;
+}
+@keyframes instPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.instEyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.instCard h2{margin:0;font-size:22px;line-height:1.32;letter-spacing:-.01em;color:var(--ink)}
+.instLead{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.instSteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.instSteps li{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 12px;border-radius:14px;
+  background:var(--ground2);border:1px solid var(--line);
+  font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.01em;
+}
+.instSteps .num{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--celadon-deep);color:#F2DCA8;font-size:14.5px;font-weight:800;
+}
+.instSteps .k{
+  display:inline-block;padding:1px 7px;border-radius:7px;
+  background:var(--celadon-deep);color:#FFFDF5;font-size:14.5px;font-weight:800;
+  white-space:nowrap;
+}
+.instBig{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;min-height:58px;margin-top:16px;padding:0 14px;
+  border-radius:16px;
+  background:linear-gradient(150deg,#124E42,#1D6A58);
+  color:#FFFDF5;font:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;
+  box-shadow:0 10px 22px -14px rgba(14,63,53,.9);
+  cursor:pointer;transition:transform .12s ease;
+}
+.instBig:active{transform:scale(.985)}
+.instBig .bIc{font-size:20px;line-height:1}
+.instBig[aria-pressed="true"]{background:linear-gradient(150deg,#8F6A1E,#B98A30);color:#FFFDF5}
+.instBig[aria-pressed="true"] .bIc{animation:guidePulse 1.5s ease-in-out infinite}
+.instBig.instCall{animation:instCallBig 1.3s ease-in-out infinite}
+@keyframes instCallBig{
+  0%,100%{box-shadow:0 0 0 0 rgba(168,122,34,.6),0 10px 22px -14px rgba(14,63,53,.9)}
+  50%{box-shadow:0 0 0 12px rgba(168,122,34,0),0 10px 22px -14px rgba(14,63,53,.9)}
+}
+.instNote{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
+.instClose{
+  display:block;width:100%;min-height:48px;margin-top:10px;
+  border-radius:14px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font:inherit;font-size:15.5px;font-weight:700;
+  cursor:pointer;
+}
+.instClose:active{background:var(--fill)}
 
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
@@ -526,6 +606,9 @@ footer b{color:var(--muted)}
 <body>
 <!-- 앱 설치 안내 띠: 카톡·아이폰·크롬에서만 채워지고, 앱으로 열면 숨는다 -->
 <div id="instBar" class="instBar" role="region" aria-label="앱 설치 안내" hidden></div>
+<!-- 카톡 설치 안내 팝업(모달): 카톡에서 처음 열었을 때만 JS가 채워 보여 준다 -->
+<div id="instModal" class="instModal" role="dialog" aria-modal="true" aria-labelledby="instModalTitle" hidden></div>
+<audio id="instAudio" src="install_guide.mp3" preload="none" playsinline></audio>
 <div class="wrap">
 
   <!-- ═══════════ 첫 화면: 허브 ═══════════ -->
@@ -751,7 +834,10 @@ guideBtn.addEventListener("click", () => {
     sayGuide("음성 안내를 재생하지 못했습니다. 잠시 뒤 다시 눌러 보세요.");
   });
 });
-guide.addEventListener("play", () => setGuideUI(true));
+guide.addEventListener("play", () => {
+  setGuideUI(true);
+  try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
+});
 guide.addEventListener("pause", () => setGuideUI(false));
 guide.addEventListener("ended", () => {
   setGuideUI(false);
@@ -1115,13 +1201,18 @@ $("#qList").addEventListener("input", e => {
 
 /* ── 앱 설치 안내 띠 (PWA) ─────────────────────────────────────
    · 카톡 인앱 브라우저: 바로 설치가 안 되니 다른 브라우저로 여는 방법을 알려 준다.
+     + 처음 열면 단계 안내 · 음성 안내가 든 모달 팝업을 띄운다(닫으면 7일간 안 뜸).
    · 아이폰 Safari: 공유 → 홈 화면에 추가를 알려 준다.
    · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
    · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
 const INST_KEY = "gangjin_tour_install_hide";
+const INST_MODAL_KEY = "gangjin_tour_install_modal_hide";
 const instBar = $("#instBar");
+const instModal = $("#instModal");
+const instAudio = $("#instAudio");
 let instPrompt = null;
 let instClosed = false;
+let instAutoTried = false;
 
 function instUA(){
   try { return String(navigator.userAgent || ""); } catch(e){ return ""; }
@@ -1148,6 +1239,12 @@ function instDismissed(){
     return t > 0 && (Date.now() - t) < 7 * 24 * 3600 * 1000;
   } catch(e){ return false; }
 }
+function instModalDismissed(){
+  try {
+    const t = Number(localStorage.getItem(INST_MODAL_KEY) || 0);
+    return t > 0 && (Date.now() - t) < 7 * 24 * 3600 * 1000;
+  } catch(e){ return false; }
+}
 function instTop(h){
   try {
     if (document.documentElement && document.documentElement.style)
@@ -1163,6 +1260,7 @@ function instClear(){
   instTop("0px");
 }
 const INST_X = '<button class="instX" type="button" data-inst="close" aria-label="설치 안내 닫기">×</button>';
+const INST_VOICE = '<button class="instVoice" type="button" data-inst="voice" aria-pressed="false">🔊 음성</button>';
 function instShow(html){
   if (!instBar) return;
   instBar.innerHTML = html;
@@ -1170,12 +1268,163 @@ function instShow(html){
   try {
     (typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame : (f => f()))(instFit);
   } catch(e){ instFit(); }
+  instSetVoiceUI(!!(instAudio && !instAudio.paused));
 }
 function instHide(){
   instClosed = true;
   try { localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
   instClear();
+  instModalClose(true);
 }
+
+/* ── 설치 안내 음성 (install_guide.mp3 / 아이폰 카톡은 install_guide_ios.mp3) ── */
+function instGuideFile(ios){ return ios ? "install_guide_ios.mp3" : "install_guide.mp3"; }
+function instSetVoiceUI(playing){
+  try {
+    const big = document.querySelector("#instVoiceBig");
+    if (big){
+      big.setAttribute("aria-pressed", playing ? "true" : "false");
+      big.innerHTML = playing
+        ? '<span class="bIc" aria-hidden="true">⏸️</span><span>설치 방법 음성 멈추기</span>'
+        : '<span class="bIc" aria-hidden="true">🔊</span><span>설치 방법 음성으로 듣기</span>';
+      if (big.classList) big.classList.toggle("instCall", false);
+    }
+  } catch(e){}
+  try {
+    const bs = document.querySelectorAll ? document.querySelectorAll('#instBar [data-inst="voice"]') : [];
+    for (let i = 0; i < bs.length; i++){
+      bs[i].setAttribute("aria-pressed", playing ? "true" : "false");
+      bs[i].textContent = playing ? "⏸️ 멈추기" : "🔊 음성";
+      if (bs[i].classList) bs[i].classList.toggle("instCall", false);
+    }
+  } catch(e){}
+}
+function instSetNote(msg){
+  try {
+    const n = document.querySelector("#instVoiceNote");
+    if (n){ n.hidden = !msg; n.textContent = msg || ""; }
+  } catch(e){}
+}
+function instVoicePrompt(){
+  /* 브라우저 정책으로 자동 재생이 막혔을 때: 음성 단추를 깜빡여 눌러 달라고 알린다 */
+  try {
+    const big = document.querySelector("#instVoiceBig");
+    if (big && big.classList) big.classList.add("instCall");
+  } catch(e){}
+  try {
+    const bs = document.querySelectorAll ? document.querySelectorAll('#instBar [data-inst="voice"]') : [];
+    for (let i = 0; i < bs.length; i++){ if (bs[i].classList) bs[i].classList.add("instCall"); }
+  } catch(e){}
+}
+function instPlayToggle(){
+  const a = instAudio;
+  if (!a) return;
+  if (!a.paused){ try { a.pause(); } catch(e){} return; }
+  try { if (a.ended || (a.duration && a.currentTime >= a.duration - 0.05)) a.currentTime = 0; } catch(e){}
+  let p;
+  try { p = a.play(); } catch(e){ instSetVoiceUI(false); instVoicePrompt(); return; }
+  if (p && p.catch) p.catch(() => { instSetVoiceUI(false); instVoicePrompt(); });
+}
+if (instAudio && instAudio.addEventListener){
+  instAudio.addEventListener("play", () => {
+    try { if (guide && !guide.paused) guide.pause(); } catch(e){}
+    instSetNote("");
+    instSetVoiceUI(true);
+  });
+  instAudio.addEventListener("pause", () => instSetVoiceUI(false));
+  instAudio.addEventListener("ended", () => instSetVoiceUI(false));
+  instAudio.addEventListener("error", () => {
+    instSetVoiceUI(false);
+    instSetNote("음성 안내를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.");
+  });
+}
+/* 히어로의 음성 안내(tour_guide.mp3)를 틀면 설치 안내 음성은 guide의 play 처리에서 멈춘다 */
+
+/* ── 카톡 설치 안내 팝업 (모달) ── */
+function instStepsHtml(ios){
+  const step = (n, html) => '<li><span class="num">' + n + '</span><span>' + html + '</span></li>';
+  if (ios){
+    return step(1, '화면 <b>오른쪽 위</b> <span class="k">⋯</span> 누르기')
+         + step(2, '<span class="k">Safari로 열기</span> 누르기')
+         + step(3, '<span class="k">공유(□↑)</span> 누르기')
+         + step(4, '<span class="k">홈 화면에 추가</span> 누르기');
+  }
+  return step(1, '화면 <b>오른쪽 아래</b> <span class="k">⋮</span> 누르기')
+       + step(2, '<span class="k">다른 브라우저로 열기</span> 누르기')
+       + step(3, '위쪽 <span class="k">앱 설치하기</span> 버튼 누르기');
+}
+function instModalHtml(ios){
+  return '<div class="instCard">'
+    + '<p class="instEyebrow">카톡에서 설치하는 방법</p>'
+    + '<h2 id="instModalTitle">📲 강진투어를 홈 화면에 설치할까요?</h2>'
+    + '<p class="instLead">카톡 안에서는 바로 설치가 안 돼요. 아래 순서대로 몇 번만 눌러 주세요.</p>'
+    + '<ol class="instSteps">' + instStepsHtml(ios) + '</ol>'
+    + '<button class="instBig" id="instVoiceBig" type="button" data-inst="voice" aria-pressed="false" aria-controls="instAudio">'
+      + '<span class="bIc" aria-hidden="true">🔊</span><span>설치 방법 음성으로 듣기</span></button>'
+    + '<p class="instNote" id="instVoiceNote" hidden></p>'
+    + '<button class="instClose" type="button" data-inst="modal-close">닫기</button>'
+    + '</div>';
+}
+function instLockScroll(on){
+  try { if (document.body && document.body.style) document.body.style.overflow = on ? "hidden" : ""; } catch(e){}
+}
+function instModalCanShow(){
+  if (!instModal) return false;
+  if (instStandalone() || instEmbedded()) return false;
+  if (instDismissed() || instModalDismissed()) return false;
+  return /KAKAOTALK/i.test(instUA());
+}
+function instModalShow(){
+  if (!instModalCanShow()) return;
+  const ios = /iPhone|iPad|iPod/i.test(instUA());
+  instModal.innerHTML = instModalHtml(ios);
+  instModal.hidden = false;
+  instLockScroll(true);
+  instSetNote("");
+  instSetVoiceUI(false);
+  try {
+    const want = instGuideFile(ios);
+    const cur = instAudio ? String(instAudio.getAttribute("src") || "") : "";
+    if (instAudio && cur.indexOf(want) < 0){
+      instAudio.setAttribute("src", want);
+      if (typeof instAudio.load === "function") instAudio.load();
+    }
+  } catch(e){}
+  try {
+    const big = document.querySelector("#instVoiceBig");
+    if (big && big.focus) big.focus({ preventScroll: true });
+  } catch(e){}
+  /* 페이지를 열자마자 음성을 틀어 본다. 막히면 인라인 정책상 instVoicePrompt로 단추를 깜빡인다 */
+  try {
+    setTimeout(() => {
+      if (instAutoTried || !instModal || instModal.hidden) return;
+      instAutoTried = true;
+      if (instAudio && instAudio.paused) instPlayToggle();
+    }, 350);
+  } catch(e){}
+}
+function instModalClose(saveKey){
+  if (instModal){ instModal.hidden = true; instModal.innerHTML = ""; }
+  if (saveKey !== false){ try { localStorage.setItem(INST_MODAL_KEY, String(Date.now())); } catch(e){} }
+  instLockScroll(false);
+  try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
+  instSetVoiceUI(false);
+}
+if (instModal && instModal.addEventListener){
+  instModal.addEventListener("click", e => {
+    if (e && e.target === instModal){ instModalClose(true); return; }
+    const t = e && e.target && e.target.closest ? e.target.closest("[data-inst]") : null;
+    if (!t || !t.dataset) return;
+    if (t.dataset.inst === "voice"){ instPlayToggle(); return; }
+    if (t.dataset.inst === "modal-close"){ instModalClose(true); return; }
+  });
+}
+try {
+  document.addEventListener("keydown", e => {
+    if (e && (e.key === "Escape" || e.key === "Esc") && instModal && !instModal.hidden) instModalClose(true);
+  });
+} catch(e){}
+
 function instRender(){
   if (!instBar || instClosed) return;
   if (instStandalone() || instEmbedded() || instDismissed()){ instClear(); return; }
@@ -1183,9 +1432,9 @@ function instRender(){
   const kakao = /KAKAOTALK/i.test(ua);
   const ios = /iPhone|iPad|iPod/i.test(ua);
   if (kakao && ios){
-    instShow('<div class="instIn"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 위 [⋯] → [Safari로 열기]를 누른 뒤, 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요!</div>' + INST_X + '</div>');
+    instShow('<div class="instIn"><div class="instCol"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 위 [⋯] → [Safari로 열기]를 누른 뒤, 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요!</div>' + INST_VOICE + '</div>' + INST_X + '</div>');
   } else if (kakao){
-    instShow('<div class="instIn"><div class="instTxt"><b>📲 바탕화면에 앱으로 깔기:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 아래 [⋮] → [다른 브라우저로 열기]를 누르시면 \'앱 설치\' 버튼이 뜹니다!</div>' + INST_X + '</div>');
+    instShow('<div class="instIn"><div class="instCol"><div class="instTxt"><b>📲 바탕화면에 앱으로 깔기:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 아래 [⋮] → [다른 브라우저로 열기]를 누르시면 \'앱 설치\' 버튼이 뜹니다!</div>' + INST_VOICE + '</div>' + INST_X + '</div>');
   } else if (ios){
     instShow('<div class="instIn"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요</div>' + INST_X + '</div>');
   } else if (instPrompt){
@@ -1198,6 +1447,7 @@ if (instBar && instBar.addEventListener){
   instBar.addEventListener("click", e => {
     const t = e && e.target && e.target.closest ? e.target.closest("[data-inst]") : null;
     if (!t || !t.dataset) return;
+    if (t.dataset.inst === "voice"){ instPlayToggle(); return; }
     if (t.dataset.inst === "close"){ instHide(); return; }
     if (t.dataset.inst === "go" && instPrompt){
       const ev = instPrompt;
@@ -1235,6 +1485,7 @@ renderAreas();
 setGuideUI(false);
 $("#favCntHome").textContent = favCount();
 try { instRender(); } catch(e){}
+try { instModalShow(); } catch(e){}
 </script>
 </body>
 </html>
