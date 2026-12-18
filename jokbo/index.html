@@ -66,14 +66,14 @@ a{color:var(--celadon);text-decoration:underline;text-underline-offset:3px}
 .top{position:relative;overflow:hidden;color:#F6F0E1;
   background:radial-gradient(120% 120% at 92% -20%, #2C7C69 0%, rgba(44,124,105,0) 55%), linear-gradient(156deg,#0F3D33 0%, #1C6152 62%, #1F6B5A 100%);}
 .top::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(232,206,146,.35);box-shadow:0 0 0 26px rgba(232,206,146,.05),0 0 0 54px rgba(232,206,146,.03);pointer-events:none}
-.topIn{position:relative;z-index:1;padding:18px 16px 18px;display:flex;align-items:flex-start;gap:10px}
+.topIn{position:relative;z-index:1;padding:9px 12px 10px;display:flex;align-items:center;gap:6px}
 .topTxt{flex:1;min-width:0}
-.topSub0{font-size:.78rem;letter-spacing:.12em;color:#E4C688;font-weight:600;margin:0 0 4px}
-.top h1{font-size:1.46rem;line-height:1.28;color:#FFFDF5}
-.top h1 span{display:block;font-size:1.06rem;font-weight:500;color:#DCEBE0;margin-top:2px;letter-spacing:.02em}
-.topLead{margin:8px 0 0;font-size:.9rem;color:#DFEBE1;line-height:1.55}
-.topLead b{color:#FFF7DF}
-.fsbtns{display:flex;gap:6px;flex:0 0 auto;padding-top:2px}
+.top h1{font-size:clamp(.94rem,4.6vw,1.24rem);line-height:1.24;color:#FFFDF5;letter-spacing:-.02em}
+.top h1 span{font-size:.86em;font-weight:500;color:#DCEBE0;margin-left:.12em;letter-spacing:.01em}
+.topLead{margin:2px 0 0;font-size:.8rem;color:#DFEBE1;line-height:1.4;letter-spacing:-.01em}
+.topLead b{color:#FFF7DF;white-space:nowrap}
+.topLead .nw{white-space:nowrap}
+.fsbtns{display:flex;gap:5px;flex:0 0 auto}
 .fsbtns button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(232,206,146,.5);color:#F6EBCF;font-size:.95rem;font-weight:700;background:rgba(255,255,255,.06)}
 .fsbtns button:active{background:rgba(255,255,255,.18)}
 
@@ -83,12 +83,11 @@ a{color:var(--celadon);text-decoration:underline;text-underline-offset:3px}
 .sectHead h2{font-size:1.2rem}
 .sectHead p{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
 
-/* 빠른 이동 칩 */
-.jumps{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line2)}
-.jumps::-webkit-scrollbar{display:none}
-.jump{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.88rem;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
-.jump b{color:var(--gold);font-family:Hahmlet, serif}
-.jump:active{background:var(--bg2)}
+/* 빠른 이동 칩 — 3열 3줄 격자 (가로 스크롤 없음, 1세 시조 ~ 66세 시우 한눈에) */
+.jumps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 2px;padding:8px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+.jump{flex:0 0 calc((100% - 12px)/3);min-width:0;min-height:44px;padding:3px 4px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.84rem;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 4px;text-align:center;line-height:1.25}
+.jump b{color:var(--gold);font-family:Hahmlet, serif;white-space:nowrap}
+.jump:active{background:var(--gold-tint)}
 
 /* 뿌리찾기의 중요성 */
 .rootsCard{position:relative;margin:14px 0 4px;padding:18px 18px 16px 22px;background:linear-gradient(180deg, var(--card) 0%, #FBF4E2 100%);border:1px solid var(--gold-line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
@@ -298,7 +297,6 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .imgvHint{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;color:#E8DDBE;font-size:.8rem;pointer-events:none}
 
 @media (max-width:380px){
-  .top h1{font-size:1.3rem}
   .tlName{font-size:1.12rem}
   .tnm{font-size:1.02rem}
 }
@@ -309,9 +307,8 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 <header class="top">
   <div class="wrap topIn">
     <div class="topTxt">
-      <p class="topSub0">新羅金氏 璿源世系圖 · 두계공에서 현재까지</p>
       <h1>경주 김씨 두계공파 <span>선원세계도</span></h1>
-      <p class="topLead">시조 대보공 <b>김알지</b>에서 <b>66세 시우</b>까지 — 66대 직계와 94분의 세계도</p>
+      <p class="topLead">시조 <b>김알지</b> → <b>66세 시우</b> · <span class="nw">94분 세계도</span></p>
     </div>
     <div class="fsbtns" aria-label="글자 크기">
       <button type="button" id="fsDown" aria-label="글자 작게" title="글자 작게">가−</button>
@@ -355,7 +352,7 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
         <p>세월이 흘러도 후손들이 자신의 뿌리를 쉽게 찾아보고 자긍심을 품기를 바라는 마음으로, 이 세계도를 정성껏 모았습니다.</p>
       </div>
     </section>
-    <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><div class="rpRow"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button></div><div class="rpRow"><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_17"><b>65세</b><span>훈</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c66_1"><b>66세</b><span>시우</span></button></div></nav>
+    <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><div class="rpRow"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button></div><div class="rpRow"><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_17"><b>65세</b><span>훈</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c66_1"><b>66세</b><span>시우</span></button></div></nav>
     <div class="sectHead">
       <h2>나의 직계 — 시조에서 66세 시우까지</h2>
       <p>굵은 직계 한 줄기입니다. 큰 숫자는 대보공(시조) 기준 세수이고, 이름 아래에 경순왕·두계공 기준 세수를 함께 적었습니다.</p>
