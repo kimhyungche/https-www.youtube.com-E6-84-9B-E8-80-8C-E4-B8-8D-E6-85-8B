@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#124E42">
+<meta name="theme-color" content="#1c5644">
 <title>강진투어</title>
 <meta name="description" content="전남 강진 11개 읍·면 전체 안내. 관광지 29곳 · 맛집·카페 31곳 · 숙박 19곳, 모두 79곳과 마을 293곳을 골라 주소·운영시간·전화와 네이버 지도·카카오맵·로드뷰로 바로 넘어갑니다.">
 <meta name="application-name" content="강진투어">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="tour-icon.png">
 <link rel="apple-touch-icon" href="tour-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.json">
 <meta property="og:title" content="🗺️ 강진투어">
 <meta property="og:description" content="강진 11개 읍·면 · 관광지·맛집·숙박 79곳 · 김형채의 강진 영상">
 <meta property="og:type" content="website">
@@ -346,7 +346,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 
 /* ───────── 목록 화면 ───────── */
 .bar{
-  position:sticky;top:0;z-index:20;
+  position:sticky;top:var(--instTop,0px);z-index:20;
   display:flex;align-items:center;gap:10px;
   margin:0 -14px;padding:10px 14px calc(10px + 0px);
   background:color-mix(in srgb, var(--ground) 92%, transparent);
@@ -454,6 +454,39 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 .empty b{color:var(--ink)}
 
+/* ───────── 앱 설치 안내 띠 (PWA) ───────── */
+.instBar{
+  position:sticky;top:0;z-index:60;
+  padding:calc(9px + env(safe-area-inset-top)) 0 9px;
+  background:linear-gradient(150deg,#124E42,#1D6A58);
+  color:#FFFDF5;
+  border-bottom:1px solid rgba(232,206,146,.42);
+  box-shadow:0 10px 22px -16px rgba(14,63,53,.95);
+}
+.instIn{display:flex;align-items:flex-start;gap:6px;max-width:1080px;margin:0 auto;padding:0 8px 0 14px}
+.instCol{flex:1;min-width:0}
+.instTxt{
+  flex:1;min-width:0;padding-top:6px;
+  font-size:14.5px;line-height:1.5;letter-spacing:-.01em;
+}
+.instTxt b{color:#F2DCA8;font-weight:800}
+.instBtn{
+  display:block;width:100%;margin-top:10px;
+  min-height:46px;padding:0 16px;
+  border:0;border-radius:12px;
+  background:#E8CE92;color:#123F36;
+  font:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  cursor:pointer;
+}
+.instBtn:active{transform:translateY(1px)}
+.instX{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;
+  border:0;border-radius:50%;background:transparent;
+  color:#FFFDF5;font-size:24px;line-height:1;cursor:pointer;opacity:.82;
+}
+.instX:active{background:rgba(255,255,255,.12)}
+
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
 
@@ -491,6 +524,8 @@ footer b{color:var(--muted)}
 </style>
 </head>
 <body>
+<!-- 앱 설치 안내 띠: 카톡·아이폰·크롬에서만 채워지고, 앱으로 열면 숨는다 -->
+<div id="instBar" class="instBar" role="region" aria-label="앱 설치 안내" hidden></div>
 <div class="wrap">
 
   <!-- ═══════════ 첫 화면: 허브 ═══════════ -->
@@ -1078,10 +1113,120 @@ $("#qList").addEventListener("input", e => {
   showList();
 });
 
+/* ── 앱 설치 안내 띠 (PWA) ─────────────────────────────────────
+   · 카톡 인앱 브라우저: 바로 설치가 안 되니 다른 브라우저로 여는 방법을 알려 준다.
+   · 아이폰 Safari: 공유 → 홈 화면에 추가를 알려 준다.
+   · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
+   · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
+const INST_KEY = "gangjin_tour_install_hide";
+const instBar = $("#instBar");
+let instPrompt = null;
+let instClosed = false;
+
+function instUA(){
+  try { return String(navigator.userAgent || ""); } catch(e){ return ""; }
+}
+function instStandalone(){
+  try {
+    if (navigator.standalone === true) return true;
+    if (typeof window.matchMedia !== "function") return false;
+    return ["(display-mode: standalone)","(display-mode: fullscreen)","(display-mode: minimal-ui)"]
+      .some(q => { try { return window.matchMedia(q).matches; } catch(e){ return false; } });
+  } catch(e){ return false; }
+}
+function instDismissed(){
+  try {
+    const t = Number(localStorage.getItem(INST_KEY) || 0);
+    return t > 0 && (Date.now() - t) < 7 * 24 * 3600 * 1000;
+  } catch(e){ return false; }
+}
+function instTop(h){
+  try {
+    if (document.documentElement && document.documentElement.style)
+      document.documentElement.style.setProperty("--instTop", h);
+  } catch(e){}
+}
+function instFit(){
+  if (!instBar) return;
+  instTop((instBar.hidden || !instBar.offsetHeight) ? "0px" : instBar.offsetHeight + "px");
+}
+function instClear(){
+  if (instBar){ instBar.hidden = true; instBar.innerHTML = ""; }
+  instTop("0px");
+}
+const INST_X = '<button class="instX" type="button" data-inst="close" aria-label="설치 안내 닫기">×</button>';
+function instShow(html){
+  if (!instBar) return;
+  instBar.innerHTML = html;
+  instBar.hidden = false;
+  try {
+    (typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame : (f => f()))(instFit);
+  } catch(e){ instFit(); }
+}
+function instHide(){
+  instClosed = true;
+  try { localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
+  instClear();
+}
+function instRender(){
+  if (!instBar || instClosed) return;
+  if (instStandalone() || instDismissed()){ instClear(); return; }
+  const ua = instUA();
+  const kakao = /KAKAOTALK/i.test(ua);
+  const ios = /iPhone|iPad|iPod/i.test(ua);
+  if (kakao && ios){
+    instShow('<div class="instIn"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 위 [⋯] → [Safari로 열기]를 누른 뒤, 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요!</div>' + INST_X + '</div>');
+  } else if (kakao){
+    instShow('<div class="instIn"><div class="instTxt"><b>📲 바탕화면에 앱으로 깔기:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 아래 [⋮] → [다른 브라우저로 열기]를 누르시면 \'앱 설치\' 버튼이 뜹니다!</div>' + INST_X + '</div>');
+  } else if (ios){
+    instShow('<div class="instIn"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요</div>' + INST_X + '</div>');
+  } else if (instPrompt){
+    instShow('<div class="instIn"><div class="instCol"><div class="instTxt">홈 화면에 두고 한 번에 열 수 있어요.</div><button class="instBtn" type="button" data-inst="go">📲 바탕화면에 \'강진투어\' 앱 설치하기</button></div>' + INST_X + '</div>');
+  } else {
+    instClear();
+  }
+}
+if (instBar && instBar.addEventListener){
+  instBar.addEventListener("click", e => {
+    const t = e && e.target && e.target.closest ? e.target.closest("[data-inst]") : null;
+    if (!t || !t.dataset) return;
+    if (t.dataset.inst === "close"){ instHide(); return; }
+    if (t.dataset.inst === "go" && instPrompt){
+      const ev = instPrompt;
+      instPrompt = null;
+      instClear();
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(() => {}).catch(() => {});
+      } catch(err){}
+    }
+  });
+  try { window.addEventListener("resize", instFit); } catch(e){}
+}
+try {
+  window.addEventListener("beforeinstallprompt", e => {
+    try { e.preventDefault(); } catch(err){}
+    instPrompt = e;
+    instRender();
+  });
+  window.addEventListener("appinstalled", () => { instPrompt = null; instHide(); });
+} catch(e){}
+
+/* 서비스 워커: http/https에서만 등록한다(피클 미니앱 샌드박스 같은 곳에서 오류가 나지 않게). */
+try {
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator &&
+      typeof location !== "undefined" && String(location.protocol).startsWith("http")){
+    window.addEventListener("load", () => {
+      try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch(e){}
+    });
+  }
+} catch(e){}
+
 /* ── 시작 ── */
 renderAreas();
 setGuideUI(false);
 $("#favCntHome").textContent = favCount();
+try { instRender(); } catch(e){}
 </script>
 </body>
 </html>
