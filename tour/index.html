@@ -540,6 +540,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   background:var(--celadon-deep);color:#FFFDF5;font-size:14.5px;font-weight:800;
   white-space:nowrap;
 }
+.instTip{
+  margin:10px 0 0;padding:10px 12px;border-radius:13px;
+  background:rgba(232,206,146,.14);border:1px solid var(--gold-line);
+  font-size:14px;line-height:1.5;letter-spacing:-.01em;color:var(--ink);
+}
 .instBig{
   display:flex;align-items:center;justify-content:center;gap:9px;
   width:100%;min-height:58px;margin-top:16px;padding:0 14px;
@@ -1206,14 +1211,15 @@ $("#qList").addEventListener("input", e => {
    · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
    · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
 const INST_KEY = "gangjin_tour_install_hide_v2";
-const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v3";
-/* 2026-12-18: 팝업 키를 _v3로 올렸다(음성이 끝나면 팝업이 저절로 닫히도록 고친 판).
-   예전 키(_v1·_v2)에 남아 있던 '7일간 숨김' 시각은 더 읽지 않고 지운다.
-   → 팝업을 닫았던 기기에서도 카톡 설치 팝업이 다시 떠서 고친 음성을 들어 볼 수 있다. */
+const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v4";
+/* 2026-12-18: 팝업 키를 _v4로 올렸다(음성 끝에 '설치가 되면 … 적당한 위치에 놓으세요'를 덧붙인 판).
+   예전 키(_v1~_v3)에 남아 있던 '7일간 숨김' 시각은 더 읽지 않고 지운다.
+   → 팝업을 닫았던 기기에서도 카톡 설치 팝업이 다시 떠서 늘어난 음성을 들어 볼 수 있다. */
 try {
   localStorage.removeItem("gangjin_tour_install_hide");
   localStorage.removeItem("gangjin_tour_install_modal_hide");
   localStorage.removeItem("gangjin_tour_install_modal_hide_v2");
+  localStorage.removeItem("gangjin_tour_install_modal_hide_v3");
 } catch(e){}
 const instBar = $("#instBar");
 const instModal = $("#instModal");
@@ -1374,6 +1380,7 @@ function instModalHtml(ios){
     + '<h2 id="instModalTitle">📲 강진투어를 홈 화면에 설치할까요?</h2>'
     + '<p class="instLead">카톡 안에서는 바로 설치가 안 돼요. 아래 순서대로 몇 번만 눌러 주세요.</p>'
     + '<ol class="instSteps">' + instStepsHtml(ios) + '</ol>'
+    + '<p class="instTip">💡 설치 후 홈 화면 맨 뒤 페이지에 생기면 길게 눌러 원하는 자리로 옮겨 두세요.</p>'
     + '<button class="instBig" id="instVoiceBig" type="button" data-inst="voice" aria-pressed="false" aria-controls="instAudio">'
       + '<span class="bIc" aria-hidden="true">🔊</span><span>설치 방법 음성으로 듣기</span></button>'
     + '<p class="instNote" id="instVoiceNote" hidden></p>'
