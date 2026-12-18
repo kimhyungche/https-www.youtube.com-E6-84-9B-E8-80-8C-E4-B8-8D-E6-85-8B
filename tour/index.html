@@ -629,6 +629,49 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 .instClose:active{background:var(--fill)}
 
+/* ───────── 유튜브 영상 팝업 (모달) ───────── */
+.vidModal{
+  position:fixed;inset:0;z-index:210;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px 12px calc(16px + env(safe-area-inset-bottom));
+  background:rgba(8,28,24,.78);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.vidCard{
+  width:100%;max-width:720px;max-height:calc(100vh - 32px);overflow-y:auto;
+  border-radius:18px;
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--gold-line);
+  box-shadow:0 26px 60px -20px rgba(0,0,0,.7);
+  animation:instPop .18s ease-out;
+}
+.vidHead{display:flex;align-items:flex-start;gap:10px;padding:14px 12px 10px 16px}
+.vidTitle{
+  flex:1;min-width:0;margin:0;
+  font-family:Hahmlet, Pretendard, serif;font-size:17.5px;font-weight:600;
+  line-height:1.38;letter-spacing:-.01em;color:var(--ink);
+}
+.vidClose{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 12px;border-radius:12px;
+  background:var(--fill);border:1px solid var(--line);
+  font-size:14.5px;font-weight:700;white-space:nowrap;
+}
+.vidClose:active{transform:scale(.97)}
+.vidFrame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.vidFrame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.vidFoot{padding:10px 14px 14px}
+.vidOpen{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  width:100%;min-height:46px;padding:0 12px;
+  border-radius:12px;background:rgba(29,106,88,.1);color:var(--celadon);
+  font-size:14.5px;font-weight:700;
+}
+.vidOpen:active{transform:scale(.98)}
+@media (prefers-color-scheme: dark){
+  .vidOpen{background:rgba(143,214,188,.14);color:#8FD6BC}
+}
+
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
 
@@ -670,6 +713,8 @@ footer b{color:var(--muted)}
 <div id="instBar" class="instBar" role="region" aria-label="앱 설치 안내" hidden></div>
 <!-- 카톡 설치 안내 팝업(모달): 카톡에서 처음 열었을 때만 JS가 채워 보여 준다 -->
 <div id="instModal" class="instModal" role="dialog" aria-modal="true" aria-labelledby="instModalTitle" hidden></div>
+<!-- 유튜브 영상 팝업(모달): http(s) 웹에서 영상 카드의 유튜브 링크를 누르면 앱 안에서 바로 재생 -->
+<div id="vidModal" class="vidModal" role="dialog" aria-modal="true" aria-labelledby="vidModalTitle" hidden></div>
 <audio id="instAudio" src="install_guide.mp3" preload="none" playsinline></audio>
 <div class="wrap">
 
@@ -956,7 +1001,8 @@ function renderVideos(){
     ? items.map(vidHTML).join("")
     : '<div class="empty">‘' + esc(vq.trim()) + '’에 맞는 영상이 없습니다.<br>다른 말로 찾아보세요.</div>';
   $("#vidSub").textContent = items.length + "편"
-    + (q ? " · ‘" + vq.trim() + "’" : " · 제목을 누르면 유튜브에서 열립니다");
+    + (q ? " · ‘" + vq.trim() + "’"
+         : (vidModalAllowed() ? " · 제목을 누르면 앱에서 바로 재생됩니다" : " · 제목을 누르면 유튜브에서 열립니다"));
 }
 function openVideos(){
   pauseGuide();
@@ -1333,6 +1379,9 @@ function histView(){
   else if (!$("#videos").hidden) v = { scr:"videos", mode:"", key:"", q:"", filter:"전체", vq:vq, vilArea:"전체", vilQ:"" };
   else v = { scr:"villages", mode:"", key:"", q:"", filter:"전체", vq:vq, vilArea:vilArea, vilQ:vilQ };
   v.m = histModalOpen() ? 1 : 0;
+  /* 2026-12-19: 유튜브 영상 팝업(#vidModal)이 열려 있으면 그 영상 id·제목을 기록한다 */
+  v.vm = (vidModal && !vidModal.hidden && vidModalVid) ? vidModalVid : "";
+  v.vmt = (vidModal && !vidModal.hidden && vidModalVid) ? (vidModalTitle || "") : "";
   return v;
 }
 function histMake(depth, v, y){
@@ -1341,12 +1390,15 @@ function histMake(depth, v, y){
            vq:(typeof v.vq === "string") ? v.vq : "",
            vilArea:v.vilArea || "전체", vilQ:(typeof v.vilQ === "string") ? v.vilQ : "",
            m:v.m ? 1 : 0,
+           vm:(typeof v.vm === "string") ? v.vm : "",
+           vmt:(typeof v.vmt === "string") ? v.vmt : "",
            y:(typeof y === "number" ? Math.max(0, Math.round(y)) : histScroll()) };
 }
 function histSame(a, b){
   return !!a && !!b && a.scr === b.scr && a.mode === b.mode && a.key === b.key &&
          a.q === b.q && a.filter === b.filter && a.vq === b.vq &&
-         a.vilArea === b.vilArea && a.vilQ === b.vilQ && !!a.m === !!b.m;
+         a.vilArea === b.vilArea && a.vilQ === b.vilQ && !!a.m === !!b.m &&
+         a.vm === b.vm && a.vmt === b.vmt;
 }
 function histWrite(st){
   try { if (window.history && history.replaceState) history.replaceState(st, ""); } catch(e){}
@@ -1424,6 +1476,13 @@ function histOnModalOpen(){
   if (histSame(v, histCur)) return;
   histPush(v, histScroll(), histScroll());
 }
+/* 유튜브 영상 팝업(#vidModal)을 열었을 때 — 뒤로가기 한 번으로 이 팝업만 닫히도록 칸을 쌓는다 */
+function histOnVideoOpen(){
+  if (histApplying || !histCur) return;
+  var v = histView();
+  if (histSame(v, histCur)) return;
+  histPush(v, histScroll(), histScroll());
+}
 /* 팝업의 닫기 단추·배경·Esc·음성 끝 — 쌓아 둔 칸이 있으면 뒤로가기로 닫아 빈 칸을 남기지 않는다 */
 function histModalCloseUI(){
   if (!histModalOpen()) return;
@@ -1435,6 +1494,19 @@ function histModalCloseUI(){
     }
   } catch(e){}
   instModalClose(true);
+  histSync();
+}
+/* 유튜브 영상 팝업의 ✕ 닫기·배경·Esc — 쌓아 둔 칸이 있으면 뒤로가기로 닫아 빈 칸을 남기지 않는다 */
+function histVideoCloseUI(){
+  if (!vidModal || vidModal.hidden) return;
+  try {
+    var st = history.state;
+    if (!histApplying && st && st.gt === 1 && st.vm && st.d > 0){
+      history.back();
+      return;
+    }
+  } catch(e){}
+  vidModalClose(true);
   histSync();
 }
 /* 화면 안의 '← 전체 보기' 단추 — 쌓아 둔 칸이 있으면 처음 허브 칸으로 한 번에 돌아간다 */
@@ -1481,6 +1553,16 @@ function histApply(st){
     instModalClose(true);
   }
 
+  /* 유튜브 영상 팝업(#vidModal): 기록된 영상 id가 있으면 그대로 다시 띄우고, 없으면 닫는다 */
+  var wantV = (typeof st.vm === "string") ? st.vm : "";
+  if (wantV){
+    if (!vidModal || vidModal.hidden || vidModalVid !== wantV){
+      vidModalShow(wantV, st.vmt || "", { noHist:true });
+    }
+  } else if (vidModal && !vidModal.hidden){
+    vidModalClose(true);
+  }
+
   var y = (typeof st.y === "number" && st.y >= 0) ? st.y : 0;
   try { window.scrollTo(0, y); } catch(e){}
   try {
@@ -1512,6 +1594,26 @@ function histInit(){
 
 /* ── 사건 연결 ── */
 document.addEventListener("click", e => {
+  /* 유튜브 영상 링크는 http(s) 웹(깃허브 페이지·홈 화면 앱)에서만 앱 안 팝업(#vidModal)으로 가로챈다.
+     피클 미니앱(pickle:// 등)에서는 기존 <a href> 그대로 열린다. */
+  try {
+    if (vidModalAllowed() && e && !e.defaultPrevented &&
+        (typeof e.button !== "number" || e.button === 0) &&
+        !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+      const a = (e.target && e.target.closest) ? e.target.closest("a[href]") : null;
+      if (a && typeof a.getAttribute === "function" &&
+          !(a.closest && a.closest("#vidModal"))){
+        const vid = youtubeIdFromHref(a.getAttribute("href") || "");
+        if (vid){
+          e.preventDefault();
+          const vtEl = a.querySelector ? a.querySelector(".vt") : null;
+          const vTitle = String((vtEl && vtEl.textContent) || a.textContent || "").trim() || "유튜브 영상";
+          vidModalShow(vid, vTitle);
+          return;
+        }
+      }
+    }
+  } catch(err){}
   const t = e.target.closest("[data-go], [data-filter], [data-fav], [data-vilarea]");
   if (!t) return;
   const fromY = histScroll();
@@ -2037,6 +2139,110 @@ if (instModal && instModal.addEventListener){
 try {
   document.addEventListener("keydown", e => {
     if (e && (e.key === "Escape" || e.key === "Esc") && instModal && !instModal.hidden) histModalCloseUI();
+  });
+} catch(e){}
+
+/* ── 유튜브 영상 팝업 (모달) ─────────────────────────────────
+   강진 소개 영상 카드 등 유튜브 링크(youtube.com/watch?v=… · youtu.be/…)를 누르면
+   외부로 나가지 않고 앱 안 팝업에서
+   https://www.youtube.com/embed/<id>?autoplay=1&playsinline=1&rel=0 로 바로 재생한다.
+   · http(s) 웹(GitHub Pages·홈 화면 PWA)에서만 가로챈다 — 피클 미니앱(pickle://) 등에서는 기존 <a href> 그대로.
+   · 뒤로가기(popstate)·✕ 닫기·배경 클릭·Esc → 이 팝업만 닫히고 보던 강진 소개 영상 목록 그대로.
+   · 임베드가 막힌 영상은 '유튜브에서 직접 열기 ↗' 보조 링크로 연다. */
+const vidModal = $("#vidModal");
+var vidModalVid = "";
+var vidModalTitle = "";
+function vidModalAllowed(){
+  try {
+    return typeof location !== "undefined" &&
+      (location.protocol === "http:" || location.protocol === "https:");
+  } catch(e){ return false; }
+}
+function youtubeIdFromHref(href){
+  try {
+    if (!href) return "";
+    const base = (typeof location !== "undefined" && location.href) ? location.href : "https://example.test/";
+    const u = new URL(String(href), base);
+    const host = String(u.hostname || "").toLowerCase().replace(/^www\./, "");
+    let id = "";
+    if (host === "youtu.be"){
+      id = (u.pathname.split("/").filter(Boolean)[0] || "");
+    } else if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" ||
+               host === "youtube-nocookie.com"){
+      if (u.pathname === "/watch" || u.pathname === "/watch/"){
+        id = u.searchParams.get("v") || "";
+      } else {
+        const mm = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([^\/?#]+)/);
+        if (mm) id = mm[1];
+      }
+    }
+    return /^[A-Za-z0-9_-]{6,}$/.test(id) ? id : "";
+  } catch(e){ return ""; }
+}
+function vidEmbedSrc(id){
+  return "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
+}
+function vidWatchHref(id){
+  return "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+}
+function vidModalHtml(id, title){
+  const t = esc(title || "유튜브 영상");
+  return '<div class="vidCard">'
+    + '<div class="vidHead">'
+      + '<h2 class="vidTitle" id="vidModalTitle">' + t + '</h2>'
+      + '<button class="vidClose" type="button" data-vidm="close" aria-label="영상 팝업 닫기">✕ 닫기</button>'
+    + '</div>'
+    + '<div class="vidFrame">'
+      + '<iframe src="' + esc(vidEmbedSrc(id)) + '" title="' + t + ' 유튜브 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
+    + '</div>'
+    + '<div class="vidFoot">'
+      + '<a class="vidOpen" href="' + esc(vidWatchHref(id)) + '" target="_blank" rel="noopener">유튜브에서 직접 열기 ↗</a>'
+    + '</div>'
+    + '</div>';
+}
+function vidModalShow(id, title, opts){
+  if (!vidModal || !id) return;
+  let t = title ? String(title) : "";
+  if (!t){
+    const hit = VIDEOS.filter(function(v){ return v.i === id; })[0];
+    if (hit) t = hit.t;
+  }
+  if (!t) t = "유튜브 영상";
+  try { pauseGuide(); } catch(e){}
+  try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
+  vidModalVid = id;
+  vidModalTitle = t;
+  vidModal.innerHTML = vidModalHtml(id, t);
+  vidModal.hidden = false;
+  instLockScroll(true);
+  try {
+    const c = vidModal.querySelector ? vidModal.querySelector(".vidClose") : null;
+    if (c && c.focus) c.focus({ preventScroll: true });
+  } catch(e){}
+  if (!(opts && opts.noHist)){
+    try { histOnVideoOpen(); } catch(e){}
+  }
+}
+function vidModalClose(fromHistory){
+  if (vidModal){
+    vidModal.hidden = true;
+    vidModal.innerHTML = "";
+  }
+  vidModalVid = "";
+  vidModalTitle = "";
+  try { if (!(instModal && !instModal.hidden)) instLockScroll(false); } catch(e){}
+}
+if (vidModal && vidModal.addEventListener){
+  vidModal.addEventListener("click", e => {
+    if (e && e.target === vidModal){ histVideoCloseUI(); return; }
+    const t = e && e.target && e.target.closest ? e.target.closest("[data-vidm]") : null;
+    if (!t || !t.dataset) return;
+    if (t.dataset.vidm === "close"){ histVideoCloseUI(); return; }
+  });
+}
+try {
+  document.addEventListener("keydown", e => {
+    if (e && (e.key === "Escape" || e.key === "Esc") && vidModal && !vidModal.hidden) histVideoCloseUI();
   });
 } catch(e){}
 
