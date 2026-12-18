@@ -1205,8 +1205,14 @@ $("#qList").addEventListener("input", e => {
    · 아이폰 Safari: 공유 → 홈 화면에 추가를 알려 준다.
    · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
    · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
-const INST_KEY = "gangjin_tour_install_hide";
-const INST_MODAL_KEY = "gangjin_tour_install_modal_hide";
+const INST_KEY = "gangjin_tour_install_hide_v2";
+const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v2";
+/* 2026-12-18: 키 이름을 _v2로 올렸다. 예전 키에 남아 있던 '7일간 숨김' 시각은 더 읽지 않고 지운다.
+   → 상단 띠의 ×를 눌렀던 기기에서도 카톡 설치 팝업이 다시 뜬다. */
+try {
+  localStorage.removeItem("gangjin_tour_install_hide");
+  localStorage.removeItem("gangjin_tour_install_modal_hide");
+} catch(e){}
 const instBar = $("#instBar");
 const instModal = $("#instModal");
 const instAudio = $("#instAudio");
