@@ -418,6 +418,14 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .tag.att{color:var(--att);background:rgba(29,106,88,.1)}
 .tag.food{color:var(--food);background:rgba(156,82,40,.1)}
 .tag.stay{color:var(--stay);background:rgba(59,91,128,.1)}
+.tag.addr{color:#7A5A17;background:rgba(168,122,34,.14)}
+@media (prefers-color-scheme: dark){
+  .tag.addr{background:rgba(232,206,146,.16);color:#E8CE92}
+}
+/* ───────── 입력한 주소 길찾기 카드 ───────── */
+.addrCard{border-color:rgba(168,122,34,.5)}
+.addrCard .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.addrCard .dl dt{flex-basis:40px}
 .card h3{font-size:20.5px;line-height:1.3;letter-spacing:-.01em}
 .card .sum{margin:7px 0 0;font-size:15px;color:var(--muted);line-height:1.6}
 .dl{margin:12px 0 0;display:grid;gap:5px;font-size:14.5px}
@@ -649,13 +657,13 @@ footer b{color:var(--muted)}
         <p class="lead">관광지·맛집·숙박 <b>79곳</b>과 <b>293개 마을 찾기</b>를 담았습니다. 주소·운영시간·전화와 함께 네이버 지도·카카오맵·로드뷰로 바로 연결됩니다.</p>
         <label class="searchBox">
           <span class="ic" aria-hidden="true">⌕</span>
-          <input id="qHome" type="search" autocomplete="off" placeholder="장소·마을·메뉴 검색 (다산초당, 율포, 회춘탕)">
+          <input id="qHome" type="search" autocomplete="off" placeholder="장소·마을·주소·메뉴 검색 (다산초당, 율포, 영랑로 10)">
         </label>
         <div class="heroFoot">
           <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
             <span class="gIc" aria-hidden="true">🔊</span>
             <span class="gLabel">음성 안내 듣기</span>
-            <span class="gDur">28초</span>
+            <span class="gDur">33초</span>
           </button>
         </div>
         <p class="guideNote" id="guideNote" hidden></p>
@@ -913,6 +921,45 @@ VILLAGES.forEach(v => { (VIL_BY_AREA[v.eup] = VIL_BY_AREA[v.eup] || []).push(v);
 function vilNaver(v){ return "https://map.naver.com/p/search/" + encodeURIComponent(v.q); }
 function vilKakao(v){ return "https://map.kakao.com/link/search/" + encodeURIComponent(v.q); }
 function vilHay(v){ return (v.name + " " + v.ri + " " + v.eup).toLowerCase(); }
+
+/* ── 입력한 주소 길찾기 ─────────────────────────────────────────
+   검색어가 주소 모양이거나 장소 79곳·마을 293곳에서 아무것도 못 찾으면
+   ‘📍 입력한 주소 길찾기’ 카드로 네이버 지도·카카오맵을 바로 연다.
+   강진·전남이 없는 주소에는 ‘전남 강진군 ’을 앞에 붙여 다른 지역으로 튀지 않게 한다. */
+function addrFull(q){
+  const t = String(q || "").trim().replace(/\s+/g, " ");
+  if (!t) return "";
+  return /강진|전남/.test(t) ? t : "전남 강진군 " + t;
+}
+function isAddrLike(q){
+  const t = String(q || "").trim();
+  if (!t) return false;
+  if (/^(전남\s*)?강진\s*만$/.test(t)) return true;              // 강진만(灣)
+  if (/(?:로|길)\s*\d/.test(t)) return true;                     // 영랑로 10, 청자로2길 90
+  if (/(?:읍|면|리|동)\s*\d/.test(t)) return true;                // 강진읍 평동리 123, 동성리 100
+  if (/\d+\s*번지/.test(t)) return true;                         // 123번지
+  if (/\d+\s*-\s*\d+/.test(t)) return true;                      // 123-4
+  if (/\d/.test(t) && /(?:읍|면|리|동|로|길)/.test(t)) return true; // 숫자 + 주소 낱말
+  return false;
+}
+function addrNaver(q){ return "https://map.naver.com/p/search/" + encodeURIComponent(addrFull(q)); }
+function addrKakao(q){ return "https://map.kakao.com/link/search/" + encodeURIComponent(addrFull(q)); }
+function addrCardHTML(q, notFound){
+  const raw = String(q || "").trim();
+  const full = addrFull(q);
+  const sum = notFound
+    ? "‘" + esc(raw) + "’에 맞는 장소나 마을이 없습니다. 입력하신 주소로 강진 지도를 바로 열어 드립니다."
+    : "‘" + esc(raw) + "’ 주소로 강진 지도를 바로 엽니다.";
+  return '<article class="card addrCard" id="addrCard">'
+    + '<div class="tags"><span class="tag addr">📍 주소 길찾기</span></div>'
+    + '<h3>📍 입력한 주소 길찾기</h3>'
+    + '<p class="sum">' + sum + '</p>'
+    + '<dl class="dl"><div><dt>주소</dt><dd>' + esc(full) + '</dd></div></dl>'
+    + '<div class="acts">'
+    + '<a class="btn mapN" href="' + esc(addrNaver(q)) + '" target="_blank" rel="noopener">🟢 네이버 지도</a>'
+    + '<a class="btn mapK" href="' + esc(addrKakao(q)) + '" target="_blank" rel="noopener">🟡 카카오맵</a>'
+    + '</div></article>';
+}
 /* 마을 찾기: 마을명에 맞는 마을이 있으면 그것만, 없을 때만 법정리·읍면까지 본다. */
 function matchVillages(q){
   const key = q.trim().toLowerCase();
@@ -1062,7 +1109,7 @@ function showList(){
   const vItems = isSearch ? matchVillages(q) : [];
 
   renderChips(scope);
-  $("#qList").placeholder = (isSearch || state.mode === "all") ? "장소·마을 검색 (다산초당, 율포)" : "이 안에서 찾기";
+  $("#qList").placeholder = (isSearch || state.mode === "all") ? "장소·마을·주소 검색 (다산초당, 율포, 영랑로 10)" : "이 안에서 찾기";
   $("#listTitle").textContent = titleOf();
 
   const placeHead = $("#placeHead"), vilHead = $("#vilHead"), vilRes = $("#vilResults");
@@ -1070,28 +1117,29 @@ function showList(){
   vilRes.innerHTML = "";
   const cards = $("#cards");
 
-  /* 첫 화면에서 찾은 통합 검색: 장소 카드 + 마을 카드(네이버·카카오)를 함께 보여 준다. */
+  /* 첫 화면에서 찾은 통합 검색: 장소 카드 + 마을 카드(네이버·카카오)를 함께 보여 준다.
+     검색어가 주소 모양이거나(영랑로 10, 강진읍 평동리 123) 장소·마을에서 아무것도 못 찾으면
+     맨 위에 📍 입력한 주소 길찾기 카드(네이버 지도·카카오맵)를 함께 보여 준다. */
   if (isSearch){
-    $("#listSub").textContent = "장소 " + items.length + "곳 · 마을 " + vItems.length + "곳";
-    if (!items.length && !vItems.length){
-      cards.innerHTML = '<div class="empty"><b>‘' + esc(state.q.trim()) + '’</b>에 맞는 장소나 마을이 없습니다.<br>다른 이름으로 찾아보세요. (예: 다산초당, 율포, 회춘탕)</div>';
-    } else {
-      if (items.length){
-        placeHead.hidden = false;
-        placeHead.innerHTML = '<span>📍 장소</span><span class="rc">' + items.length + '곳</span>';
-        cards.innerHTML = items.map(cardHTML).join("");
-      } else {
-        cards.innerHTML = "";
-      }
-      if (vItems.length){
-        vilHead.hidden = false;
-        vilHead.innerHTML = '<span>🏘️ 마을</span><span class="rc">' + vItems.length + '곳</span>';
-        const groups = AREAS.map(a => [a, vItems.filter(v => v.eup === a)]).filter(g => g[1].length);
-        vilRes.hidden = false;
-        vilRes.innerHTML = groups.map(g =>
-          (groups.length > 1 ? '<h3 class="vilH">' + esc(g[0]) + '<span class="hc">' + g[1].length + '개 마을</span></h3>' : '')
-          + '<div class="vilList">' + g[1].map(vilRowHTML).join("") + '</div>').join("");
-      }
+    const nothing = !items.length && !vItems.length;
+    const addr = isAddrLike(state.q) || nothing;
+    $("#listSub").textContent = "장소 " + items.length + "곳 · 마을 " + vItems.length + "곳"
+      + (addr ? " · 주소 길찾기" : "");
+    let out = addr ? addrCardHTML(state.q, nothing) : "";
+    if (items.length){
+      placeHead.hidden = false;
+      placeHead.innerHTML = '<span>📍 장소</span><span class="rc">' + items.length + '곳</span>';
+      out += items.map(cardHTML).join("");
+    }
+    cards.innerHTML = out;
+    if (vItems.length){
+      vilHead.hidden = false;
+      vilHead.innerHTML = '<span>🏘️ 마을</span><span class="rc">' + vItems.length + '곳</span>';
+      const groups = AREAS.map(a => [a, vItems.filter(v => v.eup === a)]).filter(g => g[1].length);
+      vilRes.hidden = false;
+      vilRes.innerHTML = groups.map(g =>
+        (groups.length > 1 ? '<h3 class="vilH">' + esc(g[0]) + '<span class="hc">' + g[1].length + '개 마을</span></h3>' : '')
+        + '<div class="vilList">' + g[1].map(vilRowHTML).join("") + '</div>').join("");
     }
     window.scrollTo(0, 0);
     return;
