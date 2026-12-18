@@ -1495,22 +1495,29 @@
           x = el.chips.children[i2];
           x.setAttribute("aria-pressed", x.dataset.k === chip ? "true" : "false");
         }
-        var lbl = document.getElementById("catLabel");
-        if (lbl){
-          var picked = null;
-          for (i2 = 0; i2 < CATS.length; i2++){ if (CATS[i2].k === chip) picked = CATS[i2].label; }
-          lbl.textContent = chip === "all" ? "📂 카테고리 골라보기 (12종)" : ("📂 카테고리: " + (picked || "전체"));
-        }
+        paintCatLabel();
         var drw = el.chips.closest("details");
         if (drw) drw.open = false;
         render();
+        /* 뒤로가기 히스토리: 바꾼 카테고리를 새 칸으로 쌓는다(서랍 칸에 있으면 그 칸을 갈아
+           끼운다). 스크롤을 맨 위로 올리기 전에 불러야 떠나는 칸의 스크롤 자리가 남는다 */
         var bar = document.querySelector(".tools");
-        if (bar && window.scrollY > bar.offsetHeight){
-          window.scrollTo({top: 0, behavior: "auto"});
-        }
+        var toTop = !!(bar && histScroll() > bar.offsetHeight);
+        histOnChip(toTop ? 0 : histScroll());
+        if (toTop) window.scrollTo({top: 0, behavior: "auto"});
       });
       el.chips.appendChild(b);
     }
+    paintCatLabel();
+  }
+
+  /* 서랍 머리말 — 지금 고른 카테고리를 보여 준다 */
+  function paintCatLabel(){
+    var lbl = document.getElementById("catLabel");
+    if (!lbl) return;
+    var picked = null, i;
+    for (i = 0; i < CATS.length; i++){ if (CATS[i].k === chip) picked = CATS[i].label; }
+    lbl.textContent = chip === "all" ? "📂 카테고리 골라보기 (12종)" : ("📂 카테고리: " + (picked || "전체"));
   }
 
   /* ── 검색어 표시(제목 글자만, 링크는 그대로) ── */
@@ -1726,16 +1733,18 @@
   el.q.addEventListener("input", function(){
     query = el.q.value;
     el.clear.classList.toggle("on", query.length > 0);
+    histOnQuery();
     if (tId) clearTimeout(tId);
     tId = setTimeout(function(){ render(); }, 110);
   });
   el.q.addEventListener("search", function(){
     query = el.q.value;
     el.clear.classList.toggle("on", query.length > 0);
+    histOnQuery();
     render();
   });
-  el.clear.addEventListener("click", function(){ resetSearch(); el.q.focus(); });
-  el.emptyReset.addEventListener("click", function(){ resetSearch(); el.q.focus(); });
+  el.clear.addEventListener("click", function(){ resetSearch(); histOnReset(); el.q.focus(); });
+  el.emptyReset.addEventListener("click", function(){ resetSearch(); histOnReset(); el.q.focus(); });
 
   var ticking = false;
   window.addEventListener("scroll", function(){
@@ -2057,32 +2066,262 @@
     startNews();
   }
 
+  /* ── 뒤로가기 히스토리 ─────────────────────
+     안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가게 한다.
+     (2026-12-19 교수님: "다른 것 검색하다가 뒤로를 클릭하면 앞에 본 창으로 되돌아가지 않고
+      그냥 창이 닫혀 버려요")
+
+     history.state = { yt:1, d:깊이, chip, q, sw, dr, y }
+       d    : 우리가 쌓은 칸의 깊이 (0 = 처음 화면)
+       chip : 고른 카테고리
+       q    : 검색어
+       sw   : 접힌 검색 상자(GitHub Pages 의 #searchWrap)가 펼쳐져 있는가
+       dr   : 카테고리 서랍(details.cat-drawer)이 열려 있는가
+       y    : 그 칸을 떠날 때의 스크롤 위치 — 뒤로 왔을 때 그 자리로 되돌린다
+
+     · 카테고리 칩을 바꾸면 칸을 하나 쌓는다 → 뒤로: 직전 카테고리 + 그때 보던 자리
+     · 검색을 시작하면(빈 값 → 입력, 또는 검색창 펼침) 칸을 하나 쌓고, 그 뒤 타이핑은
+       지금 칸의 검색어만 갈아 끼운다 → 뒤로 한 번이면 검색 전 화면(검색어가 지워지고 원래 목록)
+     · 서랍을 펼치면 칸을 쌓는다 → 뒤로: 창이 닫히지 않고 서랍만 닫힘. 서랍에서 카테고리를
+       고르면 서랍 칸을 새 카테고리 칸으로 갈아 끼워 빈 칸을 남기지 않는다
+     · history 가 막힌 미니앱 웹뷰에서도 페이지는 그대로 돈다 — 모든 호출을 try/catch 로 감싼다
+     · popstate 로 화면을 되돌리는 중(histApplying)에는 다시 push 하지 않는다 */
+  var histDepth = 0;
+  var histStack = [];        /* 우리가 아는 칸의 화면 상태 — histStack[깊이] */
+  var histCur = null;        /* 지금 칸의 화면 상태 */
+  var histApplying = false;  /* popstate 로 화면을 되돌리는 중 */
+  var histDrawerY = null;    /* 서랍을 펼치기 직전의 스크롤 자리 — 서랍이 펼쳐지며 내용이 밀려도 이 자리로 */
+
+  function histScroll(){
+    return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
+  }
+  function histDrawerEl(){ return document.querySelector("details.cat-drawer"); }
+  function histDrawerOpen(){ var d = histDrawerEl(); return !!(d && d.open); }
+  function histSwOpen(){
+    var t = document.getElementById("searchToggle");
+    if (t) return t.getAttribute("aria-expanded") === "true";
+    return false;
+  }
+  function histView(){
+    return {chip: chip, q: query, sw: histSwOpen(), dr: histDrawerOpen()};
+  }
+  function histSame(a, b){
+    return !!a && !!b && a.chip === b.chip && a.q === b.q &&
+           !!a.sw === !!b.sw && !!a.dr === !!b.dr;
+  }
+  function histMake(depth, v, y){
+    return {yt:1, d:depth, chip:v.chip, q:v.q, sw:!!v.sw, dr:!!v.dr,
+            y:(typeof y === "number" ? Math.max(0, Math.round(y)) : histScroll())};
+  }
+  function histWrite(st){
+    try { if (window.history && history.replaceState) history.replaceState(st, ""); } catch(e){}
+  }
+  function histRemember(st){
+    histCur = st; histStack[st.d] = st;
+  }
+  /* 지금 칸의 스크롤 자리를 적어 둔다 — 칸을 떠나기 직전에 부른다 */
+  function histSaveY(y){
+    if (!histCur) return;
+    histCur.y = (typeof y === "number") ? Math.max(0, Math.round(y)) : histScroll();
+    histWrite(histCur);
+  }
+  /* 칸을 하나 쌓는다. pushState 가 막힌 곳에서는 아무 일도 하지 않는다
+     y = 새 칸에서 맞을 스크롤 자리, fromY = 떠나는 칸에 적어 둘 스크롤 자리 */
+  function histPush(v, y, fromY){
+    if (histApplying || !histCur) return false;
+    histSaveY(fromY);
+    var st = histMake(histDepth + 1, v || histView(), (typeof y === "number" ? y : histScroll()));
+    var ok = false;
+    try { if (window.history && history.pushState) { history.pushState(st, ""); ok = true; } } catch(e){}
+    if (ok){ histDepth = st.d; histRemember(st); }
+    return ok;
+  }
+  /* 지금 칸의 화면 상태만 새것으로 갈아 끼운다(칸 수는 그대로) */
+  function histReplace(v, y){
+    if (!histCur) return;
+    var st = histMake(histDepth, v || histView(), (typeof y === "number" ? y : histScroll()));
+    histWrite(st);
+    histRemember(st);
+  }
+  /* 화면이 직전 칸과 똑같아졌으면 그 칸으로 접어 돌아가고(빈 칸을 남기지 않는다),
+     아니면 지금 칸을 고쳐 쓴다 */
+  function histBackOrReplace(v){
+    v = v || histView();
+    if (histSame(v, histCur)) return;
+    var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
+    if (histSame(v, prev)){
+      try { if (window.history && history.back) { history.back(); return; } } catch(e){}
+    }
+    histReplace(v);
+  }
+
+  /* 카테고리 칩을 바꿨을 때 (buildChips 의 클릭 처리 끝에서 부른다)
+     newY: 새 화면에서 맞을 스크롤 자리(맨 위로 올렸으면 0) */
+  function histOnChip(newY){
+    if (histApplying || !histCur) return;
+    histDrawerY = null;
+    var v = histView();
+    if (histSame(v, histCur)) return;
+    if (histCur.dr) histReplace(v, newY);   /* 서랍 칸은 새 카테고리 칸으로 갈아 끼운다 */
+    else histPush(v, newY);
+  }
+  /* 검색어가 바뀌었을 때 (#q 의 input·search 처리에서 부른다) */
+  function histOnQuery(){
+    if (histApplying || !histCur) return;
+    var v = histView();
+    if (histSame(v, histCur)) return;
+    var was = (histCur.q.length > 0) || !!histCur.sw;
+    var now = (v.q.length > 0) || !!v.sw;
+    if (now && !was) histPush(v);      /* 검색 시작 — 빈 값에서 처음 입력될 때 한 번만 */
+    else if (now) histReplace(v);      /* 이어서 타이핑하는 동안 — 칸을 더 쌓지 않는다 */
+    else histBackOrReplace(v);         /* 검색어를 지워 검색 전 화면으로 돌아왔다 */
+  }
+  /* 검색 지우기 단추(×)·'검색 지우고 전체 보기' 를 눌렀을 때 */
+  function histOnReset(){
+    if (histApplying || !histCur) return;
+    histBackOrReplace(histView());
+  }
+  /* GitHub Pages: '🔍 제목 검색' 단추로 검색 상자를 펼치거나 접었을 때
+     (build_gh_pages.py 가 넣는 setSearchOpen 다음에 부른다) */
+  function histOnSearchToggle(open){
+    if (histApplying || !histCur) return;
+    if (open){
+      var v = histView();
+      if (!histSame(v, histCur)) histPush(v);
+      return;
+    }
+    /* 접었다 — resetSearch 로 검색어(와 카테고리)가 되돌려졌을 수 있다.
+       직전 칸이 검색 전 화면이면 그리로 접어 돌아간다 */
+    var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
+    if (prev && !prev.sw && !prev.q){
+      try { if (window.history && history.back) { history.back(); return; } } catch(e){}
+    }
+    histBackOrReplace(histView());
+  }
+  /* 카테고리 서랍(details)을 사용자가 여닫았을 때 */
+  function histOnDrawerToggle(){
+    if (histApplying || !histCur) return;
+    var open = histDrawerOpen();
+    if (open === !!histCur.dr) return;    /* 되돌림·프로그램 조작 — toggle 이 늦게 와도 무시 */
+    if (open){
+      /* 서랍이 펼쳐지면 그 높이만큼 내용이 밀려 scrollY 가 바뀐다 — 누르기 직전에 적어 둔
+         자리를 그대로 쓴다 */
+      var y = (histDrawerY === null) ? histScroll() : histDrawerY;
+      histDrawerY = null;
+      histPush(histView(), y, y);
+      return;
+    }
+    histDrawerY = null;
+    var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
+    if (prev && !prev.dr){
+      try { if (window.history && history.back) { history.back(); return; } } catch(e){}
+    }
+    histBackOrReplace(histView());
+  }
+
+  /* 뒤로가기로 칸이 바뀌었을 때 — 화면을 그 칸의 상태로 되돌린다 */
+  function histApply(st){
+    var i, x, wantChip = "all";
+    for (i = 0; i < CATS.length; i++){ if (CATS[i].k === st.chip) wantChip = st.chip; }
+    var wantQ = (typeof st.q === "string") ? st.q : "";
+    var wantSw = !!st.sw;
+    var wantDr = !!st.dr;
+
+    /* 검색 상자(GitHub Pages) — quiet 로: 포커스도 resetSearch 도 없이 모양만 맞춘다 */
+    if (document.getElementById("searchWrap") && typeof setSearchOpen === "function"){
+      setSearchOpen(wantSw, true);
+    }
+    var drw = histDrawerEl();
+    if (drw && !!drw.open !== wantDr) drw.open = wantDr;
+
+    if (query !== wantQ || el.q.value !== wantQ){
+      query = wantQ;
+      el.q.value = wantQ;
+      el.clear.classList.toggle("on", wantQ.length > 0);
+    }
+    if (chip !== wantChip){
+      chip = wantChip;
+      for (i = 0; i < el.chips.children.length; i++){
+        x = el.chips.children[i];
+        if (x && x.dataset) x.setAttribute("aria-pressed", x.dataset.k === chip ? "true" : "false");
+      }
+      paintCatLabel();
+    }
+    render();
+
+    var y = (typeof st.y === "number" && st.y >= 0) ? st.y : 0;
+    try { window.scrollTo(0, y); } catch(e){}
+    try {
+      window.requestAnimationFrame(function(){ try{ window.scrollTo(0, y); }catch(e){} });
+    } catch(e){}
+  }
+
+  function histOnPop(ev){
+    var st = ev && ev.state;
+    if (!st || st.yt !== 1) return;
+    histApplying = true;
+    try {
+      histDepth = (typeof st.d === "number" && st.d >= 0) ? st.d : 0;
+      histRemember(st);
+      histApply(st);
+    } catch(e){
+    } finally {
+      histApplying = false;
+    }
+  }
+
+  /* 처음 화면을 0번째 칸으로 적어 둔다 */
+  function histInit(){
+    try { if (window.history && "scrollRestoration" in history) history.scrollRestoration = "manual"; } catch(e){}
+    var drw = histDrawerEl();
+    if (drw){
+      drw.addEventListener("toggle", histOnDrawerToggle);
+      /* 누르기 직전(펼쳐지기 전)의 스크롤 자리 — 기본 동작으로 펼쳐지기 전에 잡는다 */
+      var sum = drw.querySelector("summary");
+      if (sum) sum.addEventListener("click", function(){ histDrawerY = histScroll(); });
+    }
+    window.addEventListener("popstate", histOnPop);
+    histDepth = 0;
+    histStack = [];
+    histCur = histMake(0, histView(), 0);
+    histStack[0] = histCur;
+    histWrite(histCur);
+  }
+
   /* ── 시작 ───────────────────────────────── */
   indexStatic();
   buildChips();
   render();
   wireNews();
+  histInit();
   if (HAS_BACKEND) setTimeout(function(){ softCheck(true); }, 500);
   /* ── GitHub Pages: 검색창은 처음엔 접혀 있고, '🔍 제목 검색'을 누르면 펼쳐진다 ── */
   var searchWrap = document.getElementById("searchWrap");
   var searchToggle = document.getElementById("searchToggle");
   var searchCloseTimer = null;
 
-  function setSearchOpen(open){
+  /* quiet = true: 뒤로가기로 화면을 되돌릴 때(popstate) — 포커스를 주지도(키보드가 올라오지 않게),
+     resetSearch 로 검색어를 지우지도 않고 모양만 맞춘다 */
+  function setSearchOpen(open, quiet){
     if (!searchWrap || !searchToggle) return;
     if (searchCloseTimer){ clearTimeout(searchCloseTimer); searchCloseTimer = null; }
     if (open){
       searchWrap.hidden = false;
-      window.requestAnimationFrame(function(){
-        window.requestAnimationFrame(function(){ searchWrap.classList.add("open"); });
-      });
+      if (quiet){
+        searchWrap.classList.add("open");
+      } else {
+        window.requestAnimationFrame(function(){
+          window.requestAnimationFrame(function(){ searchWrap.classList.add("open"); });
+        });
+        setTimeout(function(){ try{ el.q.focus(); }catch(e){} }, 60);
+      }
       searchToggle.setAttribute("aria-expanded", "true");
-      setTimeout(function(){ try{ el.q.focus(); }catch(e){} }, 60);
       return;
     }
     searchWrap.classList.remove("open");
     searchToggle.setAttribute("aria-expanded", "false");
-    if (el.q.value) resetSearch();          /* 닫으면 찾던 조건도 풀어 전체 목록으로 */
+    if (!quiet && el.q.value) resetSearch();          /* 닫으면 찾던 조건도 풀어 전체 목록으로 */
+    if (quiet){ searchWrap.hidden = true; return; }
     searchCloseTimer = setTimeout(function(){
       searchCloseTimer = null;
       if (!searchWrap.classList.contains("open")) searchWrap.hidden = true;
@@ -2091,12 +2330,15 @@
 
   if (searchWrap && searchToggle){
     searchToggle.addEventListener("click", function(){
-      setSearchOpen(searchToggle.getAttribute("aria-expanded") !== "true");
+      var willOpen = searchToggle.getAttribute("aria-expanded") !== "true";
+      setSearchOpen(willOpen);
+      histOnSearchToggle(willOpen);                 /* 뒤로가기 히스토리 칸 쌓기(접기는 접어 돌아가기) */
     });
     el.q.addEventListener("keydown", function(ev){
       if (ev.key === "Escape" || ev.key === "Esc"){
         ev.preventDefault();
         setSearchOpen(false);
+        histOnSearchToggle(false);
         try{ searchToggle.focus(); }catch(e){}
       }
     });
