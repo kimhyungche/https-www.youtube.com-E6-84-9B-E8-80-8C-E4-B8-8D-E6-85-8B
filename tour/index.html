@@ -1257,7 +1257,9 @@ $("#qList").addEventListener("input", e => {
      + 처음 열면 단계 안내 · 음성 안내가 든 모달 팝업을 띄운다(닫으면 30일간 안 뜸).
    · 아이폰 Safari: 공유 → 홈 화면에 추가를 알려 준다.
    · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
-   · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
+   · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다.
+   · ?popup=1 테스트 모드: 주소 끝에 ?popup=1을 붙이면 카톡이 아닌 브라우저에서도
+     팝업과 상단 띠를 바로 띄워 미리 본다(30일 숨김 무시, 닫아도 숨김 기록 안 남김). */
 const INST_KEY = "gangjin_tour_install_hide_v3";
 const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v5";
 /* 2026-12-18 v8: 띠·팝업 숨김 키를 함께 올린다(띠 _v2→_v3, 팝업 _v4→_v5).
@@ -1300,6 +1302,13 @@ function instEmbedded(){
   } catch(e){ return true; }
   return false;
 }
+/* ?popup=1 테스트 모드 — 주소의 쿼리에 popup=1이 있으면 참.
+   일반 주소(?popup=1 없음)에서는 항상 거짓이라 기존 규칙이 그대로 적용된다. */
+function instPopupTest(){
+  try {
+    return new URLSearchParams(location.search).get("popup") === "1";
+  } catch(e){ return false; }
+}
 function instDismissed(){
   try {
     const t = Number(localStorage.getItem(INST_KEY) || 0);
@@ -1337,11 +1346,12 @@ function instShow(html){
   } catch(e){ instFit(); }
   instSetVoiceUI(!!(instAudio && !instAudio.paused));
 }
-function instHide(){
+function instHide(force){
   instClosed = true;
-  try { localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
+  /* ?popup=1 테스트 모드에서 닫은 것은 진짜 숨김 기록으로 남기지 않는다 */
+  try { if (force || !instPopupTest()) localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
   instClear();
-  instModalClose(true);
+  instModalClose(true, force);
 }
 
 /* ── 설치 안내 음성 (install_guide.mp3 / 아이폰 카톡은 install_guide_ios.mp3) ── */
@@ -1446,6 +1456,9 @@ function instLockScroll(on){
 function instModalCanShow(){
   if (!instModal) return false;
   if (instStandalone() || instEmbedded()) return false;
+  /* ?popup=1 테스트 모드: standalone·embedded만 아니면 30일 숨김·카톡 여부를
+     무시하고 어느 브라우저에서든 팝업을 띄운다. */
+  if (instPopupTest()) return true;
   /* 띠(instDismissed)가 아니라 팝업 자체의 키로만 판단한다.
      띠의 ×를 한 번 눌렀다고 팝업까지 막히면 카톡에서 영영 못 보게 된다. */
   if (instModalDismissed()) return false;
@@ -1480,9 +1493,10 @@ function instModalShow(){
     }, 350);
   } catch(e){}
 }
-function instModalClose(saveKey){
+function instModalClose(saveKey, force){
   if (instModal){ instModal.hidden = true; instModal.innerHTML = ""; }
-  if (saveKey !== false){ try { localStorage.setItem(INST_MODAL_KEY, String(Date.now())); } catch(e){} }
+  /* ?popup=1 테스트 모드에서 닫은 것은 30일 숨김 기록으로 남기지 않는다 */
+  if (saveKey !== false && (force || !instPopupTest())){ try { localStorage.setItem(INST_MODAL_KEY, String(Date.now())); } catch(e){} }
   instLockScroll(false);
   try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
   instSetVoiceUI(false);
@@ -1504,9 +1518,13 @@ try {
 
 function instRender(){
   if (!instBar || instClosed) return;
-  if (instStandalone() || instEmbedded() || instDismissed()){ instClear(); return; }
+  if (instStandalone() || instEmbedded()){ instClear(); return; }
+  const test = instPopupTest();
+  /* ?popup=1 테스트 모드에서는 30일 숨김을 무시하고 띠를 바로 띄운다 */
+  if (!test && instDismissed()){ instClear(); return; }
   const ua = instUA();
-  const kakao = /KAKAOTALK/i.test(ua);
+  /* ?popup=1 테스트 모드에서는 어느 브라우저에서든 카톡 안내 띠를 미리 보여 준다 */
+  const kakao = test || /KAKAOTALK/i.test(ua);
   const ios = /iPhone|iPad|iPod/i.test(ua);
   if (kakao && ios){
     instShow('<div class="instIn"><div class="instCol"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 위 [⋯] → [Safari로 열기]를 누른 뒤, 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요!</div>' + INST_VOICE + '</div>' + INST_X + '</div>');
@@ -1548,8 +1566,8 @@ try {
     /* 설치가 끝나면 다시는 띠·팝업을 띄우지 않는다 — 그 자리에서 둘 다 숨기고 기록한다.
        (앱으로 열면 instStandalone()으로 걸러지지만, 설치한 브라우저 탭에서도 바로 사라지게) */
     instPrompt = null;
-    instHide();
-    instModalClose(true);
+    instHide(true);
+    instModalClose(true, true);
   });
 } catch(e){}
 
