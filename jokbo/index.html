@@ -66,11 +66,28 @@ a{color:var(--celadon);text-decoration:underline;text-underline-offset:3px}
 .top{position:relative;overflow:hidden;color:#F6F0E1;
   background:radial-gradient(120% 120% at 92% -20%, #2C7C69 0%, rgba(44,124,105,0) 55%), linear-gradient(156deg,#0F3D33 0%, #1C6152 62%, #1F6B5A 100%);}
 .top::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(232,206,146,.35);box-shadow:0 0 0 26px rgba(232,206,146,.05),0 0 0 54px rgba(232,206,146,.03);pointer-events:none}
-.topIn{position:relative;z-index:1;padding:9px 12px 10px;display:flex;align-items:center;gap:6px}
+.topIn{position:relative;z-index:1;padding:7px 12px 8px;display:flex;align-items:center;gap:6px}
 .topTxt{flex:1;min-width:0}
-.top h1{font-size:clamp(.94rem,4.6vw,1.24rem);line-height:1.24;color:#FFFDF5;letter-spacing:-.02em}
-.top h1 span{font-size:.86em;font-weight:500;color:#DCEBE0;margin-left:.12em;letter-spacing:.01em}
-.topLead{margin:2px 0 0;font-size:.8rem;color:#DFEBE1;line-height:1.4;letter-spacing:-.01em}
+/* 메인 타이틀 — 금빛 이중 테두리 현판(명패) */
+.topPlate{position:relative;display:inline-block;max-width:100%;padding:4px 14px 5px;border:1.5px solid rgba(236,212,152,.95);border-radius:11px;
+  background:linear-gradient(180deg, rgba(5,30,25,.62) 0%, rgba(5,30,25,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(8,36,30,.95), inset 0 0 0 2.5px rgba(232,206,146,.6), 0 5px 14px -6px rgba(0,0,0,.55)}
+.plateCorner{position:absolute;width:10px;height:10px;pointer-events:none;border:0 solid #F8E7B5}
+.pc-tl{left:-1.5px;top:-1.5px;border-left-width:2px;border-top-width:2px;border-top-left-radius:11px}
+.pc-tr{right:-1.5px;top:-1.5px;border-right-width:2px;border-top-width:2px;border-top-right-radius:11px}
+.pc-bl{left:-1.5px;bottom:-1.5px;border-left-width:2px;border-bottom-width:2px;border-bottom-left-radius:11px}
+.pc-br{right:-1.5px;bottom:-1.5px;border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:11px}
+.top h1{position:relative;margin:0;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#FFFDF5}
+.top h1 .tMain{display:block;font-size:clamp(1.16rem,6.4vw,1.46rem);line-height:1.16;letter-spacing:-.012em;color:#FFFDF5;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.top h1 .tSub{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:2px;font-size:.8rem;line-height:1.25;font-weight:600;color:#F2DFA8;letter-spacing:.2em;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.top h1 .tSub::before,.top h1 .tSub::after{content:"";flex:0 0 16px;height:1px;background:linear-gradient(90deg,rgba(232,206,146,.2),rgba(232,206,146,.8))}
+.top h1 .tSub::after{background:linear-gradient(90deg,rgba(232,206,146,.8),rgba(232,206,146,.2))}
+.topLead{margin:4px 0 0;font-size:.8rem;color:#DFEBE1;line-height:1.4;letter-spacing:-.01em;padding-left:2px}
+html[data-fs="lg"] .top h1 .tMain{font-size:1.1rem}
+html[data-fs="xl"] .top h1 .tMain{font-size:1rem}
+html[data-fs="lg"] .top h1 .tSub{font-size:.72rem}
+html[data-fs="xl"] .top h1 .tSub{font-size:.66rem}
+html[data-fs="xl"] .topLead{font-size:.72rem}
 .topLead b{color:#FFF7DF;white-space:nowrap}
 .topLead .nw{white-space:nowrap}
 .fsbtns{display:flex;gap:5px;flex:0 0 auto}
@@ -296,9 +313,64 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .imgvScroll img{display:block;width:calc(var(--z,1) * 100%);max-width:none;height:auto;margin:0 auto;background:#fff;border-radius:6px}
 .imgvHint{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;color:#E8DDBE;font-size:.8rem;pointer-events:none}
 
+/* 가족 배열도 — 66세 시우 바로 위 계보도 카드 */
+.famCard{position:relative;margin:12px 0 12px;padding:18px 12px 14px;color:#F6EFDD;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -18%, rgba(62,156,135,.55) 0%, rgba(62,156,135,0) 60%),linear-gradient(165deg,#0B322B 0%,#134B40 52%,#0E3A31 100%);
+  border:1.5px solid #C9A45A;
+  box-shadow:0 1px 2px rgba(10,20,15,.25),0 16px 34px -20px rgba(10,30,24,.7);
+  scroll-margin-top:10px}
+.famCard::before{content:"";position:absolute;inset:5px;border:1px solid rgba(216,181,106,.32);border-radius:15px;pointer-events:none}
+.famHead{position:relative;text-align:center;padding:2px 0 8px}
+.famTitle{font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:1.32rem;font-weight:700;color:#F7E3AE;letter-spacing:.12em;line-height:1.25;margin:0;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.famSub{margin:3px 0 0;font-size:.76rem;font-weight:600;color:#C7DBD1;letter-spacing:.02em}
+.famRule{display:flex;align-items:center;justify-content:center;gap:8px;margin:7px auto 2px;width:62%;max-width:210px}
+.famRule::before,.famRule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(216,181,106,.72))}
+.famRule::after{background:linear-gradient(90deg,rgba(216,181,106,.72),transparent)}
+.famRule span{color:#D9B86A;font-size:.56rem;line-height:1}
+.famPlaque{display:table;margin:0 auto;padding:1px 13px 2px;border:1.5px solid #D2AC5E;border-radius:9px;background:rgba(216,181,106,.12);color:#F5D98F;
+  font-family:Hahmlet,"Noto Serif KR",serif;font-weight:700;font-size:.88rem;letter-spacing:.12em;line-height:1.5;
+  box-shadow:inset 0 0 0 1px rgba(10,30,25,.5)}
+.famStrip{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));border:1px solid rgba(216,181,106,.62);border-radius:11px;
+  background:rgba(255,255,255,.05);overflow:hidden}
+.famStrip--3{--n:3}
+.famStrip--2{--n:2}
+.famCell{display:flex;align-items:center;justify-content:center;min-width:0;padding:6px 1px;text-align:center;
+  font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600;font-size:.92rem;line-height:1.3;color:#FBF4E2;letter-spacing:-.01em;white-space:nowrap}
+.famCell + .famCell{border-left:1px solid rgba(216,181,106,.36)}
+.famWire{position:relative;width:100%}
+.famWire i{position:absolute;display:block;background:#D2AC5E;border-radius:1px}
+.famWire i.v{width:1.5px;margin-left:-.75px}
+.famWire i.h{height:1.5px;margin-top:-.75px}
+.famWire i.tip{width:0;height:0;background:none;margin-left:-5px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #D2AC5E;border-radius:0}
+.famPillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start}
+.famPillar{min-width:0;display:flex;flex-direction:column}
+.famPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.famPerson{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:36px;padding:4px 1px;
+  border:1px solid rgba(216,181,106,.44);border-radius:9px;background:rgba(255,255,255,.06);color:#FBF4E2;
+  font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600;font-size:.82rem;line-height:1.25;text-align:center;letter-spacing:-.01em;white-space:nowrap}
+.famKids{display:grid;gap:3px;width:78%;margin:0 auto;align-items:stretch}
+.famKids--2{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.famPerson.isSelf{background:linear-gradient(180deg,#F7E1A5 0%,#DDB96B 100%);border-color:#FFF0C4;color:#133A31;
+  box-shadow:0 0 0 2px rgba(247,225,165,.22),0 5px 12px -5px rgba(0,0,0,.55)}
+.famNm{line-height:1.2}
+.famAge{font-family:Pretendard,"Apple SD Gothic Neo",sans-serif;font-size:.56rem;font-weight:800;letter-spacing:.02em;color:#4A3608;line-height:1.15}
+.famFoot{margin:11px 0 0;text-align:center;font-size:.74rem;font-weight:600;color:#C7DBD1;letter-spacing:.01em}
+.famFoot b{color:#F3D38C}
+html[data-fs="lg"] .famCell{font-size:.86rem}
+html[data-fs="xl"] .famCell{font-size:.78rem}
+html[data-fs="lg"] .famPair, html[data-fs="xl"] .famPair{grid-template-columns:1fr}
+html[data-fs="lg"] .famPerson{font-size:.8rem}
+html[data-fs="xl"] .famPerson{font-size:.74rem}
+html[data-fs="xl"] .famTitle{font-size:1.2rem}
 @media (max-width:380px){
   .tlName{font-size:1.12rem}
   .tnm{font-size:1.02rem}
+  .famCard{padding:16px 9px 13px}
+  .famCell{font-size:.86rem}
+  .famPerson{font-size:.78rem}
+  .famPillars{gap:5px}
+  html[data-fs="lg"] .famCell{font-size:.8rem}
+  html[data-fs="xl"] .famCell{font-size:.72rem}
 }
 </style>
 </head>
@@ -307,7 +379,13 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 <header class="top">
   <div class="wrap topIn">
     <div class="topTxt">
-      <h1>경주 김씨 두계공파 <span>선원세계도</span></h1>
+      <div class="topPlate">
+        <span class="plateCorner pc-tl" aria-hidden="true"></span>
+        <span class="plateCorner pc-tr" aria-hidden="true"></span>
+        <span class="plateCorner pc-bl" aria-hidden="true"></span>
+        <span class="plateCorner pc-br" aria-hidden="true"></span>
+        <h1><span class="tMain">경주 김씨 두계공파</span> <span class="tSub">선원세계도</span></h1>
+      </div>
       <p class="topLead">시조 <b>김알지</b> → <b>66세 시우</b> · <span class="nw">94분 세계도</span></p>
     </div>
     <div class="fsbtns" aria-label="글자 크기">
@@ -433,7 +511,8 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 <article class="tlItem mark key" id="tl-c63_10"><div class="tlGen"><b>63</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 36세 · 두계공 20세</p><h3 class="tlName">길석 <span class="alt">(종옥)</span></h3></div></article>
 <article class="tlItem mark key you" id="tl-c64_18"><div class="tlGen"><b>64</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 37세 · 두계공 21세</p><h3 class="tlName">형채<span class="tlTag">편찬 · 본인</span></h3><p class="tlNote">세계도를 편찬한 김형채 님. 아래 65세 훈·현의 아버지입니다.</p></div></article>
 <article class="tlItem mark key" id="tl-c65_17"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">훈</h3><p class="tlNote">김형채 님의 아드님이자 66세 시우의 아버지입니다.</p></div></article>
-<article class="tlItem mark key" id="tl-c66_1"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">시우</h3><p class="tlNote">66대 직계의 막내 — 65세 훈 님의 아드님입니다.</p></div></article>
+<section class="famCard" id="family-chart" aria-labelledby="famTitle"><div class="famHead"><h3 class="famTitle" id="famTitle">가족 배열도</h3><p class="famSub">증조부모부터 손주까지 · 다섯 대</p><div class="famRule" aria-hidden="true"><span>◆</span></div></div><div class="famPlaque">증조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--3"><span class="famCell">성기(봉수)</span><span class="famCell">위**</span><span class="famCell">윤옥순</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:16.6667%;top:0px;height:8px"></i><i class="v" style="left:50%;top:0px;height:8px"></i><i class="v" style="left:83.3333%;top:0px;height:8px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><span class="famCell">길석(종옥)</span><span class="famCell">위정희</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><span class="famCell">형채</span><span class="famCell">김재님</span></div><div class="famWire" style="height:36px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:28px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:18px"></i><i class="v" style="left:16.6667%;top:18px;height:18px"></i><i class="v" style="left:83.3333%;top:18px;height:18px"></i></div><div class="famPillars"><div class="famPillar"><div class="famPair"><span class="famPerson">훈</span><span class="famPerson">박민아</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><span class="famPerson">은우</span></div></div><div class="famPillar"><div class="famPair"><span class="famPerson">현</span><span class="famPerson">김정효</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:25%;top:8px;height:7px"></i><i class="v" style="left:75%;top:8px;height:7px"></i><i class="tip" style="left:25%;top:14px"></i><i class="tip" style="left:75%;top:14px"></i></div><div class="famKids famKids--2"><span class="famPerson">지우</span><span class="famPerson isSelf"><span class="famNm">시우</span><span class="famAge">66세</span></span></div></div><div class="famPillar"><div class="famPair"><span class="famPerson">미애</span><span class="famPerson">민웅기</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><span class="famPerson">민하은</span></div></div></div><p class="famFoot">금빛 이름 <b>시우</b> — 66세 직계</p></section>
+<article class="tlItem mark key" id="tl-c66_1" data-anchor="family-chart"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">시우</h3><p class="tlNote">66대 직계의 막내 — 65세 훈 님의 아드님입니다.</p></div></article>
 </div></details>
     <div class="tlFoot">
       <div class="box">
@@ -1445,7 +1524,11 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
       if (!el) return;
       var part = el.closest('details.part');
       if (part && !part.open) part.open = true;
-      setTimeout(function(){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      /* 66세 시우는 바로 위 「가족 배열도」가 화면 위쪽에 먼저 오게 한다 */
+      var target = el;
+      var anchorId = el.getAttribute('data-anchor');
+      if (anchorId) { var anchorEl = document.getElementById(anchorId); if (anchorEl) target = anchorEl; }
+      setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     });
   });
 
