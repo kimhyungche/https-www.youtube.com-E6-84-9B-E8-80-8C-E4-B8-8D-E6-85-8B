@@ -1206,21 +1206,26 @@ $("#qList").addEventListener("input", e => {
 
 /* ── 앱 설치 안내 띠 (PWA) ─────────────────────────────────────
    · 카톡 인앱 브라우저: 바로 설치가 안 되니 다른 브라우저로 여는 방법을 알려 준다.
-     + 처음 열면 단계 안내 · 음성 안내가 든 모달 팝업을 띄운다(닫으면 7일간 안 뜸).
+     + 처음 열면 단계 안내 · 음성 안내가 든 모달 팝업을 띄운다(닫으면 30일간 안 뜸).
    · 아이폰 Safari: 공유 → 홈 화면에 추가를 알려 준다.
    · 크롬·삼성 인터넷: beforeinstallprompt를 잡아 두었다가 단추로 바로 설치.
    · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다. */
-const INST_KEY = "gangjin_tour_install_hide_v2";
-const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v4";
-/* 2026-12-18: 팝업 키를 _v4로 올렸다(음성 끝에 '설치가 되면 … 적당한 위치에 놓으세요'를 덧붙인 판).
-   예전 키(_v1~_v3)에 남아 있던 '7일간 숨김' 시각은 더 읽지 않고 지운다.
-   → 팝업을 닫았던 기기에서도 카톡 설치 팝업이 다시 떠서 늘어난 음성을 들어 볼 수 있다. */
+const INST_KEY = "gangjin_tour_install_hide_v3";
+const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v5";
+/* 2026-12-18 v8: 띠·팝업 숨김 키를 함께 올린다(띠 _v2→_v3, 팝업 _v4→_v5).
+   예전 키(_v1~_v4)에 남아 있던 '숨김' 시각은 더 읽지 않고 지운다.
+   → 예전에 띠의 ×를 눌렀거나 팝업을 닫았던 기기에서도 카톡 설치 팝업이 다시 뜬다.
+   (띠를 닫은 기록이 팝업까지 막던 것을 없앴다 — 아래 instModalCanShow 참고) */
 try {
   localStorage.removeItem("gangjin_tour_install_hide");
+  localStorage.removeItem("gangjin_tour_install_hide_v2");
   localStorage.removeItem("gangjin_tour_install_modal_hide");
   localStorage.removeItem("gangjin_tour_install_modal_hide_v2");
   localStorage.removeItem("gangjin_tour_install_modal_hide_v3");
+  localStorage.removeItem("gangjin_tour_install_modal_hide_v4");
 } catch(e){}
+/* 한 번 닫거나 음성을 다 들은 분에게는 한 달(30일) 동안 다시 띄우지 않는다. */
+const INST_HIDE_MS = 30 * 24 * 3600 * 1000;
 const instBar = $("#instBar");
 const instModal = $("#instModal");
 const instAudio = $("#instAudio");
@@ -1250,13 +1255,13 @@ function instEmbedded(){
 function instDismissed(){
   try {
     const t = Number(localStorage.getItem(INST_KEY) || 0);
-    return t > 0 && (Date.now() - t) < 7 * 24 * 3600 * 1000;
+    return t > 0 && (Date.now() - t) < INST_HIDE_MS;
   } catch(e){ return false; }
 }
 function instModalDismissed(){
   try {
     const t = Number(localStorage.getItem(INST_MODAL_KEY) || 0);
-    return t > 0 && (Date.now() - t) < 7 * 24 * 3600 * 1000;
+    return t > 0 && (Date.now() - t) < INST_HIDE_MS;
   } catch(e){ return false; }
 }
 function instTop(h){
@@ -1393,7 +1398,9 @@ function instLockScroll(on){
 function instModalCanShow(){
   if (!instModal) return false;
   if (instStandalone() || instEmbedded()) return false;
-  if (instDismissed() || instModalDismissed()) return false;
+  /* 띠(instDismissed)가 아니라 팝업 자체의 키로만 판단한다.
+     띠의 ×를 한 번 눌렀다고 팝업까지 막히면 카톡에서 영영 못 보게 된다. */
+  if (instModalDismissed()) return false;
   return /KAKAOTALK/i.test(instUA());
 }
 function instModalShow(){
@@ -1489,7 +1496,13 @@ try {
     instPrompt = e;
     instRender();
   });
-  window.addEventListener("appinstalled", () => { instPrompt = null; instHide(); });
+  window.addEventListener("appinstalled", () => {
+    /* 설치가 끝나면 다시는 띠·팝업을 띄우지 않는다 — 그 자리에서 둘 다 숨기고 기록한다.
+       (앱으로 열면 instStandalone()으로 걸러지지만, 설치한 브라우저 탭에서도 바로 사라지게) */
+    instPrompt = null;
+    instHide();
+    instModalClose(true);
+  });
 } catch(e){}
 
 /* 서비스 워커: http/https에서만 등록한다(피클 미니앱 샌드박스 같은 곳에서 오류가 나지 않게). */
