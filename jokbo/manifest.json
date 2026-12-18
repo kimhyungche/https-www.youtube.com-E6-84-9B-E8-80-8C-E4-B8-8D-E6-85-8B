@@ -1,0 +1,27 @@
+{
+  "name": "경주 김씨 두계공파 선원세계도",
+  "short_name": "두계공파 세계도",
+  "description": "시조 김알지에서 65세 훈까지 — 경주 김씨 두계공파 65대 직계와 전체 세계도, 이름 검색",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EDDB",
+  "theme_color": "#17564A",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
