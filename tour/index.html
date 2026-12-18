@@ -146,6 +146,50 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   font-size:16.5px;color:#16211C;
 }
 .searchBox input::placeholder{color:#7C877E}
+/* ───────── 🎤 음성 검색 단추 (검색창 오른쪽 · × 지우기 단추와 나란히) ───────── */
+.micBtn{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-width:44px;min-height:44px;padding:0 9px;margin-left:2px;
+  border-radius:12px;
+  background:rgba(29,106,88,.10);
+  color:#124E42;
+  font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;
+  transition:background .15s ease, color .15s ease, transform .1s ease;
+}
+.micBtn:active{transform:scale(.96)}
+.micBtn .micIc{font-size:19px;line-height:1}
+.micBtn .micTxt{display:none}
+.micBtn.listening{background:#124E42;color:#FFFDF5;animation:micPulse 1.2s ease-in-out infinite}
+.micBtn.listening .micIc{display:none}
+.micBtn.listening .micTxt{display:inline}
+.barSearch .micBtn{background:rgba(29,106,88,.10);color:var(--celadon)}
+@media (prefers-color-scheme: dark){
+  .barSearch .micBtn{background:rgba(143,214,188,.14);color:#8FD6BC}
+  .barSearch .micBtn.listening{background:#2B7A62;color:#FFFDF5}
+}
+@keyframes micPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(29,106,88,.55)}
+  50%{box-shadow:0 0 0 8px rgba(29,106,88,0)}
+}
+.micNote{
+  margin:9px 0 0;padding:9px 12px;
+  border-radius:12px;
+  background:rgba(232,206,146,.16);
+  border:1px solid rgba(232,206,146,.6);
+  color:#FFF3D6;
+  font-size:14px;line-height:1.55;letter-spacing:-.01em;
+  text-align:left;
+}
+#list .micNote{
+  margin:10px 0 0;
+  background:rgba(168,122,34,.12);
+  border-color:rgba(168,122,34,.4);
+  color:var(--ink);
+}
+@media (prefers-color-scheme: dark){
+  #list .micNote{background:rgba(232,206,146,.14);border-color:rgba(232,206,146,.4);color:#F4E7C6}
+}
 .heroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .heroTop .heroTopText{min-width:0}
 /* 강진군 심볼(청자 항아리·물결·대지)을 금빛·상아빛·에메랄드빛으로 다시 그린 배지 */
@@ -655,10 +699,15 @@ footer b{color:var(--muted)}
         </div>
         <div class="heroRule"></div>
         <p class="lead">관광지·맛집·숙박 <b>79곳</b>과 <b>293개 마을 찾기</b>를 담았습니다. 주소·운영시간·전화와 함께 네이버 지도·카카오맵·로드뷰로 바로 연결됩니다.</p>
-        <label class="searchBox">
+        <div class="searchBox" role="search">
           <span class="ic" aria-hidden="true">⌕</span>
-          <input id="qHome" type="search" autocomplete="off" placeholder="장소·마을·주소·메뉴 검색 (다산초당, 율포, 영랑로 10)">
-        </label>
+          <input id="qHome" type="search" autocomplete="off" placeholder="장소·마을·주소·메뉴 검색 (다산초당, 율포, 영랑로 10)" aria-label="강진투어 검색">
+          <button class="micBtn" id="micHome" type="button" aria-label="음성으로 검색" aria-pressed="false" title="음성으로 검색">
+            <span class="micIc" aria-hidden="true">🎤</span>
+            <span class="micTxt" hidden></span>
+          </button>
+        </div>
+        <p class="micNote" id="micNoteHome" role="status" aria-live="polite" hidden></p>
         <div class="heroFoot">
           <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
             <span class="gIc" aria-hidden="true">🔊</span>
@@ -730,11 +779,16 @@ footer b{color:var(--muted)}
   <section id="list" hidden>
     <div class="bar">
       <button class="back" id="back" type="button"><span aria-hidden="true">←</span> 전체 보기</button>
-      <label class="barSearch">
+      <div class="barSearch" role="search">
         <span class="ic" aria-hidden="true">⌕</span>
-        <input id="qList" type="search" autocomplete="off" placeholder="이 안에서 찾기">
-      </label>
+        <input id="qList" type="search" autocomplete="off" placeholder="이 안에서 찾기" aria-label="목록에서 찾기">
+        <button class="micBtn" id="micList" type="button" aria-label="음성으로 검색" aria-pressed="false" title="음성으로 검색">
+          <span class="micIc" aria-hidden="true">🎤</span>
+          <span class="micTxt" hidden></span>
+        </button>
+      </div>
     </div>
+    <p class="micNote" id="micNoteList" role="status" aria-live="polite" hidden></p>
     <div class="listHead">
       <h2 id="listTitle">강진 전체</h2>
       <p id="listSub"></p>
@@ -1170,6 +1224,7 @@ function showList(){
 }
 
 function goHome(){
+  micSay("home", ""); micSay("list", "");
   state.mode = "all"; state.key = ""; state.q = ""; state.filter = "전체";
   $("#qList").value = "";
   $("#qHome").value = "";
@@ -1225,32 +1280,202 @@ $("#backVil").addEventListener("click", closeVillages);
 $("#qVil").addEventListener("input", e => { vilQ = e.target.value; renderVillages(); });
 $("#qVid").addEventListener("input", e => { vq = e.target.value; renderVideos(); });
 
-/* 첫 화면 검색창: 글자를 치면 바로 목록으로 넘기고, 커서를 목록 검색창에 이어 둔다. */
-function searchFromHome(v){
+/* 첫 화면 검색창: 글자를 치면 바로 목록으로 넘기고, 커서를 목록 검색창에 이어 둔다.
+   focus=false이면(🎤 음성 검색) 키보드를 띄우지 않는다. */
+function searchFromHome(v, focus){
   if (!v.trim()) return;
+  micSay("home", ""); micSay("list", "");
   state.mode = "search"; state.q = v; state.filter = "전체";
   showList();
   const ql = $("#qList");
   ql.value = v;
-  ql.focus();
-  try { ql.setSelectionRange(v.length, v.length); } catch(err){}
+  if (focus !== false){
+    ql.focus();
+    try { ql.setSelectionRange(v.length, v.length); } catch(err){}
+  }
 }
-$("#qHome").addEventListener("input", e => searchFromHome(e.target.value));
-$("#qHome").addEventListener("keydown", e => {
-  if (e.key === "Enter"){ e.preventDefault(); searchFromHome(e.target.value); }
-});
-$("#qList").addEventListener("input", e => {
-  const v = e.target.value;
+/* 목록 화면 검색창: 장소+마을 통합 검색(검색 모드).
+   글자를 다 지우면 전체 목록으로, 다시 치면 통합 검색으로 돌아온다. */
+function searchFromList(v){
+  micSay("home", ""); micSay("list", "");
   state.q = v;
-  /* 첫 화면 검색·전체 목록의 검색창은 장소+마을 통합 검색(검색 모드).
-     글자를 다 지우면 전체 목록으로, 다시 치면 통합 검색으로 돌아온다. */
   if (!v.trim()){
     if (state.mode === "search") state.mode = "all";
   } else if (state.mode === "all" || state.mode === "search"){
     state.mode = "search"; state.filter = "전체";
   }
   showList();
+}
+$("#qHome").addEventListener("input", e => searchFromHome(e.target.value));
+$("#qHome").addEventListener("keydown", e => {
+  if (e.key === "Enter"){ e.preventDefault(); searchFromHome(e.target.value); }
 });
+$("#qList").addEventListener("input", e => searchFromList(e.target.value));
+
+/* ── 🎤 음성 검색 ─────────────────────────────────────────────
+   첫 화면(#qHome)·목록 화면(#qList) 검색창 오른쪽의 🎤 단추.
+   · SpeechRecognition(ko-KR, interimResults)이 되면 말을 듣고, 인식된 문장을 검색창에 넣어 바로 검색한다.
+     끝에 붙는 마침표(.)는 떼어 낸다(예: "다산초당." → "다산초당").
+   · 카톡 인앱 브라우저·아이폰(iPhone/iPad)·미지원 환경이거나 마이크 권한이 거절(not-allowed /
+     service-not-allowed)되면 검색창 아래에 키보드의 🎤 마이크 단추를 쓰라는 안내를 띄운다.
+   · 히어로 음성 안내·설치 안내 음성이 나오는 중이면 멈춰서 서로 겹치지 않게 한다. */
+const MIC_MSG = "여기서는 음성 인식이 막혀 있어요. 검색창을 누르신 뒤 키보드의 🎤 마이크 버튼을 눌러 말씀해 주세요!";
+const micNoteHome = $("#micNoteHome");
+const micNoteList = $("#micNoteList");
+const micHomeBtn = $("#micHome");
+const micListBtn = $("#micList");
+const micState = { rec: null, btn: null, target: "" };
+
+function micSay(target, msg){
+  const n = target === "list" ? micNoteList : micNoteHome;
+  if (!n) return;
+  if (!msg){ n.hidden = true; n.textContent = ""; return; }
+  n.hidden = false;
+  n.textContent = msg;
+}
+function micSetUI(btn, on){
+  if (!btn) return;
+  try {
+    if (btn.classList){
+      if (on) btn.classList.add("listening"); else btn.classList.remove("listening");
+    }
+  } catch(e){}
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.setAttribute("aria-label", on ? "음성 검색 듣는 중 (누르면 멈춤)" : "음성으로 검색");
+  const txt = btn.querySelector ? btn.querySelector(".micTxt") : null;
+  if (txt){ txt.textContent = on ? "듣는 중…" : ""; txt.hidden = !on; }
+}
+function micReset(){
+  micState.rec = null; micState.btn = null; micState.target = "";
+  micSetUI(micHomeBtn, false);
+  micSetUI(micListBtn, false);
+}
+function micSpeechCtor(){
+  try {
+    if (typeof window === "undefined") return null;
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  } catch(e){ return null; }
+}
+/* 카톡 인앱 브라우저·아이폰(iPhone/iPad/iPod)은 음성 인식이 막혀 있는 경우가 많다 */
+function micBlockedEnv(){
+  const ua = instUA();
+  if (/KAKAOTALK/i.test(ua)) return true;
+  if (/iPhone|iPad|iPod/i.test(ua)) return true;
+  return false;
+}
+/* 끝에 붙는 마침표(.·。)를 떼고 앞뒤 빈칸을 정리한다 */
+function cleanMicText(s){
+  let t = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+  t = t.replace(/[.。]+$/g, "").trim();
+  return t;
+}
+function micTargetOf(btn){ return btn === micListBtn ? "list" : "home"; }
+function micRun(target, text){
+  const v = cleanMicText(text);
+  if (!v) return false;
+  if (target === "list"){
+    const ql = $("#qList");
+    if (ql) ql.value = v;
+    searchFromList(v);
+  } else {
+    const qh = $("#qHome");
+    if (qh) qh.value = v;
+    searchFromHome(v, false);   /* 음성 검색 뒤에는 키보드를 띄우지 않는다 */
+  }
+  return true;
+}
+function micPauseAudio(){
+  /* 히어로 음성 안내·설치 안내 음성이 재생 중이면 멈춰 서로 겹치지 않게 한다 */
+  try { pauseGuide(); } catch(e){}
+  try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
+}
+function micStart(btn){
+  const target = micTargetOf(btn);
+  micSay("home", ""); micSay("list", "");
+  micPauseAudio();
+  /* 듣는 중에 같은 단추를 다시 누르면 멈춘다 */
+  if (micState.rec){
+    const rec = micState.rec;
+    micReset();
+    try { rec.stop(); } catch(e){}
+    return;
+  }
+  const Ctor = micSpeechCtor();
+  if (!Ctor || micBlockedEnv()){
+    micSay(target, MIC_MSG);
+    return;
+  }
+  let rec = null;
+  try { rec = new Ctor(); } catch(e){ micSay(target, MIC_MSG); return; }
+  try {
+    rec.lang = "ko-KR";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+  } catch(e){}
+  micState.rec = rec; micState.btn = btn; micState.target = target;
+  micSetUI(btn, true);
+
+  rec.onstart = () => {
+    if (micState.rec !== rec) return;
+    micSetUI(btn, true);
+  };
+  rec.onresult = ev => {
+    if (micState.rec !== rec) return;
+    let interim = "", finalText = "";
+    try {
+      const res = (ev && ev.results) || [];
+      const start = (ev && typeof ev.resultIndex === "number") ? ev.resultIndex : 0;
+      for (let i = start; i < res.length; i++){
+        const r = res[i];
+        if (!r) continue;
+        const alt = r[0] || {};
+        const txt = alt.transcript || "";
+        if (r.isFinal) finalText += txt; else interim += txt;
+      }
+    } catch(e){}
+    if (cleanMicText(finalText)){
+      micReset();
+      try { rec.stop(); } catch(e){}
+      micRun(target, finalText);
+    } else if (interim.trim()){
+      /* 듣는 동안에는 알아듣고 있는 말을 검색창에 미리 보여 준다(검색은 아직) */
+      const inp = target === "list" ? $("#qList") : $("#qHome");
+      if (inp) inp.value = interim.trim();
+    }
+  };
+  rec.onerror = ev => {
+    if (micState.rec !== rec) return;
+    const code = String((ev && (ev.error || ev.reason)) || "");
+    micReset();
+    if (code === "not-allowed" || code === "service-not-allowed"){
+      micSay(target, MIC_MSG);
+    } else if (code === "aborted"){
+      /* 사용자가 멈춘 경우에는 안내를 띄우지 않는다 */
+    } else if (code === "no-speech"){
+      micSay(target, "목소리가 잘 들리지 않았어요. 다시 한 번 🎤을 누르고 말씀해 주세요.");
+    } else if (code === "audio-capture"){
+      micSay(target, "마이크를 찾을 수 없어요. 마이크가 연결돼 있는지 확인해 주세요.");
+    } else {
+      micSay(target, "음성으로 듣지 못했어요. 다시 한 번 🎤을 눌러 주세요.");
+    }
+  };
+  rec.onend = () => {
+    if (micState.rec !== rec) return;
+    micReset();
+  };
+  try {
+    rec.start();
+  } catch(e){
+    micReset();
+    micSay(target, MIC_MSG);
+  }
+}
+if (micHomeBtn) micHomeBtn.addEventListener("click", () => micStart(micHomeBtn));
+if (micListBtn) micListBtn.addEventListener("click", () => micStart(micListBtn));
+micSetUI(micHomeBtn, false);
+micSetUI(micListBtn, false);
+micSay("home", ""); micSay("list", "");
 
 /* ── 앱 설치 안내 띠 (PWA) ─────────────────────────────────────
    · 2026-12-18 v12: 주소에 붙이는 '미리보기' 특별 처리를 없앴다(v10의 ?popup=1).
