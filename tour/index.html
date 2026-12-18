@@ -1134,6 +1134,14 @@ function instStandalone(){
       .some(q => { try { return window.matchMedia(q).matches; } catch(e){ return false; } });
   } catch(e){ return false; }
 }
+function instEmbedded(){
+  try {
+    /* 다른 화면 안에 넣어 열렸거나(피클 미니앱 등), http(s)가 아닌 곳에서는 설치 안내가 뜻이 없다 */
+    if (window.top !== window.self) return true;
+    if (typeof location !== "undefined" && !String(location.protocol).startsWith("http")) return true;
+  } catch(e){ return true; }
+  return false;
+}
 function instDismissed(){
   try {
     const t = Number(localStorage.getItem(INST_KEY) || 0);
@@ -1170,7 +1178,7 @@ function instHide(){
 }
 function instRender(){
   if (!instBar || instClosed) return;
-  if (instStandalone() || instDismissed()){ instClear(); return; }
+  if (instStandalone() || instEmbedded() || instDismissed()){ instClear(); return; }
   const ua = instUA();
   const kakao = /KAKAOTALK/i.test(ua);
   const ios = /iPhone|iPad|iPod/i.test(ua);
