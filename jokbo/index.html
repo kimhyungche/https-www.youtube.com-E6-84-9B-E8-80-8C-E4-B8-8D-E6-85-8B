@@ -94,7 +94,7 @@ a{color:var(--celadon);text-decoration:underline;text-underline-offset:3px}
 .rootsCard{position:relative;margin:14px 0 4px;padding:18px 18px 16px 22px;background:linear-gradient(180deg, var(--card) 0%, #FBF4E2 100%);border:1px solid var(--gold-line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .rootsCard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--gold-line),var(--celadon))}
 @media (prefers-color-scheme: dark){ .rootsCard{background:linear-gradient(180deg, var(--card) 0%, #241E15 100%)} }
-.rootsHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px}
+.rootsHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 8px}
 .rootsKicker{margin:0 0 2px;font-size:.76rem;font-weight:700;letter-spacing:.14em;color:var(--gold)}
 .rootsCard h2{font-size:1.28rem;line-height:1.3;color:var(--celadon-deep)}
 @media (prefers-color-scheme: dark){ .rootsCard h2{color:var(--celadon)} }
@@ -102,12 +102,27 @@ a{color:var(--celadon);text-decoration:underline;text-underline-offset:3px}
 .rootsCard p{margin:0 0 .85em;font-size:.99rem;line-height:1.82;color:var(--ink);letter-spacing:-.005em}
 .rootsCard p strong{font-weight:700;color:var(--celadon-deep)}
 @media (prefers-color-scheme: dark){ .rootsCard p strong{color:var(--celadon)} }
-.rootsAudio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.rootsAudio{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:2px}
 .rootsPlay{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--celadon);background:var(--celadon);color:#F8F3E4;font-size:.96rem;font-weight:700;box-shadow:0 6px 16px -10px rgba(19,74,62,.7)}
 .rootsPlay:active{filter:brightness(.94);transform:translateY(1px)}
 .rootsPlay[aria-pressed="true"]{background:var(--card);color:var(--celadon)}
 @media (prefers-color-scheme: dark){ .rootsPlay{color:#0E2A24} .rootsPlay[aria-pressed="true"]{background:transparent;color:var(--celadon)} }
 .rootsDur{font-size:.82rem;color:var(--muted);font-weight:600}
+.rootsTextBtn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-left:auto;font-size:.86rem;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px;border-radius:10px}
+.rootsTextBtn:active{color:var(--celadon)}
+.rootsCard.stageOpen .rootsTextBtn{display:none}
+/* 재생 중에만 펼쳐지는 스크롤 자막 창 */
+.rootsStage{height:0;opacity:0;overflow:hidden;visibility:hidden;pointer-events:none;margin:0;
+  transition:height .55s cubic-bezier(.4,0,.2,1), margin .55s cubic-bezier(.4,0,.2,1), opacity .45s ease, visibility 0s linear .55s}
+.rootsStage.on{height:210px;opacity:1;visibility:visible;pointer-events:auto;margin:10px 0 4px;
+  transition:height .55s cubic-bezier(.4,0,.2,1), margin .55s cubic-bezier(.4,0,.2,1), opacity .45s ease, visibility 0s}
+.rootsViewport{position:relative;height:210px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 17%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 17%,#000 84%,transparent 100%)}
+.rootsTrack{display:flow-root;will-change:transform;padding:0 2px}
+.rootsTrack p:last-child{margin-bottom:0}
+.rootsFull{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.rootsFull p:last-child{margin-bottom:0}
 
 /* 핵심 맥락 요약 띠 */
 .rootPath{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:2px 1px;margin:10px 0 2px;padding:8px 6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
@@ -310,7 +325,7 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
   <!-- ① 나의 직계 -->
   <section id="tab-line" class="tab" aria-label="나의 직계">
     <div class="jumps" aria-label="주요 대로 바로 가기"><button type="button" class="jump" data-jump="a1"><b>1세</b> 시조</button><button type="button" class="jump" data-jump="a28"><b>28세</b> 경순왕</button><button type="button" class="jump" data-jump="a29"><b>29세</b> 영분공</button><button type="button" class="jump" data-jump="a44"><b>44세</b> 두계공</button><button type="button" class="jump" data-jump="c45_1"><b>45세</b> 광우</button><button type="button" class="jump" data-jump="c64_18"><b>64세</b> 형채</button><button type="button" class="jump" data-jump="c65_17"><b>65세</b> 훈</button></div>
-    <section class="rootsCard" aria-labelledby="rootsTitle">
+    <section class="rootsCard" id="rootsCard" aria-labelledby="rootsTitle">
       <div class="rootsHead">
         <div>
           <p class="rootsKicker">뿌리 이야기</p>
@@ -318,13 +333,25 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
         </div>
         <span class="rootsSeal" aria-hidden="true">根</span>
       </div>
-      <p>천 년을 버티는 큰 나무도 땅속 깊이 뻗은 뿌리가 있어야 비로소 서 있습니다. 사람도 다르지 않습니다. 내가 어디에서 와서 어디로 이어지는지 아는 <strong>뿌리</strong>가 있어야 삶의 어떤 바람 앞에서도 든든히 버틸 수 있습니다.</p>
-      <p>시조 김알지 할아버지로부터 65대에 이르는 시간은 단순히 이름을 늘어놓은 것이 아닙니다. 한 집안이 지켜 온 숨결과 마음이 오늘의 나를 거쳐, 내일의 자녀와 손주들에게 이어지는 살아 있는 유산입니다.</p>
-      <p>세월이 흘러도 후손들이 자신의 뿌리를 쉽게 찾아보고 자긍심을 품기를 바라는 마음으로, 이 세계도를 정성껏 모았습니다.</p>
       <div class="rootsAudio">
         <button type="button" class="rootsPlay" id="rootsPlay" aria-pressed="false"><span id="rootsPlayIcon" aria-hidden="true">🔊</span><span id="rootsPlayLabel">뿌리찾기 말씀 듣기</span></button>
         <span class="rootsDur">약 48초</span>
+        <button type="button" class="rootsTextBtn" id="rootsTextBtn" aria-expanded="false" aria-controls="rootsFull">글로 보기</button>
         <audio id="rootsAudio" src="intro_roots.mp3" preload="metadata"></audio>
+      </div>
+      <div class="rootsStage" id="rootsStage" aria-hidden="true">
+        <div class="rootsViewport" id="rootsViewport">
+          <div class="rootsTrack" id="rootsTrack">
+            <p>천 년을 버티는 큰 나무도 땅속 깊이 뻗은 뿌리가 있어야 비로소 서 있습니다. 사람도 다르지 않습니다. 내가 어디에서 와서 어디로 이어지는지 아는 <strong>뿌리</strong>가 있어야 삶의 어떤 바람 앞에서도 든든히 버틸 수 있습니다.</p>
+            <p>시조 김알지 할아버지로부터 65대에 이르는 시간은 단순히 이름을 늘어놓은 것이 아닙니다. 한 집안이 지켜 온 숨결과 마음이 오늘의 나를 거쳐, 내일의 자녀와 손주들에게 이어지는 살아 있는 유산입니다.</p>
+            <p>세월이 흘러도 후손들이 자신의 뿌리를 쉽게 찾아보고 자긍심을 품기를 바라는 마음으로, 이 세계도를 정성껏 모았습니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rootsFull" id="rootsFull" hidden>
+        <p>천 년을 버티는 큰 나무도 땅속 깊이 뻗은 뿌리가 있어야 비로소 서 있습니다. 사람도 다르지 않습니다. 내가 어디에서 와서 어디로 이어지는지 아는 <strong>뿌리</strong>가 있어야 삶의 어떤 바람 앞에서도 든든히 버틸 수 있습니다.</p>
+        <p>시조 김알지 할아버지로부터 65대에 이르는 시간은 단순히 이름을 늘어놓은 것이 아닙니다. 한 집안이 지켜 온 숨결과 마음이 오늘의 나를 거쳐, 내일의 자녀와 손주들에게 이어지는 살아 있는 유산입니다.</p>
+        <p>세월이 흘러도 후손들이 자신의 뿌리를 쉽게 찾아보고 자긍심을 품기를 바라는 마음으로, 이 세계도를 정성껏 모았습니다.</p>
       </div>
     </section>
     <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_17"><b>65세</b><span>훈</span></button></nav>
@@ -1306,28 +1333,102 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
   document.getElementById('fsUp').addEventListener('click', function(){ if (fsIdx < 2) { fsIdx++; applyFs(); } });
   document.getElementById('fsDown').addEventListener('click', function(){ if (fsIdx > 0) { fsIdx--; applyFs(); } });
 
-  /* ---------- 뿌리찾기 말씀 듣기 ---------- */
+  /* ---------- 뿌리찾기 말씀 듣기 (음성 진행률에 맞춘 스크롤 자막) ---------- */
+  var rootsCard = document.getElementById('rootsCard');
   var rootsAudio = document.getElementById('rootsAudio');
   var rootsPlay = document.getElementById('rootsPlay');
   var rootsLabel = document.getElementById('rootsPlayLabel');
   var rootsIcon = document.getElementById('rootsPlayIcon');
-  function rootsSync(playing){
+  var rootsStage = document.getElementById('rootsStage');
+  var rootsViewport = document.getElementById('rootsViewport');
+  var rootsTrack = document.getElementById('rootsTrack');
+  var rootsTextBtn = document.getElementById('rootsTextBtn');
+  var rootsFull = document.getElementById('rootsFull');
+  var rootsOpen = false;
+  var rootsRaf = 0;
+  function rootsSync(state){
+    var playing = state === 'playing';
     rootsPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    rootsLabel.textContent = playing ? '잠시 멈춤' : '뿌리찾기 말씀 듣기';
-    rootsIcon.textContent = playing ? '⏸' : '🔊';
+    rootsLabel.textContent = playing ? '잠시 멈춤' : (state === 'paused' ? '이어서 듣기' : '뿌리찾기 말씀 듣기');
+    rootsIcon.textContent = playing ? '⏸' : (state === 'paused' ? '▶' : '🔊');
+  }
+  function rootsPosition(){
+    if (!rootsOpen || !rootsViewport || !rootsTrack || !rootsAudio) return;
+    var V = rootsViewport.clientHeight, H = rootsTrack.offsetHeight;
+    var dur = rootsAudio.duration;
+    var p = (isFinite(dur) && dur > 0) ? Math.min(1, Math.max(0, rootsAudio.currentTime / dur)) : 0;
+    var y0 = V - 10;
+    var y1 = -(H - 40);
+    var y = y0 + (y1 - y0) * p;
+    rootsTrack.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+  }
+  function rootsTick(){
+    rootsPosition();
+    if (rootsAudio && !rootsAudio.paused && !rootsAudio.ended) rootsRaf = requestAnimationFrame(rootsTick);
+    else rootsRaf = 0;
+  }
+  function rootsStageOpen(){
+    if (rootsOpen || !rootsStage) return;
+    rootsOpen = true;
+    rootsStage.classList.add('on');
+    rootsStage.setAttribute('aria-hidden', 'false');
+    if (rootsCard) rootsCard.classList.add('stageOpen');
+    rootsPosition();
+  }
+  function rootsStageClose(){
+    if (!rootsOpen || !rootsStage) return;
+    rootsOpen = false;
+    rootsStage.classList.remove('on');
+    rootsStage.setAttribute('aria-hidden', 'true');
+    if (rootsCard) rootsCard.classList.remove('stageOpen');
+  }
+  function rootsFullClose(){
+    if (!rootsFull || rootsFull.hidden) return;
+    rootsFull.hidden = true;
+    if (rootsTextBtn) { rootsTextBtn.setAttribute('aria-expanded', 'false'); rootsTextBtn.textContent = '글로 보기'; }
   }
   if (rootsAudio && rootsPlay) {
+    rootsSync('idle');
     rootsPlay.addEventListener('click', function(){
       if (rootsAudio.paused) {
+        if (rootsAudio.ended || (isFinite(rootsAudio.duration) && rootsAudio.currentTime >= rootsAudio.duration - 0.05)) {
+          try { rootsAudio.currentTime = 0; } catch (e) {}
+        }
+        rootsFullClose();
+        rootsStageOpen();
+        rootsPosition();
         var pr = rootsAudio.play();
-        if (pr && pr.catch) pr.catch(function(){ rootsLabel.textContent = '소리를 재생할 수 없습니다'; });
+        if (pr && pr.catch) pr.catch(function(){ rootsLabel.textContent = '소리를 재생할 수 없습니다'; rootsStageClose(); });
       } else {
         rootsAudio.pause();
       }
     });
-    rootsAudio.addEventListener('play', function(){ rootsSync(true); });
-    rootsAudio.addEventListener('pause', function(){ rootsSync(false); });
-    rootsAudio.addEventListener('ended', function(){ rootsSync(false); try { rootsAudio.currentTime = 0; } catch (e) {} });
+    rootsAudio.addEventListener('play', function(){ rootsSync('playing'); rootsStageOpen(); if (!rootsRaf) rootsRaf = requestAnimationFrame(rootsTick); });
+    rootsAudio.addEventListener('pause', function(){ rootsSync(rootsOpen ? 'paused' : 'idle'); rootsPosition(); });
+    rootsAudio.addEventListener('timeupdate', function(){ if (rootsAudio.paused) rootsPosition(); });
+    rootsAudio.addEventListener('seeked', rootsPosition);
+    rootsAudio.addEventListener('ended', function(){
+      rootsPosition();
+      rootsSync('idle');
+      rootsStageClose();
+      try { rootsAudio.currentTime = 0; } catch (e) {}
+    });
+  }
+  if (rootsTextBtn && rootsFull) {
+    rootsTextBtn.addEventListener('click', function(){
+      if (rootsFull.hidden) {
+        if (rootsAudio && !rootsAudio.paused) rootsAudio.pause();
+        rootsStageClose();
+        if (rootsAudio) { try { rootsAudio.currentTime = 0; } catch (e) {} }
+        if (rootsCard) rootsCard.classList.remove('stageOpen');
+        rootsSync('idle');
+        rootsFull.hidden = false;
+        rootsTextBtn.setAttribute('aria-expanded', 'true');
+        rootsTextBtn.textContent = '글 접기';
+      } else {
+        rootsFullClose();
+      }
+    });
   }
 
   /* ---------- 직계 타임라인 빠른 이동 (접힌 부는 펼쳐서 이동) ---------- */
