@@ -304,6 +304,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 
 /* ───────── 마을 네비게이션 메뉴 (허브) ───────── */
 .menuList{display:grid;gap:10px}
+.menuList + .cats{margin-top:14px}
 .vilMenu{
   display:flex;align-items:center;gap:12px;
   width:100%;min-height:68px;padding:10px 16px;
@@ -780,6 +781,16 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
 
     <section class="sec">
       <div class="secHead"><h2>무엇을 찾으세요?</h2></div>
+      <div class="menuList">
+        <button class="vilMenu" type="button" data-go="villages">
+          <span class="vIc" aria-hidden="true">🏘️</span>
+          <span class="vTxt">
+            <span class="vNm">강진 293개 마을 네비게이션</span>
+            <span class="vSub">11개 읍·면 293개 마을 · 길찾기·로드뷰·마을 유래</span>
+          </span>
+          <span class="vGo" aria-hidden="true">›</span>
+        </button>
+      </div>
       <div class="cats" id="cats">
         <button class="cat att" type="button" data-go="cat" data-key="관광지">
           <span class="em" aria-hidden="true">🏛️</span>
@@ -796,19 +807,6 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
         <button class="cat fav" type="button" data-go="fav">
           <span class="em" aria-hidden="true">★</span>
           <span><span class="nm">내 코스</span><br><span class="ct">담은 곳 <b id="favCntHome">0</b>곳</span></span>
-        </button>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="menuList">
-        <button class="vilMenu" type="button" data-go="villages">
-          <span class="vIc" aria-hidden="true">🏘️</span>
-          <span class="vTxt">
-            <span class="vNm">강진 293개 마을 네비게이션</span>
-            <span class="vSub">11개 읍·면 293개 마을 · 길찾기·로드뷰·마을 유래</span>
-          </span>
-          <span class="vGo" aria-hidden="true">›</span>
         </button>
       </div>
     </section>
