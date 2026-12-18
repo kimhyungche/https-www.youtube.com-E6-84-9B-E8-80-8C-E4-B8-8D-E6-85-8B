@@ -1296,31 +1296,249 @@ function goHome(){
   window.scrollTo(0, 0);
 }
 
+/* ── 뒤로가기 히스토리 (2026-12-19) ─────────────────────────
+   안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가게 한다.
+   (교수님 요청: 검색하거나 화면을 오간 뒤 뒤로가기를 누르면 앞서 본 화면으로)
+
+   history.state = { gt:1, d:깊이, scr, mode, key, q, filter, vq, vilArea, vilQ, m, y }
+     gt  : 이 앱(강진투어)의 히스토리 표시
+     d   : 우리가 쌓은 칸의 깊이 (0 = 처음 허브 화면)
+     scr : home | list | videos | villages
+     mode/key/filter/q : 목록 화면(#list)의 상태
+     vq  : 강진 소개 영상(#videos) 검색어
+     vilArea/vilQ : 마을 네비게이션(#villages) 읍·면과 검색어
+     m   : 카톡 설치 안내 팝업(#instModal)이 열려 있는가
+     y   : 그 칸을 떠날 때의 스크롤 위치
+
+   · 허브 → 카테고리·읍·면·마을·영상으로 가면 칸을 쌓는다 → 뒤로: 허브(직전 화면)
+   · 하위 필터·읍·면 칩을 바꾸면 칸을 쌓는다 → 뒤로: 이전 필터
+   · 검색은 빈 값에서 처음 입력될 때 한 번만 칸을 쌓고, 이어 치는 동안은 지금 칸의
+     검색어만 갈아 끼운다 → 뒤로 한 번이면 검색이 지워지고 직전 화면
+   · 팝업을 열면 칸을 쌓는다 → 뒤로: 창은 그대로, 팝업만 닫힘
+   · history 가 막힌 미니앱 웹뷰에서도 페이지는 그대로 돈다 — 모든 호출을 try/catch 로 감싼다
+   · popstate 로 화면을 되돌리는 중(histApplying)에는 다시 push 하지 않는다 */
+var histDepth = 0;
+var histStack = [];
+var histCur = null;
+var histApplying = false;
+
+function histScroll(){
+  try { return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); } catch(e){ return 0; }
+}
+function histModalOpen(){ return !!(instModal && !instModal.hidden); }
+function histView(){
+  var v;
+  if (!$("#home").hidden) v = { scr:"home", mode:"", key:"", q:"", filter:"전체", vq:"", vilArea:"전체", vilQ:"" };
+  else if (!$("#list").hidden) v = { scr:"list", mode:state.mode, key:state.key, q:state.q, filter:state.filter, vq:vq, vilArea:vilArea, vilQ:vilQ };
+  else if (!$("#videos").hidden) v = { scr:"videos", mode:"", key:"", q:"", filter:"전체", vq:vq, vilArea:"전체", vilQ:"" };
+  else v = { scr:"villages", mode:"", key:"", q:"", filter:"전체", vq:vq, vilArea:vilArea, vilQ:vilQ };
+  v.m = histModalOpen() ? 1 : 0;
+  return v;
+}
+function histMake(depth, v, y){
+  return { gt:1, d:depth, scr:v.scr, mode:v.mode || "", key:v.key || "",
+           q:(typeof v.q === "string") ? v.q : "", filter:v.filter || "전체",
+           vq:(typeof v.vq === "string") ? v.vq : "",
+           vilArea:v.vilArea || "전체", vilQ:(typeof v.vilQ === "string") ? v.vilQ : "",
+           m:v.m ? 1 : 0,
+           y:(typeof y === "number" ? Math.max(0, Math.round(y)) : histScroll()) };
+}
+function histSame(a, b){
+  return !!a && !!b && a.scr === b.scr && a.mode === b.mode && a.key === b.key &&
+         a.q === b.q && a.filter === b.filter && a.vq === b.vq &&
+         a.vilArea === b.vilArea && a.vilQ === b.vilQ && !!a.m === !!b.m;
+}
+function histWrite(st){
+  try { if (window.history && history.replaceState) history.replaceState(st, ""); } catch(e){}
+}
+function histRemember(st){
+  histCur = st; histStack[st.d] = st;
+}
+function histSaveY(y){
+  if (!histCur) return;
+  histCur.y = (typeof y === "number") ? Math.max(0, Math.round(y)) : histScroll();
+  histWrite(histCur);
+}
+function histPush(v, y, fromY){
+  if (histApplying || !histCur) return false;
+  histSaveY(fromY);
+  var st = histMake(histDepth + 1, v || histView(), (typeof y === "number" ? y : histScroll()));
+  var pushed = false;
+  try { if (window.history && history.pushState) { history.pushState(st, ""); pushed = true; } } catch(e){}
+  if (pushed){ histDepth = st.d; histRemember(st); }
+  return pushed;
+}
+function histReplace(v, y){
+  if (!histCur) return;
+  var st = histMake(histDepth, v || histView(), (typeof y === "number" ? y : histScroll()));
+  histWrite(st);
+  histRemember(st);
+}
+/* 화면이 직전 칸과 똑같아졌으면 그 칸으로 접어 돌아가고(빈 칸을 남기지 않는다),
+   아니면 지금 칸을 고쳐 쓴다 */
+function histBackOrReplace(v){
+  v = v || histView();
+  if (histSame(v, histCur)) return;
+  var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
+  if (histSame(v, prev)){
+    try { if (window.history && history.back) { history.back(); return; } } catch(e){}
+  }
+  histReplace(v);
+}
+/* 지금 화면과 기록을 맞춘다 — 기록을 쓸 수 없는 환경에서 직접 화면을 옮겼을 때 */
+function histSync(){
+  if (histApplying || !histCur) return;
+  var v = histView();
+  if (!histSame(v, histCur)) histReplace(v, histScroll());
+}
+/* 화면 이동(허브 → 목록·영상·마을, 필터·읍·면 칩) 뒤에 부른다.
+   fromY: 떠나는 화면을 누르기 직전의 스크롤 자리 */
+function histAfterView(fromY){
+  if (histApplying || !histCur) return;
+  var v = histView();
+  if (histSame(v, histCur)) return;
+  histPush(v, histScroll(), fromY);
+}
+function histHasQuery(st){
+  if (!st) return false;
+  if (st.scr === "list") return !!(st.q && st.q.length);
+  if (st.scr === "villages") return !!(st.vilQ && st.vilQ.length);
+  if (st.scr === "videos") return !!(st.vq && st.vq.length);
+  return false;
+}
+/* 검색창(#qHome·#qList·#qVil·#qVid)의 글이 바뀌었을 때 */
+function histOnQueryChange(fromY){
+  if (histApplying || !histCur) return;
+  var v = histView();
+  if (histSame(v, histCur)) return;
+  var was = histHasQuery(histCur), now = histHasQuery(v);
+  var sameScreen = (histCur.scr === v.scr);
+  if (now && (!was || !sameScreen)) histPush(v, histScroll(), fromY);   /* 검색 시작 — 한 번만 쌓는다 */
+  else if (now) histReplace(v, histScroll());                            /* 이어 치는 동안 — 갈아 끼운다 */
+  else histBackOrReplace(v);                                             /* 검색을 지워 검색 전 화면으로 돌아왔다 */
+}
+/* 카톡 설치 안내 팝업을 열었을 때 */
+function histOnModalOpen(){
+  if (histApplying || !histCur) return;
+  var v = histView();
+  if (histSame(v, histCur)) return;
+  histPush(v, histScroll(), histScroll());
+}
+/* 팝업의 닫기 단추·배경·Esc·음성 끝 — 쌓아 둔 칸이 있으면 뒤로가기로 닫아 빈 칸을 남기지 않는다 */
+function histModalCloseUI(){
+  if (!histModalOpen()) return;
+  try {
+    var st = history.state;
+    if (!histApplying && st && st.gt === 1 && st.m === 1 && st.d > 0){
+      history.back();
+      return;
+    }
+  } catch(e){}
+  instModalClose(true);
+  histSync();
+}
+/* 화면 안의 '← 전체 보기' 단추 — 쌓아 둔 칸이 있으면 처음 허브 칸으로 한 번에 돌아간다 */
+function histRootBack(){
+  if (histApplying) return;
+  if (histDepth > 0 && histCur && histCur.scr !== "home"){
+    try {
+      var st = history.state;
+      if (st && st.gt === 1 && st.d === histDepth){
+        history.go(-histDepth);
+        return;
+      }
+    } catch(e){}
+  }
+  goHome();
+  histSync();
+}
+/* 뒤로가기로 칸이 바뀌었을 때 — 화면을 그 칸의 상태로 되돌린다 */
+function histApply(st){
+  var scr = st.scr || "home";
+  if (scr === "list"){
+    state.mode = st.mode || "all";
+    state.key = st.key || "";
+    state.q = (typeof st.q === "string") ? st.q : "";
+    state.filter = st.filter || "전체";
+    $("#qList").value = state.q;
+    $("#qHome").value = "";
+    showList();
+  } else if (scr === "videos"){
+    vq = (typeof st.vq === "string") ? st.vq : "";
+    openVideos();
+  } else if (scr === "villages"){
+    vilArea = st.vilArea || "전체";
+    vilQ = (typeof st.vilQ === "string") ? st.vilQ : "";
+    openVillages();
+  } else {
+    goHome();
+  }
+
+  var wantM = !!st.m;
+  if (wantM){
+    if (!histModalOpen() && instModalCanShow()) instModalShow();
+  } else if (histModalOpen()){
+    instModalClose(true);
+  }
+
+  var y = (typeof st.y === "number" && st.y >= 0) ? st.y : 0;
+  try { window.scrollTo(0, y); } catch(e){}
+  try {
+    window.requestAnimationFrame(function(){ try { window.scrollTo(0, y); } catch(e){} });
+  } catch(e){}
+}
+function histOnPop(ev){
+  var st = ev && ev.state;
+  if (!st || st.gt !== 1) return;
+  histApplying = true;
+  try {
+    histDepth = (typeof st.d === "number" && st.d >= 0) ? st.d : 0;
+    histRemember(st);
+    histApply(st);
+  } catch(e){
+  } finally {
+    histApplying = false;
+  }
+}
+/* 처음 허브 화면을 0번째 칸으로 적어 둔다 */
+function histInit(){
+  try { if (window.history && "scrollRestoration" in history) history.scrollRestoration = "manual"; } catch(e){}
+  try { window.addEventListener("popstate", histOnPop); } catch(e){}
+  histDepth = 0; histStack = [];
+  histCur = histMake(0, histView(), 0);
+  histStack[0] = histCur;
+  histWrite(histCur);
+}
+
 /* ── 사건 연결 ── */
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-go], [data-filter], [data-fav], [data-vilarea]");
   if (!t) return;
+  const fromY = histScroll();
   if (t.dataset.vilarea){
     vilArea = t.dataset.vilarea;
     renderVilChips();
     renderVillages();
+    histAfterView(fromY);
     return;
   }
   if (t.dataset.go){
     const go = t.dataset.go;
-    if (go === "videos"){ openVideos(); return; }
-    if (go === "villages"){ openVillages(); return; }
+    if (go === "videos"){ openVideos(); histAfterView(fromY); return; }
+    if (go === "villages"){ openVillages(); histAfterView(fromY); return; }
     if (go === "cat"){ state.mode = "cat"; state.key = t.dataset.key; }
     else if (go === "area"){ state.mode = "area"; state.key = t.dataset.key; }
     else if (go === "fav"){ state.mode = "fav"; }
     else { state.mode = "all"; }
     state.filter = "전체"; state.q = ""; $("#qList").value = "";
     showList();
+    histAfterView(fromY);
     return;
   }
   if (t.dataset.filter){
     state.filter = t.dataset.filter;
     showList();
+    histAfterView(fromY);
     return;
   }
   if (t.dataset.fav){
@@ -1334,16 +1552,17 @@ document.addEventListener("click", e => {
   }
 });
 
-$("#back").addEventListener("click", goHome);
-$("#backVid").addEventListener("click", closeVideos);
-$("#backVil").addEventListener("click", closeVillages);
-$("#qVil").addEventListener("input", e => { vilQ = e.target.value; renderVillages(); });
-$("#qVid").addEventListener("input", e => { vq = e.target.value; renderVideos(); });
+$("#back").addEventListener("click", histRootBack);
+$("#backVid").addEventListener("click", histRootBack);
+$("#backVil").addEventListener("click", histRootBack);
+$("#qVil").addEventListener("input", e => { const fromY = histScroll(); vilQ = e.target.value; renderVillages(); histOnQueryChange(fromY); });
+$("#qVid").addEventListener("input", e => { const fromY = histScroll(); vq = e.target.value; renderVideos(); histOnQueryChange(fromY); });
 
 /* 첫 화면 검색창: 글자를 치면 바로 목록으로 넘기고, 커서를 목록 검색창에 이어 둔다.
    focus=false이면(🎤 음성 검색) 키보드를 띄우지 않는다. */
 function searchFromHome(v, focus){
   if (!v.trim()) return;
+  const fromY = histScroll();
   micSay("home", ""); micSay("list", "");
   state.mode = "search"; state.q = v; state.filter = "전체";
   showList();
@@ -1353,10 +1572,12 @@ function searchFromHome(v, focus){
     ql.focus();
     try { ql.setSelectionRange(v.length, v.length); } catch(err){}
   }
+  histOnQueryChange(fromY);
 }
 /* 목록 화면 검색창: 장소+마을 통합 검색(검색 모드).
    글자를 다 지우면 전체 목록으로, 다시 치면 통합 검색으로 돌아온다. */
 function searchFromList(v){
+  const fromY = histScroll();
   micSay("home", ""); micSay("list", "");
   state.q = v;
   if (!v.trim()){
@@ -1365,6 +1586,7 @@ function searchFromList(v){
     state.mode = "search"; state.filter = "전체";
   }
   showList();
+  histOnQueryChange(fromY);
 }
 $("#qHome").addEventListener("input", e => searchFromHome(e.target.value));
 $("#qHome").addEventListener("keydown", e => {
@@ -1655,7 +1877,7 @@ function instHide(){
   instClosed = true;
   try { localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
   instClear();
-  instModalClose(true);
+  histModalCloseUI();
 }
 
 /* ── 설치 안내 음성 (install_guide.mp3 / 아이폰 카톡은 install_guide_ios.mp3) ── */
@@ -1718,7 +1940,7 @@ if (instAudio && instAudio.addEventListener){
     /* 음성이 끝까지 나오면 설치 팝업은 저절로 닫고 강진투어 화면을 바로 보여 준다.
        (하단 띠의 🔊 음성 단추로 들을 때는 팝업이 닫혀 있으니 그대로 둔다) */
     try {
-      if (instModal && !instModal.hidden) instModalClose(true);
+      if (instModal && !instModal.hidden) histModalCloseUI();
     } catch(e){}
   });
   instAudio.addEventListener("error", () => {
@@ -1793,6 +2015,8 @@ function instModalShow(){
       if (instAudio && instAudio.paused) instPlayToggle();
     }, 350);
   } catch(e){}
+  /* 뒤로가기 한 번으로 이 팝업만 닫히도록 히스토리에 칸을 쌓는다 (popstate 되돌림 중에는 쌓지 않는다) */
+  try { histOnModalOpen(); } catch(e){}
 }
 function instModalClose(saveKey){
   if (instModal){ instModal.hidden = true; instModal.innerHTML = ""; }
@@ -1803,16 +2027,16 @@ function instModalClose(saveKey){
 }
 if (instModal && instModal.addEventListener){
   instModal.addEventListener("click", e => {
-    if (e && e.target === instModal){ instModalClose(true); return; }
+    if (e && e.target === instModal){ histModalCloseUI(); return; }
     const t = e && e.target && e.target.closest ? e.target.closest("[data-inst]") : null;
     if (!t || !t.dataset) return;
     if (t.dataset.inst === "voice"){ instPlayToggle(); return; }
-    if (t.dataset.inst === "modal-close"){ instModalClose(true); return; }
+    if (t.dataset.inst === "modal-close"){ histModalCloseUI(); return; }
   });
 }
 try {
   document.addEventListener("keydown", e => {
-    if (e && (e.key === "Escape" || e.key === "Esc") && instModal && !instModal.hidden) instModalClose(true);
+    if (e && (e.key === "Escape" || e.key === "Esc") && instModal && !instModal.hidden) histModalCloseUI();
   });
 } catch(e){}
 
@@ -1871,6 +2095,7 @@ try { instStripQuery(); } catch(e){}
 renderAreas();
 setGuideUI(false);
 $("#favCntHome").textContent = favCount();
+try { histInit(); } catch(e){}
 try { instRender(); } catch(e){}
 try { instModalShow(); } catch(e){}
 </script>
