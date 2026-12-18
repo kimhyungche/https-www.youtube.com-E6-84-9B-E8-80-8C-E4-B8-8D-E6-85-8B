@@ -1,7 +1,7 @@
 /* 강진투어 서비스 워커 — Network-first.
    페이지를 고친 뒤 예전 캐시에 갇히지 않도록, 인터넷이 되면 언제나 새로 받아
    보여 주고 받은 것을 캐시에 덮어쓴다. 인터넷이 끊겼을 때만 캐시를 쓴다. */
-const CACHE = "gangjin-tour-v7";
+const CACHE = "gangjin-tour-v8";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
