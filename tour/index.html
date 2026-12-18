@@ -1253,15 +1253,18 @@ $("#qList").addEventListener("input", e => {
 });
 
 /* ── 앱 설치 안내 띠 (PWA) ─────────────────────────────────────
+   · 2026-12-18 v12: 주소에 붙이는 '미리보기' 특별 처리를 없앴다(v10의 ?popup=1).
+     그 주소에서 바탕화면 아이콘을 만들면 앱을 열 때마다 팝업이 다시 떠서 사용자가 불편했다.
+     이제 ?popup=1은 일반 주소와 완전히 똑같이 동작한다 — 어떤 쿼리로도 팝업·띠를 강제로 띄울 수 없다.
+     주소창에 그 쿼리가 남아 있으면 조용히 지워(instStripQuery), 다시 '홈 화면에 추가'를 해도 깨끗한 주소가 된다.
    · 2026-12-18 v11: 상단 띠(#instBar)는 카톡 인앱 브라우저에서만 띄운다.
      크롬·삼성 인터넷·사파리 같은 일반 브라우저(기존 창)에서는 띠를 아예 그리지 않는다.
    · 카톡 인앱 브라우저: 바로 설치가 안 되니 다른 브라우저로 여는 방법을 알려 준다.
      + 처음 열면 단계 안내 · 음성 안내가 든 모달 팝업을 띄운다(닫으면 30일간 안 뜸).
-   · 이미 앱(standalone)으로 열려 있으면 띄우지 않는다.
-   · ?popup=1 테스트 모드: 주소 끝에 ?popup=1을 붙이면 카톡이 아닌 브라우저에서도
-     팝업과 상단 띠를 바로 띄워 미리 본다(30일 숨김 무시, 닫아도 숨김 기록 안 남김). */
+   · 이미 앱(standalone·설치된 아이콘)으로 열려 있으면 띄우지 않는다. */
 const INST_KEY = "gangjin_tour_install_hide_v3";
 const INST_MODAL_KEY = "gangjin_tour_install_modal_hide_v5";
+const INST_DONE_KEY = "gangjin_tour_installed_v1";
 /* 2026-12-18 v8: 띠·팝업 숨김 키를 함께 올린다(띠 _v2→_v3, 팝업 _v4→_v5).
    예전 키(_v1~_v4)에 남아 있던 '숨김' 시각은 더 읽지 않고 지운다.
    → 예전에 띠의 ×를 눌렀거나 팝업을 닫았던 기기에서도 카톡 설치 팝업이 다시 뜬다.
@@ -1285,11 +1288,20 @@ let instAutoTried = false;
 function instUA(){
   try { return String(navigator.userAgent || ""); } catch(e){ return ""; }
 }
+function instInstalledDone(){
+  /* 설치가 끝난 기기(appinstalled)에는 브라우저 탭으로 다시 열어도 설치 안내를 띄우지 않는다 */
+  try { return localStorage.getItem(INST_DONE_KEY) === "1"; } catch(e){ return false; }
+}
 function instStandalone(){
   try {
-    if (navigator.standalone === true) return true;
+    /* 2026-12-18 v12: 설치된 아이콘으로 열었는지 최대한 넓게 잡는다 */
+    try { if (navigator.standalone === true) return true; } catch(e){}
+    if (instInstalledDone()) return true;
+    /* 설치된 앱으로 열면 참조 주소가 android-app:// 로 온다(안드로이드 크롬·삼성 인터넷) */
+    try { if (/^android-app:/i.test(String(document.referrer || ""))) return true; } catch(e){}
     if (typeof window.matchMedia !== "function") return false;
-    return ["(display-mode: standalone)","(display-mode: fullscreen)","(display-mode: minimal-ui)"]
+    return ["(display-mode: standalone)","(display-mode: minimal-ui)","(display-mode: fullscreen)",
+            "(display-mode: window-controls-overlay)"]
       .some(q => { try { return window.matchMedia(q).matches; } catch(e){ return false; } });
   } catch(e){ return false; }
 }
@@ -1301,12 +1313,21 @@ function instEmbedded(){
   } catch(e){ return true; }
   return false;
 }
-/* ?popup=1 테스트 모드 — 주소의 쿼리에 popup=1이 있으면 참.
-   일반 주소(?popup=1 없음)에서는 항상 거짓이라 기존 규칙이 그대로 적용된다. */
-function instPopupTest(){
+/* 2026-12-18 v12: 예전 '미리보기' 주소(?popup=1)로 만든 아이콘·즐겨찾기가 남아 있어도
+   이제는 일반 주소와 똑같이 동작한다. 주소창에 그 쿼리만 남아 있으면 조용히 지운다. */
+function instStripQuery(){
   try {
-    return new URLSearchParams(location.search).get("popup") === "1";
-  } catch(e){ return false; }
+    const s = String((typeof location !== "undefined" && location.search) || "");
+    if (s.indexOf("popup=") < 0) return;
+    const parts = s.replace(/^\?/, "").split("&").filter(p => p && !/^popup=/.test(p) && !/^popup$/.test(p));
+    const pn = (typeof location !== "undefined" && typeof location.pathname === "string") ? location.pathname : "";
+    if (!pn) return;
+    const clean = pn + (parts.length ? "?" + parts.join("&") : "") +
+                  String((typeof location !== "undefined" && location.hash) || "");
+    if (typeof history !== "undefined" && history && typeof history.replaceState === "function"){
+      history.replaceState(null, "", clean);
+    }
+  } catch(e){}
 }
 function instDismissed(){
   try {
@@ -1345,12 +1366,11 @@ function instShow(html){
   } catch(e){ instFit(); }
   instSetVoiceUI(!!(instAudio && !instAudio.paused));
 }
-function instHide(force){
+function instHide(){
   instClosed = true;
-  /* ?popup=1 테스트 모드에서 닫은 것은 진짜 숨김 기록으로 남기지 않는다 */
-  try { if (force || !instPopupTest()) localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
+  try { localStorage.setItem(INST_KEY, String(Date.now())); } catch(e){}
   instClear();
-  instModalClose(true, force);
+  instModalClose(true);
 }
 
 /* ── 설치 안내 음성 (install_guide.mp3 / 아이폰 카톡은 install_guide_ios.mp3) ── */
@@ -1455,9 +1475,6 @@ function instLockScroll(on){
 function instModalCanShow(){
   if (!instModal) return false;
   if (instStandalone() || instEmbedded()) return false;
-  /* ?popup=1 테스트 모드: standalone·embedded만 아니면 30일 숨김·카톡 여부를
-     무시하고 어느 브라우저에서든 팝업을 띄운다. */
-  if (instPopupTest()) return true;
   /* 띠(instDismissed)가 아니라 팝업 자체의 키로만 판단한다.
      띠의 ×를 한 번 눌렀다고 팝업까지 막히면 카톡에서 영영 못 보게 된다. */
   if (instModalDismissed()) return false;
@@ -1492,10 +1509,9 @@ function instModalShow(){
     }, 350);
   } catch(e){}
 }
-function instModalClose(saveKey, force){
+function instModalClose(saveKey){
   if (instModal){ instModal.hidden = true; instModal.innerHTML = ""; }
-  /* ?popup=1 테스트 모드에서 닫은 것은 30일 숨김 기록으로 남기지 않는다 */
-  if (saveKey !== false && (force || !instPopupTest())){ try { localStorage.setItem(INST_MODAL_KEY, String(Date.now())); } catch(e){} }
+  if (saveKey !== false){ try { localStorage.setItem(INST_MODAL_KEY, String(Date.now())); } catch(e){} }
   instLockScroll(false);
   try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
   instSetVoiceUI(false);
@@ -1518,14 +1534,12 @@ try {
 function instRender(){
   if (!instBar || instClosed) return;
   if (instStandalone() || instEmbedded()){ instClear(); return; }
-  const test = instPopupTest();
   const ua = instUA();
-  /* 2026-12-18 v11: 상단 설치 띠는 카톡 인앱 브라우저(과 ?popup=1 테스트 모드)에서만 띄운다.
-     크롬·삼성 인터넷·사파리 같은 일반 브라우저(기존 창)에서는 아예 그리지 않는다. */
-  const kakao = test || /KAKAOTALK/i.test(ua);
-  if (!kakao){ instClear(); return; }
-  /* ?popup=1 테스트 모드에서는 30일 숨김을 무시하고 띠를 바로 띄운다 */
-  if (!test && instDismissed()){ instClear(); return; }
+  /* 2026-12-18 v12: 상단 설치 띠는 카톡 인앱 브라우저에서만 띄운다.
+     크롬·삼성 인터넷·사파리 같은 일반 브라우저(기존 창·설치된 아이콘)에서는 아예 그리지 않는다.
+     주소의 쿼리(?popup=1 등)는 이제 아무 영향을 주지 않는다. */
+  if (!/KAKAOTALK/i.test(ua)){ instClear(); return; }
+  if (instDismissed()){ instClear(); return; }
   const ios = /iPhone|iPad|iPod/i.test(ua);
   if (ios){
     instShow('<div class="instIn"><div class="instCol"><div class="instTxt"><b>📲 홈 화면에 추가:</b> 카톡 안에서는 바로 설치가 안 돼요. 오른쪽 위 [⋯] → [Safari로 열기]를 누른 뒤, 아래 [공유(□↑)] → [홈 화면에 추가]를 누르세요!</div>' + INST_VOICE + '</div>' + INST_X + '</div>');
@@ -1550,9 +1564,10 @@ try {
   });
   window.addEventListener("appinstalled", () => {
     /* 설치가 끝나면 다시는 띠·팝업을 띄우지 않는다 — 그 자리에서 둘 다 숨기고 기록한다.
-       (앱으로 열면 instStandalone()으로 걸러지지만, 설치한 브라우저 탭에서도 바로 사라지게) */
-    instHide(true);
-    instModalClose(true, true);
+       (앱으로 열면 instStandalone()으로 걸러지지만, 설치한 브라우저 탭에서도 바로 사라지게.
+        2026-12-18 v12: 설치된 기기 표시(INST_DONE_KEY)도 남겨 두어 이후 방문에 확실히 걸러진다) */
+    try { localStorage.setItem(INST_DONE_KEY, "1"); } catch(e){}
+    instHide();
   });
 } catch(e){}
 
@@ -1567,6 +1582,7 @@ try {
 } catch(e){}
 
 /* ── 시작 ── */
+try { instStripQuery(); } catch(e){}
 renderAreas();
 setGuideUI(false);
 $("#favCntHome").textContent = favCount();
