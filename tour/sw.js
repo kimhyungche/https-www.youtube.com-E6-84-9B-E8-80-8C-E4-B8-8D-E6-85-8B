@@ -16,7 +16,9 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    /* 이 앱의 예전 캐시만 지운다(같은 주소를 쓰는 다른 페이지의 캐시는 건드리지 않는다) */
+    await Promise.all(keys.filter((k) => k.indexOf("gangjin-tour-") === 0 && k !== CACHE)
+      .map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
