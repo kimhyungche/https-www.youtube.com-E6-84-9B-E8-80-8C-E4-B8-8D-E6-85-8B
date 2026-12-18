@@ -1399,16 +1399,31 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
   /* ---------- 탭 ---------- */
   var tabs = ['line', 'tree', 'search', 'about'];
   var navBtns = Array.prototype.slice.call(document.querySelectorAll('.navBtn'));
-  function showTab(name){
+  function paintTab(name){
     tabs.forEach(function(t){
       var sec = document.getElementById('tab-' + t);
       if (sec) sec.hidden = (t !== name);
     });
     navBtns.forEach(function(b){ if (b.getAttribute('data-tab') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    window.scrollTo(0, 0);
-    if (name === 'search') { setTimeout(function(){ var q = document.getElementById('q'); if (q) q.focus(); }, 60); }
   }
-  navBtns.forEach(function(b){ b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); }); });
+  function focusSearchSoon(){
+    setTimeout(function(){ if (curTab === 'search' && !curSheet && !curImgv) { var q = document.getElementById('q'); if (q) q.focus(); } }, 60);
+  }
+  function showTab(name){
+    paintTab(name);
+    window.scrollTo(0, 0);
+    if (name === 'search') focusSearchSoon();
+  }
+  /* 탭 클릭: 떠나는 화면(스크롤·검색어)을 지금 히스토리 칸에 새기고 새 칸을 쌓는다 → 뒤로가기 = 이전 탭 */
+  function goTab(name){
+    if (tabs.indexOf(name) < 0) return;
+    if (name === curTab) { window.scrollTo(0, 0); if (name === 'search') focusSearchSoon(); return; }
+    histSave();
+    curTab = name;
+    showTab(name);
+    histPushState(0);
+  }
+  navBtns.forEach(function(b){ b.addEventListener('click', function(){ goTab(b.getAttribute('data-tab')); }); });
 
   /* ---------- 글자 크기 ---------- */
   var fsStates = ['', 'lg', 'xl'];
@@ -1528,7 +1543,21 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
       var target = el;
       var anchorId = el.getAttribute('data-anchor');
       if (anchorId) { var anchorEl = document.getElementById(anchorId); if (anchorEl) target = anchorEl; }
-      setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+      /* 스크롤 자리도 히스토리 칸으로 남겨 뒤로가기로 직전 자리로 돌아오게 한다 */
+      var from = currentScroll();
+      var margin = target.classList.contains('famCard') ? 10 : 64;   /* CSS scroll-margin-top */
+      var dest = Math.max(0, Math.round(target.getBoundingClientRect().top + from - margin));
+      var tabAt = curTab;
+      if (Math.abs(dest - from) < 8) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      histSave();
+      var pushed = histPushState(dest);
+      var mine = histDepth;
+      setTimeout(function(){
+        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+      if (pushed) setTimeout(function(){
+        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv) histSave();
+      }, 1100);
     });
   });
 
@@ -1563,19 +1592,32 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
   var sheetWrap = document.getElementById('sheetWrap');
   var sheetBody = document.getElementById('sheetBody');
   var lastFocus = null;
-  function openSheet(id){
+  function renderSheet(id, focusClose){
     var p = byId[id]; if (!p) return;
-    lastFocus = document.activeElement;
+    curSheet = id;
     sheetBody.innerHTML = personCard(id, false);
     sheetWrap.hidden = false;
     document.body.style.overflow = 'hidden';
-    document.getElementById('sheetClose').focus();
     document.getElementById('sheet').scrollTop = 0;
+    if (focusClose !== false) { try { document.getElementById('sheetClose').focus(); } catch (e) {} }
+  }
+  function hideSheet(skipFocus){
+    curSheet = null;
+    sheetWrap.hidden = true;
+    if (!curImgv) document.body.style.overflow = '';
+    if (!skipFocus && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+  function openSheet(id){
+    var p = byId[id]; if (!p || curSheet === id) return;
+    if (!curSheet) lastFocus = document.activeElement;
+    histSave();               /* 지금 화면을 현재 칸에 새기고 */
+    renderSheet(id, true);
+    histPushState();          /* 새 칸 — 뒤로가기로 이 인물 시트만 닫힌다 */
   }
   function closeSheet(){
-    sheetWrap.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    if (!curSheet) return;
+    if (histGoBack()) return; /* 우리가 쌓은 칸이면 back → popstate가 닫는다 */
+    hideSheet(false);
   }
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   document.getElementById('sheetBg').addEventListener('click', closeSheet);
@@ -1619,10 +1661,15 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
     if (hits.length > limit) out += '<p class="qhint">' + (hits.length - limit) + '명이 더 있습니다. 이름을 더 입력해 보세요.</p>';
     resEl.innerHTML = out;
   }
-  qEl.addEventListener('input', doSearch);
-  document.getElementById('qClear').addEventListener('click', function(){ qEl.value = ''; doSearch(); qEl.focus(); });
+  var histQT = 0;
+  qEl.addEventListener('input', function(){
+    doSearch();
+    clearTimeout(histQT);
+    histQT = setTimeout(histSave, 200);   /* 검색어를 지금 히스토리 칸에 새긴다 */
+  });
+  document.getElementById('qClear').addEventListener('click', function(){ qEl.value = ''; doSearch(); qEl.focus(); histSave(); });
   document.querySelectorAll('#qchips .qchip').forEach(function(c){
-    c.addEventListener('click', function(){ qEl.value = c.getAttribute('data-q'); doSearch(); window.scrollTo(0, 0); });
+    c.addEventListener('click', function(){ qEl.value = c.getAttribute('data-q'); doSearch(); window.scrollTo(0, 0); histSave(); });
   });
 
   /* ---------- 원본 이미지 확대 ---------- */
@@ -1632,13 +1679,100 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
   document.querySelectorAll('[data-thumb]').forEach(function(el){ el.src = ivImg.src; });
   var zoom = 1;
   function setZoom(z){ zoom = Math.max(1, Math.min(4, z)); ivImg.style.setProperty('--z', zoom); }
-  function openImgv(){ imgv.hidden = false; document.body.style.overflow = 'hidden'; setZoom(1); ivScroll.scrollTop = 0; ivScroll.scrollLeft = 0; }
-  function closeImgv(){ imgv.hidden = true; document.body.style.overflow = ''; }
+  function showImgvDom(){
+    curImgv = true;
+    imgv.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setZoom(1);
+    ivScroll.scrollTop = 0;
+    ivScroll.scrollLeft = 0;
+  }
+  function hideImgvDom(){
+    curImgv = false;
+    imgv.hidden = true;
+    if (!curSheet) document.body.style.overflow = '';
+  }
+  function openImgv(){
+    if (curImgv) return;
+    histSave();
+    showImgvDom();
+    histPushState();
+  }
+  function closeImgv(){
+    if (!curImgv) return;
+    if (histGoBack()) return;
+    hideImgvDom();
+  }
   document.querySelectorAll('[data-open-imgv]').forEach(function(b){ b.addEventListener('click', openImgv); });
   document.getElementById('ivClose').addEventListener('click', closeImgv);
   document.getElementById('ivPlus').addEventListener('click', function(){ setZoom(zoom + 0.6); });
   document.getElementById('ivMinus').addEventListener('click', function(){ setZoom(zoom - 0.6); });
   document.getElementById('ivFit').addEventListener('click', function(){ setZoom(1); ivScroll.scrollTop = 0; ivScroll.scrollLeft = 0; });
+
+  /* ---------- 뒤로가기 히스토리 (탭 · 인물 시트 · 원본 확대 · 빠른 이동) ---------- */
+  var curTab = 'line';
+  var curSheet = null;
+  var curImgv = false;
+  var histDepth = 0;
+  var histBacking = false;
+  function currentScroll(){ return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); }
+  function histSnap(depth){
+    return { jokbo: 1, d: depth, tab: curTab, sheet: curSheet, imgv: curImgv,
+             q: qEl ? qEl.value : '', y: currentScroll() };
+  }
+  /* 지금 칸의 상태를 최신 화면(스크롤·검색어 포함)으로 덮어쓴다 */
+  function histSave(){
+    try { if (history.replaceState) history.replaceState(histSnap(histDepth), ''); } catch (e) {}
+  }
+  /* 새 칸을 쌓는다. 피클 미니앱(iframe/webview)에서 막혀도 앱은 그대로 동작한다 */
+  function histPushState(yOverride){
+    var st = histSnap(histDepth + 1);
+    if (typeof yOverride === 'number') st.y = Math.max(0, Math.round(yOverride));
+    var pushed = false;
+    try { if (history.pushState) { history.pushState(st, ''); pushed = true; } } catch (e) {}
+    if (pushed) histDepth = st.d;
+    return pushed;
+  }
+  /* 닫기 버튼: 우리가 쌓은 칸이면 history.back()으로 닫아 빈 칸이 남지 않게 한다 */
+  function histGoBack(){
+    if (histBacking) return true;   /* 이미 back 요청 중 */
+    var st = null;
+    try { st = history.state; } catch (e) {}
+    if (st && st.jokbo === 1 && st.d > 0 && st.d === histDepth) {
+      try { histBacking = true; history.back(); return true; } catch (e) { histBacking = false; }
+    }
+    return false;
+  }
+  function histApply(st){
+    var tab = (st.tab && tabs.indexOf(st.tab) >= 0) ? st.tab : 'line';
+    if (tab !== curTab) { curTab = tab; paintTab(tab); }
+    var wantSheet = st.sheet || null;
+    if (wantSheet && !byId[wantSheet]) wantSheet = null;
+    if (wantSheet !== curSheet) {
+      if (wantSheet) renderSheet(wantSheet, false);
+      else hideSheet(true);
+    }
+    var wantImgv = !!st.imgv;
+    if (wantImgv !== curImgv) {
+      if (wantImgv) showImgvDom();
+      else hideImgvDom();
+    }
+    if (qEl) {
+      var qv = st.q || '';
+      if (qEl.value !== qv) { qEl.value = qv; doSearch(); }
+    }
+    document.body.style.overflow = (curSheet || curImgv) ? 'hidden' : '';
+    var y = (typeof st.y === 'number' && st.y >= 0) ? st.y : 0;
+    window.scrollTo(0, y);
+    requestAnimationFrame(function(){ window.scrollTo(0, y); });
+  }
+  window.addEventListener('popstate', function(ev){
+    var st = ev && ev.state;
+    if (!st || st.jokbo !== 1) return;
+    histBacking = false;
+    histDepth = (typeof st.d === 'number' ? st.d : 0);
+    histApply(st);
+  });
 
   /* ---------- 매니페스트·서비스 워커 (웹 주소일 때만) ---------- */
   try {
@@ -1650,8 +1784,11 @@ html[data-fs="xl"] .famTitle{font-size:1.2rem}
     }
   } catch (e) {}
 
-  /* 첫 화면: 직계 탭 */
-  showTab('line');
+  /* 첫 화면: 직계 탭 + 기본 히스토리 칸 */
+  curTab = 'line';
+  paintTab('line');
+  window.scrollTo(0, 0);
+  histSave();
 })();
 </script>
 </body>
