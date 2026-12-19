@@ -93,6 +93,19 @@ html[data-fs="xl"] .topLead{font-size:.72rem}
 .fsbtns{display:flex;gap:5px;flex:0 0 auto}
 .fsbtns button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(232,206,146,.5);color:#F6EBCF;font-size:.95rem;font-weight:700;background:rgba(255,255,255,.06)}
 .fsbtns button:active{background:rgba(255,255,255,.18)}
+/* 하위 화면(검색·다른 탭·인물 시트·빠른 이동)일 때 상단 좌측 '← 전체 보기' */
+.top.subview{position:sticky;top:0;z-index:35;box-shadow:0 10px 24px -18px rgba(0,0,0,.65)}
+.allView{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(232,206,146,.85);background:rgba(255,253,245,.96);color:#134A3E;font-size:.92rem;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
+.allView:active{background:#FFF7DF;transform:translateY(1px)}
+.subTitle{flex:1 1 auto;min-width:0;text-align:center;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:1.02rem;font-weight:700;color:#F7E3AE;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+html[data-fs="lg"] .allView{font-size:.86rem;padding:0 9px}
+html[data-fs="xl"] .allView{font-size:.8rem;padding:0 8px}
+html[data-fs="lg"] .subTitle{font-size:.94rem}
+html[data-fs="xl"] .subTitle{font-size:.86rem}
+@media (max-width:380px){
+  .allView{padding:0 9px;font-size:.86rem;gap:5px}
+  .subTitle{font-size:.94rem}
+}
 
 /* 탭 패널 */
 .tab{padding:6px 0 10px}
@@ -401,9 +414,10 @@ html.vp-open, html.vp-open body{overflow:hidden}
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="topHeader">
   <div class="wrap topIn">
-    <div class="topTxt">
+    <button type="button" class="allView" id="allView" hidden><span aria-hidden="true">←</span> 전체 보기</button>
+    <div class="topTxt" id="topTxt">
       <div class="topPlate">
         <span class="plateCorner pc-tl" aria-hidden="true"></span>
         <span class="plateCorner pc-tr" aria-hidden="true"></span>
@@ -413,6 +427,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
       </div>
       <p class="topLead">시조 <b>김알지</b> → <b>66세 시우</b> · <span class="nw">96분 세계도</span></p>
     </div>
+    <div class="subTitle" id="subTitle" hidden></div>
     <div class="fsbtns" aria-label="글자 크기">
       <button type="button" id="fsDown" aria-label="글자 작게" title="글자 작게">가−</button>
       <button type="button" id="fsUp" aria-label="글자 크게" title="글자 크게">가+</button>
@@ -1466,6 +1481,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
       if (sec) sec.hidden = (t !== name);
     });
     navBtns.forEach(function(b){ if (b.getAttribute('data-tab') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    paintAllView();
   }
   function focusSearchSoon(){
     setTimeout(function(){ if (curTab === 'search' && !curSheet && !curImgv) { var q = document.getElementById('q'); if (q) q.focus(); } }, 60);
@@ -1481,8 +1497,9 @@ html.vp-open, html.vp-open body{overflow:hidden}
     if (name === curTab) { window.scrollTo(0, 0); if (name === 'search') focusSearchSoon(); return; }
     histSave();
     curTab = name;
+    lineJumped = false; lineJumpLabel = '';
     showTab(name);
-    histPushState(0);
+    if (!histPushState(0)) histSave();
   }
   navBtns.forEach(function(b){ b.addEventListener('click', function(){ goTab(b.getAttribute('data-tab')); }); });
 
@@ -1604,20 +1621,33 @@ html.vp-open, html.vp-open body{overflow:hidden}
       var target = el;
       var anchorId = el.getAttribute('data-anchor');
       if (anchorId) { var anchorEl = document.getElementById(anchorId); if (anchorEl) target = anchorEl; }
-      /* 스크롤 자리도 히스토리 칸으로 남겨 뒤로가기로 직전 자리로 돌아오게 한다 */
-      var from = currentScroll();
-      var margin = target.classList.contains('famCard') ? 10 : 64;   /* CSS scroll-margin-top */
-      var dest = Math.max(0, Math.round(target.getBoundingClientRect().top + from - margin));
       var tabAt = curTab;
-      if (Math.abs(dest - from) < 8) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       histSave();
+      /* 직계 안의 다른 자리로 빠졌다 — 상단 좌측에 '← 전체 보기'를 띄우고(머리 고정)
+         누르면 맨 위 기본 화면으로 돌아온다. */
+      if (tabAt === 'line') {
+        lineJumped = true;
+        lineJumpLabel = target.classList.contains('famCard') ? '가족 배열도' : '';
+        paintAllView();
+      }
+      /* 머리가 고정되면 그만큼을 빼고 스크롤 자리를 잡는다 */
+      var from = currentScroll();
+      var headH = (tabAt === 'line' && topHeader) ? topHeader.offsetHeight : 0;
+      var targetTop = target.getBoundingClientRect().top + currentScroll();
+      var margin = target.classList.contains('famCard') ? (headH + 10) : (headH ? headH + 2 : 64);
+      var dest = Math.max(0, Math.round(targetTop - margin));
+      if (Math.abs(dest - from) < 8) dest = from;
       var pushed = histPushState(dest);
+      if (!pushed) histSave();
       var mine = histDepth;
       setTimeout(function(){
-        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv && !curVid) {
+          try { window.scrollTo({ top: dest, behavior: 'smooth' }); }
+          catch (e) { window.scrollTo(0, dest); }
+        }
       }, 60);
-      if (pushed) setTimeout(function(){
-        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv) histSave();
+      setTimeout(function(){
+        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv && !curVid) histSave();
       }, 1100);
     });
   });
@@ -1661,19 +1691,21 @@ html.vp-open, html.vp-open body{overflow:hidden}
     document.body.style.overflow = 'hidden';
     document.getElementById('sheet').scrollTop = 0;
     if (focusClose !== false) { try { document.getElementById('sheetClose').focus(); } catch (e) {} }
+    paintAllView();
   }
   function hideSheet(skipFocus){
     curSheet = null;
     sheetWrap.hidden = true;
     if (!curImgv && !curVid) document.body.style.overflow = '';
     if (!skipFocus && lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    paintAllView();
   }
   function openSheet(id){
     var p = byId[id]; if (!p || curSheet === id) return;
     if (!curSheet) lastFocus = document.activeElement;
     histSave();               /* 지금 화면을 현재 칸에 새기고 */
     renderSheet(id, true);
-    histPushState();          /* 새 칸 — 뒤로가기로 이 인물 시트만 닫힌다 */
+    if (!histPushState()) histSave();   /* 새 칸 — 뒤로가기로 이 인물 시트만 닫힌다 */
   }
   function closeSheet(){
     if (!curSheet) return;
@@ -1722,15 +1754,17 @@ html.vp-open, html.vp-open body{overflow:hidden}
     if (hits.length > limit) out += '<p class="qhint">' + (hits.length - limit) + '명이 더 있습니다. 이름을 더 입력해 보세요.</p>';
     resEl.innerHTML = out;
   }
-  var histQT = 0;
   qEl.addEventListener('input', function(){
     doSearch();
-    clearTimeout(histQT);
-    histQT = setTimeout(histSave, 200);   /* 검색어를 지금 히스토리 칸에 새긴다 */
+    histOnQueryChange();   /* 빈 값 → 입력: 새 히스토리 칸 / 이어 치기: 지금 칸 갈아 끼우기 */
   });
-  document.getElementById('qClear').addEventListener('click', function(){ qEl.value = ''; doSearch(); qEl.focus(); histSave(); });
+  qEl.addEventListener('search', function(){
+    doSearch();
+    histOnQueryChange();
+  });
+  document.getElementById('qClear').addEventListener('click', function(){ qEl.value = ''; doSearch(); qEl.focus(); histOnQueryChange(); });
   document.querySelectorAll('#qchips .qchip').forEach(function(c){
-    c.addEventListener('click', function(){ qEl.value = c.getAttribute('data-q'); doSearch(); window.scrollTo(0, 0); histSave(); });
+    c.addEventListener('click', function(){ qEl.value = c.getAttribute('data-q'); doSearch(); window.scrollTo(0, 0); histOnQueryChange(); });
   });
 
   /* ---------- 원본 이미지 확대 ---------- */
@@ -1747,17 +1781,19 @@ html.vp-open, html.vp-open body{overflow:hidden}
     setZoom(1);
     ivScroll.scrollTop = 0;
     ivScroll.scrollLeft = 0;
+    paintAllView();
   }
   function hideImgvDom(){
     curImgv = false;
     imgv.hidden = true;
     if (!curSheet && !curVid) document.body.style.overflow = '';
+    paintAllView();
   }
   function openImgv(){
     if (curImgv) return;
     histSave();
     showImgvDom();
-    histPushState();
+    if (!histPushState()) histSave();
   }
   function closeImgv(){
     if (!curImgv) return;
@@ -1770,7 +1806,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   document.getElementById('ivMinus').addEventListener('click', function(){ setZoom(zoom - 0.6); });
   document.getElementById('ivFit').addEventListener('click', function(){ setZoom(1); ivScroll.scrollTop = 0; ivScroll.scrollLeft = 0; });
 
-  /* ---------- 뒤로가기 히스토리 (탭 · 인물 시트 · 원본 확대 · 빠른 이동) ---------- */
+  /* ---------- 뒤로가기 히스토리 (탭 · 검색 · 인물 시트 · 원본 확대 · 빠른 이동) + '← 전체 보기' ---------- */
   var curTab = 'line';
   var curSheet = null;
   var curImgv = false;
@@ -1778,24 +1814,95 @@ html.vp-open, html.vp-open body{overflow:hidden}
   var curVidTitle = '';
   var histDepth = 0;
   var histBacking = false;
+  var histRootGoing = false;
+  var histStack = [];
+  var histCur = null;
+  var histApplying = false;
+  var lineJumped = false;
+  var lineJumpLabel = '';
+  var topHeader = document.getElementById('topHeader');
+  var topTxtEl = document.getElementById('topTxt');
+  var subTitleEl = document.getElementById('subTitle');
+  var allViewBtn = document.getElementById('allView');
+  var TAB_LABEL = { line: '나의 직계', tree: '세계도', search: '이름 검색', about: '안내와 출처' };
+
   function currentScroll(){ return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); }
   function histSnap(depth){
     return { jokbo: 1, d: depth, tab: curTab, sheet: curSheet, imgv: curImgv,
              vid: curVid, vt: curVid ? curVidTitle : '',
-             q: qEl ? qEl.value : '', y: currentScroll() };
+             q: qEl ? qEl.value : '', y: currentScroll(), lj: lineJumped ? 1 : 0 };
+  }
+  function histSame(a, b){
+    return !!a && !!b && a.tab === b.tab && (a.sheet || null) === (b.sheet || null) &&
+           !!a.imgv === !!b.imgv && (a.vid || null) === (b.vid || null) &&
+           (a.q || '') === (b.q || '') && !!a.lj === !!b.lj;
+  }
+  function histWrite(st){
+    try { if (history.replaceState) history.replaceState(st, ''); } catch (e) {}
+  }
+  function histRemember(st){
+    histCur = st; histStack[st.d] = st;
+  }
+  /* 지금 화면에 맞춰 상단 좌측 '← 전체 보기'와 제목을 바꾼다 */
+  function paintAllView(){
+    if (!topHeader || !allViewBtn) return;
+    var qv = qEl ? String(qEl.value || '').replace(/^\s+|\s+$/g, '') : '';
+    var sub = !(curTab === 'line' && !qv && !curSheet && !curImgv && !curVid && !lineJumped);
+    topHeader.classList.toggle('subview', sub);
+    allViewBtn.hidden = !sub;
+    if (topTxtEl) topTxtEl.hidden = sub;
+    if (subTitleEl) {
+      subTitleEl.hidden = !sub;
+      if (sub) subTitleEl.textContent = (curTab === 'line' && lineJumped) ? (lineJumpLabel || TAB_LABEL.line) : (TAB_LABEL[curTab] || '');
+    }
   }
   /* 지금 칸의 상태를 최신 화면(스크롤·검색어 포함)으로 덮어쓴다 */
   function histSave(){
-    try { if (history.replaceState) history.replaceState(histSnap(histDepth), ''); } catch (e) {}
+    var st = histSnap(histDepth);
+    histWrite(st);
+    histRemember(st);
+    paintAllView();
   }
   /* 새 칸을 쌓는다. 피클 미니앱(iframe/webview)에서 막혀도 앱은 그대로 동작한다 */
   function histPushState(yOverride){
+    if (histApplying) return false;
     var st = histSnap(histDepth + 1);
     if (typeof yOverride === 'number') st.y = Math.max(0, Math.round(yOverride));
     var pushed = false;
     try { if (history.pushState) { history.pushState(st, ''); pushed = true; } } catch (e) {}
-    if (pushed) histDepth = st.d;
+    if (pushed) { histDepth = st.d; histRemember(st); }
     return pushed;
+  }
+  /* 화면이 직전 칸과 똑같아졌으면 그 칸으로 접어 돌아가고, 아니면 지금 칸을 고쳐 쓴다 */
+  function histBackOrReplace(){
+    if (histApplying) return;
+    var v = histSnap(histDepth);
+    if (histSame(v, histCur)) { histCur.y = v.y; histWrite(histCur); paintAllView(); return; }
+    var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
+    if (histSame(v, prev)) {
+      try { if (history.back) { history.back(); return; } } catch (e) {}
+    }
+    histWrite(v); histRemember(v); paintAllView();
+  }
+  /* 검색어가 바뀌었을 때 — 빈 값 → 입력이면 새 칸을 쌓고, 이어 치는 동안은 지금 칸을 갈아 끼운다 */
+  function histOnQueryChange(){
+    if (histApplying || !histCur) { histSave(); return; }
+    var v = histSnap(histDepth);
+    if (histSame(v, histCur)) { histCur.y = v.y; histWrite(histCur); paintAllView(); return; }
+    var was = !!(histCur.q && histCur.q.length);
+    var now = !!(v.q && v.q.length);
+    if (now && !was) {
+      /* 떠나는 칸은 검색 전 상태 그대로 두고(검색어 덮어쓰지 않음) 새 검색 칸을 쌓는다 */
+      histCur.y = currentScroll(); histWrite(histCur);
+      if (!histPushState()) { histWrite(v); histRemember(v); }
+    } else if (now) {
+      histWrite(v); histRemember(v);
+    } else if (was) {
+      histBackOrReplace();   /* 검색어를 지워 검색 전 화면으로 돌아왔다 */
+    } else {
+      histWrite(v); histRemember(v);
+    }
+    paintAllView();
   }
   /* 닫기 버튼: 우리가 쌓은 칸이면 history.back()으로 닫아 빈 칸이 남지 않게 한다 */
   function histGoBack(){
@@ -1809,7 +1916,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   }
   function histApply(st){
     var tab = (st.tab && tabs.indexOf(st.tab) >= 0) ? st.tab : 'line';
-    if (tab !== curTab) { curTab = tab; paintTab(tab); }
+    curTab = tab; paintTab(tab);
     var wantSheet = st.sheet || null;
     if (wantSheet && !byId[wantSheet]) wantSheet = null;
     if (wantSheet !== curSheet) {
@@ -1830,18 +1937,68 @@ html.vp-open, html.vp-open body{overflow:hidden}
       var qv = st.q || '';
       if (qEl.value !== qv) { qEl.value = qv; doSearch(); }
     }
+    lineJumped = !!st.lj;
+    if (!lineJumped) lineJumpLabel = '';
     document.body.style.overflow = (curSheet || curImgv || curVid) ? 'hidden' : '';
     var y = (typeof st.y === 'number' && st.y >= 0) ? st.y : 0;
     window.scrollTo(0, y);
     requestAnimationFrame(function(){ window.scrollTo(0, y); });
+    paintAllView();
+  }
+  /* 화면을 직접 기본(나의 직계 첫 화면)으로 되돌린다 — 히스토리를 옮길 수 없을 때의 대비 */
+  function resetToBaseView(){
+    if (curSheet) hideSheet(true);
+    if (curImgv) hideImgvDom();
+    if (curVid) hideVideoDom();
+    if (qEl) qEl.value = '';
+    doSearch();
+    curTab = 'line'; lineJumped = false; lineJumpLabel = '';
+    paintTab('line');
+    document.body.style.overflow = '';
+    window.scrollTo(0, 0);
+    paintAllView();
+  }
+  /* 상단 '← 전체 보기': 쌓아 둔 칸이 있으면 처음 기본 칸으로 한 번에 돌아간다 */
+  function histRootBack(){
+    if (histApplying || histRootGoing) return;
+    var st = null;
+    try { st = history.state; } catch (e) {}
+    if (histDepth > 0 && histCur && st && st.jokbo === 1 && st.d === histDepth) {
+      try {
+        histRootGoing = true;
+        history.go(-histDepth);
+        return;
+      } catch (e) { histRootGoing = false; }
+    }
+    resetToBaseView();
+    histDepth = 0; histStack = [];
+    var base = histSnap(0); base.y = 0;
+    histWrite(base); histRemember(base);
+    histRootGoing = false;
+    paintAllView();
   }
   window.addEventListener('popstate', function(ev){
     var st = ev && ev.state;
-    if (!st || st.jokbo !== 1) return;
-    histBacking = false;
-    histDepth = (typeof st.d === 'number' ? st.d : 0);
-    histApply(st);
+    histBacking = false; histRootGoing = false;
+    histApplying = true;
+    try {
+      if (st && st.jokbo === 1) {
+        histDepth = (typeof st.d === 'number' && st.d >= 0) ? st.d : 0;
+        histRemember(st);
+        histApply(st);
+      } else {
+        /* 우리 칸이 아닌 빈 상태로 돌아오면 창을 빠져나가지 않고 기본 화면으로 복원한다 */
+        histDepth = 0; histStack = [];
+        resetToBaseView();
+        var base = histSnap(0); base.y = 0;
+        histWrite(base); histRemember(base);
+      }
+    } finally {
+      histApplying = false;
+    }
+    paintAllView();
   });
+  if (allViewBtn) allViewBtn.addEventListener('click', histRootBack);
 
   /* ---------- 인앱 유튜브 영상 팝업 플레이어 ----------
      GitHub Pages 웹 주소(http/https) 에서만 「뿌리찾기」 영상 링크(a.vlink)를 가로채
@@ -1898,6 +2055,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     vp.box.hidden = false;
     document.documentElement.classList.add('vp-open');
     try { vp.close.focus({preventScroll:true}); } catch (e) { try { vp.close.focus(); } catch (e2) {} }
+    paintAllView();
   }
   function hideVideoDom(){
     if (!vp.box) return;
@@ -1911,6 +2069,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     document.documentElement.classList.remove('vp-open');
     if (was && vpAnchor && vpAnchor.focus) { try { vpAnchor.focus({preventScroll:true}); } catch (e) {} }
     vpAnchor = null;
+    paintAllView();
   }
   function openVideo(vid, title, anchor){
     if (!vid || curVid) return;
@@ -1918,7 +2077,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     var y0 = currentScroll();
     histSave();               /* 지금 화면(스크롤 자리)을 현재 칸에 새기고 */
     showVideoDom(vid, title);
-    histPushState(y0);        /* 새 칸(vid) — 뒤로가기로 영상 팝업만 닫힌다 */
+    if (!histPushState(y0)) histSave();   /* 새 칸(vid) — 뒤로가기로 영상 팝업만 닫힌다 */
   }
   function closeVideo(){
     if (!curVid) return;
@@ -1955,6 +2114,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   } catch (e) {}
 
   /* 첫 화면: 직계 탭 + 기본 히스토리 칸 */
+  try { if (window.history && 'scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
   curTab = 'line';
   paintTab('line');
   window.scrollTo(0, 0);
