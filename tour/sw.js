@@ -3,8 +3,9 @@
    보여 주고 받은 것을 캐시에 덮어쓴다. 인터넷이 끊겼을 때만 캐시를 쓴다.
    2026-12-20 v9: 앱 안 ↻ 새로고침 단추에서 캐시를 비우고 새 워커로 넘어갈 수 있게
    message(skipWaiting)를 받고, ?v= 값 같은 쿼리는 빼고 캐시에 저장한다.
-   2026-12-20 v10: 카페 목록 맨 앞 '커피타임' 고정과 함께 캐시 이름을 올린다. */
-const CACHE = "gangjin-tour-v10";
+   2026-12-20 v10: 카페 목록 맨 앞 '커피타임' 고정과 함께 캐시 이름을 올린다.
+   2026-12-20 v11: 강진읍 카페 56곳 보강·데이터 순서에서도 '커피타임' 맨 앞 고정. */
+const CACHE = "gangjin-tour-v11";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
