@@ -335,6 +335,28 @@
   }
   .clear.on{display:flex;}
 
+  /* ── 카테고리 선택·검색 중 좌측 상단 '← 전체 보기' ── */
+  .allrow{
+    display:flex; align-items:center; gap:10px;
+    margin:0 0 9px;
+  }
+  .allview{
+    flex:none; display:inline-flex; align-items:center; gap:7px;
+    min-height:44px; padding:0 14px;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--card); color:var(--ink);
+    font-family:inherit; font-size:15px; font-weight:700; line-height:1.2;
+    white-space:nowrap; cursor:pointer;
+    box-shadow:0 1px 0 rgba(90,70,40,.05);
+  }
+  .allview:active{ transform:translateY(1px); background:var(--paper-2); }
+  .allstate{
+    flex:1 1 auto; min-width:0;
+    font-size:13px; font-weight:600; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    text-align:right;
+  }
+
   .cat-drawer{
     margin:0;
     border:1px solid var(--line);
@@ -805,6 +827,10 @@
 
 
   <nav class="tools" aria-label="찾기">
+    <div class="allrow" id="allRow" hidden>
+      <button class="allview" id="allView" type="button"><span aria-hidden="true">←</span> 전체 보기</button>
+      <span class="allstate" id="allState"></span>
+    </div>
     <div class="tool-row">
       <details class="cat-drawer">
         <summary><span id="catLabel">📂 카테고리 골라보기 (12종)</span><span>▾</span></summary>
@@ -1469,7 +1495,10 @@
     empty: document.getElementById("empty"),
     emptyBig: document.getElementById("emptyBig"),
     emptyText: document.getElementById("emptyText"),
-    emptyReset: document.getElementById("emptyReset")
+    emptyReset: document.getElementById("emptyReset"),
+    allRow: document.getElementById("allRow"),
+    allView: document.getElementById("allView"),
+    allState: document.getElementById("allState")
   };
 
   /* 새 영상 소식 띠 — 음성 인사 단추 */
@@ -1604,6 +1633,24 @@
     lbl.textContent = chip === "all" ? "📂 카테고리 골라보기 (12종)" : ("📂 카테고리: " + (picked || "전체"));
   }
 
+  /* 카테고리를 골랐거나 검색어를 입력해 보고 있으면 좌측 상단에 '← 전체 보기'를 띄운다 */
+  function paintAllView(){
+    if (!el.allRow) return;
+    var qv = String(query || "").replace(/^\s+|\s+$/g, "");
+    var active = (chip !== "all") || qv.length > 0;
+    el.allRow.hidden = !active;
+    if (el.allState){
+      if (!active){ el.allState.textContent = ""; }
+      else {
+        var picked = null, i, parts = [];
+        for (i = 0; i < CATS.length; i++){ if (CATS[i].k === chip) picked = CATS[i].label; }
+        if (chip !== "all") parts.push("카테고리: " + (picked || chip));
+        if (qv) parts.push("검색: " + qv);
+        el.allState.textContent = parts.join(" · ");
+      }
+    }
+  }
+
   /* ── 검색어 표시(제목 글자만, 링크는 그대로) ── */
   function paint(rec, ql){
     var tEl = rec.tEl;
@@ -1680,6 +1727,7 @@
         : "잠시 뒤에 이 화면을 다시 열어 주세요.";
       el.emptyReset.hidden = !total;
     }
+    paintAllView();
   }
 
   function resetSearch(){
@@ -1829,6 +1877,7 @@
   });
   el.clear.addEventListener("click", function(){ resetSearch(); histOnReset(); el.q.focus(); });
   el.emptyReset.addEventListener("click", function(){ resetSearch(); histOnReset(); el.q.focus(); });
+  if (el.allView) el.allView.addEventListener("click", function(){ histRootBack(); });
 
   var ticking = false;
   window.addEventListener("scroll", function(){
@@ -2174,6 +2223,7 @@
   var histStack = [];        /* 우리가 아는 칸의 화면 상태 — histStack[깊이] */
   var histCur = null;        /* 지금 칸의 화면 상태 */
   var histApplying = false;  /* popstate 로 화면을 되돌리는 중 */
+  var histRootGoing = false; /* '← 전체 보기'로 처음 칸까지 한 번에 돌아가는 중 */
   var histDrawerY = null;    /* 서랍을 펼치기 직전의 스크롤 자리 — 서랍이 펼쳐지며 내용이 밀려도 이 자리로 */
 
   function histScroll(){
@@ -2306,6 +2356,26 @@
     histBackOrReplace(histView());
   }
 
+  /* 상단 '← 전체 보기' — 쌓아 둔 칸이 있으면 처음 기본 칸(전체·검색 없음)으로 한 번에 돌아간다 */
+  function histRootBack(){
+    if (histApplying || histRootGoing) return;
+    var st = null;
+    try { st = history.state; } catch(e){}
+    if (histDepth > 0 && st && st.yt === 1 && st.d === histDepth){
+      try { histRootGoing = true; history.go(-histDepth); return; } catch(e){ histRootGoing = false; }
+    }
+    /* 기록을 옮길 수 없으면 화면을 직접 기본으로 되돌린다 */
+    if (histSwOpen() && typeof setSearchOpen === "function"){ try{ setSearchOpen(false, true); }catch(e){} }
+    var drw = histDrawerEl(); if (drw) drw.open = false;
+    resetSearch();
+    try { window.scrollTo(0, 0); } catch(e){}
+    histDepth = 0; histStack = [];
+    histCur = histMake(0, histView(), 0);
+    histStack[0] = histCur;
+    histWrite(histCur);
+    histRootGoing = false;
+  }
+
   /* 뒤로가기로 칸이 바뀌었을 때 — 화면을 그 칸의 상태로 되돌린다 */
   function histApply(st){
     var i, x, wantChip = "all";
@@ -2352,9 +2422,21 @@
 
   function histOnPop(ev){
     var st = ev && ev.state;
-    if (!st || st.yt !== 1) return;
+    histRootGoing = false;
     histApplying = true;
     try {
+      if (!st || st.yt !== 1) {
+        /* 우리 칸이 아닌 빈 상태로 돌아오면 창을 빠져나가지 않고 기본 화면으로 복원한다 */
+        if (histSwOpen() && typeof setSearchOpen === "function"){ try{ setSearchOpen(false, true); }catch(e){} }
+        var drw = histDrawerEl(); if (drw) drw.open = false;
+        resetSearch();
+        histDepth = 0; histStack = [];
+        histCur = histMake(0, histView(), 0);
+        histStack[0] = histCur;
+        histWrite(histCur);
+        try { window.scrollTo(0, 0); } catch(e){}
+        return;
+      }
       histDepth = (typeof st.d === "number" && st.d >= 0) ? st.d : 0;
       histRemember(st);
       histApply(st);
