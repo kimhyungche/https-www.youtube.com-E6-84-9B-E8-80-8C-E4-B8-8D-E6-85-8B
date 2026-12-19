@@ -2510,7 +2510,13 @@ try {
   if (typeof navigator !== "undefined" && "serviceWorker" in navigator &&
       typeof location !== "undefined" && String(location.protocol).startsWith("http")){
     window.addEventListener("load", () => {
-      try { navigator.serviceWorker.register("./sw.js").catch(() => {}); } catch(e){}
+      try {
+        /* sw.js 자체를 브라우저가 24시간 캐시해 자동 업그레이드가 막히지 않도록
+           updateViaCache:none으로 등록하고, 등록 직후 한 번 더 업데이트를 확인한다. */
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+          .then(reg => { try { reg.update().catch(() => {}); } catch(e){} })
+          .catch(() => {});
+      } catch(e){}
     });
   }
 } catch(e){}
