@@ -1277,6 +1277,16 @@ function scopePlaces(){
   return PLACES;
 }
 function inArea(p){ return state.areaFilter === "전체" || p.area === state.areaFilter; }
+/* 2026-12-20 v21: 카페 목록(전체 39·강진읍 6 등 카페만 보이는 목록)에서는
+   '커피타임'을 언제나 맨 첫 카드로 고정한다(교수님 요청). */
+const CAFE_FIRST_NAME = "커피타임";
+function pinCafeFirst(items){
+  if (!items || items.length < 2) return items;
+  if (!items.every(p => p.category === "카페")) return items;
+  const idx = items.findIndex(p => String(p.name || "").trim() === CAFE_FIRST_NAME);
+  if (idx <= 0) return items;
+  return [items[idx]].concat(items.slice(0, idx), items.slice(idx + 1));
+}
 function hay(p){
   return [p.name, p.summary, p.address, p.area, p.category, p.price, p.fee, p.notes, p.naver_search_query]
     .filter(Boolean).join(" ").toLowerCase();
@@ -1356,10 +1366,10 @@ function showList(){
   const q = normKey(state.q), sq = squashKey(state.q);
   const items = isSearch
     ? matchPlaces(q)
-    : scope.filter(p =>
+    : pinCafeFirst(scope.filter(p =>
         inArea(p) &&
         (!q || textHit(hay(p), q, sq)) &&
-        (state.filter === "전체" || p.category === state.filter));
+        (state.filter === "전체" || p.category === state.filter)));
   const vItems = isSearch ? matchVillages(q) : [];
 
   renderChips(scope);
