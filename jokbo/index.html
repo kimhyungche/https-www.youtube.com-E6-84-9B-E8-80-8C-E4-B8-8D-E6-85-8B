@@ -319,8 +319,11 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .sheetWrap{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .sheetBg{position:absolute;inset:0;background:rgba(15,10,4,.5)}
 .sheet{position:relative;width:100%;max-width:760px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border-radius:22px 22px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
-.sheetBar{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 6px}
+.sheetBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 2px 6px}
 .sheetBar span{font-size:.84rem;color:var(--muted);font-weight:600}
+.sheetBar .sheetTitle{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheetAll{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:12px;font-size:.86rem;font-weight:700;color:var(--celadon);border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.sheetAll:active{background:var(--gold-tint)}
 .sheetClose{min-width:44px;min-height:44px;border-radius:12px;font-size:1rem;font-weight:700;color:var(--celadon);border:1px solid var(--line);padding:0 12px}
 
 /* 원본 이미지 크게 보기 */
@@ -1348,7 +1351,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <div class="sheetWrap" id="sheetWrap" hidden>
   <div class="sheetBg" id="sheetBg"></div>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="인물 정보" id="sheet">
-    <div class="sheetBar"><span>인물 정보</span><button type="button" class="sheetClose" id="sheetClose">닫기</button></div>
+    <div class="sheetBar"><button type="button" class="sheetAll" id="sheetAllView"><span aria-hidden="true" style="color:inherit">←</span> 전체 보기</button><span class="sheetTitle">인물 정보</span><button type="button" class="sheetClose" id="sheetClose">닫기</button></div>
     <div id="sheetBody"></div>
   </div>
 </div>
@@ -1713,6 +1716,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     hideSheet(false);
   }
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
+  document.getElementById('sheetAllView').addEventListener('click', function(){ histRootBack(); });
   document.getElementById('sheetBg').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') { if (!sheetWrap.hidden) closeSheet(); if (!imgv.hidden) closeImgv(); } });
   document.addEventListener('click', function(ev){
