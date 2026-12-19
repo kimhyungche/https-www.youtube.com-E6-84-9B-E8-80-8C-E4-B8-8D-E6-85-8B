@@ -206,9 +206,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 
 /* ───────── 음성 안내 단추 (히어로 안) ───────── */
+.heroActions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
 .guideBtn{
   display:inline-flex;align-items:center;gap:9px;
-  margin-left:auto;
   min-height:52px;padding:0 18px;
   border-radius:14px;
   background:rgba(255,253,245,.13);
@@ -225,6 +225,28 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .guideBtn[aria-pressed="true"] .gIc{animation:guidePulse 1.5s ease-in-out infinite}
 @keyframes guidePulse{0%,100%{opacity:1}50%{opacity:.45}}
 .guideNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#CFE1D6;text-align:right}
+
+/* ───────── ↻ 새로고침 단추 (히어로 안 · 음성 안내 옆) ─────────
+   홈 화면에 앱으로 설치해 열면 브라우저 새로고침 단추가 없으므로, 앱 안에서 바로 최신 정보를 다시 받는다. */
+.refreshBtn{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-width:48px;min-height:48px;padding:0 12px;
+  border-radius:14px;
+  background:rgba(255,253,245,.13);
+  border:1px solid rgba(232,206,146,.55);
+  color:#FFFDF5;
+  font-size:15px;font-weight:600;
+  transition:background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.refreshBtn:active{transform:scale(.98)}
+.refreshBtn:disabled{opacity:.85}
+.refreshBtn .rIc{display:inline-block;font-size:22px;line-height:1}
+.refreshBtn .rTxt{display:none}
+.refreshBtn[aria-busy="true"]{background:rgba(232,206,146,.24);border-color:#E8CE92}
+.refreshBtn[aria-busy="true"] .rIc{animation:refreshSpin .9s linear infinite}
+@keyframes refreshSpin{to{transform:rotate(360deg)}}
+.refreshNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#CFE1D6;text-align:right}
 
 /* ───────── 섹션 ───────── */
 .sec{margin-top:30px}
@@ -697,6 +719,7 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
 @media (min-width:620px){
   .heroIn{padding:34px 28px 28px}
   .heroMark{width:104px;height:104px}
+  .refreshBtn .rTxt{display:inline}
   .hero h1{font-size:38px}
   .hero h1 .thin{font-size:21px}
   .cats{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -712,7 +735,8 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
 /* 휴대폰: 음성 안내 단추는 카드 오른쪽 아래 */
 @media (max-width:520px){
   .heroFoot{flex-direction:column;align-items:stretch;gap:12px}
-  .guideBtn{align-self:flex-end;margin-left:0}
+  .heroActions{align-self:flex-end;margin-left:0}
+  .guideBtn{align-self:auto;margin-left:0}
 }
 @media (max-width:400px){
   .card{padding:14px}
@@ -778,13 +802,20 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
         </div>
         <p class="micNote" id="micNoteHome" role="status" aria-live="polite" hidden></p>
         <div class="heroFoot">
-          <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
-            <span class="gIc" aria-hidden="true">🔊</span>
-            <span class="gLabel">음성 안내 듣기</span>
-            <span class="gDur">37초</span>
-          </button>
+          <div class="heroActions">
+            <button class="guideBtn" id="guideBtn" type="button" aria-pressed="false" aria-controls="guideAudio">
+              <span class="gIc" aria-hidden="true">🔊</span>
+              <span class="gLabel">음성 안내 듣기</span>
+              <span class="gDur">37초</span>
+            </button>
+            <button class="refreshBtn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침 — 최신 정보를 다시 불러옵니다">
+              <span class="rIc" aria-hidden="true">↻</span>
+              <span class="rTxt">새로고침</span>
+            </button>
+          </div>
         </div>
         <p class="guideNote" id="guideNote" hidden></p>
+        <p class="refreshNote" id="refreshNote" role="status" aria-live="polite" hidden></p>
       </div>
     </header>
     <audio id="guideAudio" src="tour_guide.mp3" preload="metadata" playsinline></audio>
@@ -2376,6 +2407,93 @@ try {
   });
 } catch(e){}
 
+/* ── ↻ 새로고침: 최신 정보를 다시 받아온다 ─────────────────────────
+   1) 이 앱의 서비스 워커 캐시(gangjin-tour-*)를 비운다. 같은 주소(깃허브 페이지)의
+      다른 앱(족보·아카이브) 캐시는 건드리지 않는다.
+   2) 서비스 워커가 있으면 새 sw.js를 확인하게 하고, 기다리는 새 워커가 있으면 바로 넘긴다.
+   3) 브라우저·인앱 캐시를 피하려고 ?v=시각을 붙여 다시 연다(열 때 주소에서 그 값을 지운다).
+   오프라인이면 아무것도 지우지 않고 안내 문구만 보여 준다. */
+const refreshBtn = $("#refreshBtn");
+const refreshNote = $("#refreshNote");
+let refreshing = false;
+function sayRefresh(msg){
+  if (!refreshNote) return;
+  refreshNote.hidden = !msg;
+  refreshNote.textContent = msg || "";
+}
+function refreshWait(ms){
+  return new Promise(res => { try { setTimeout(res, ms); } catch(e){ res(); } });
+}
+async function doRefresh(){
+  if (refreshing) return;
+  refreshing = true;
+  if (refreshBtn){ refreshBtn.setAttribute("aria-busy", "true"); refreshBtn.disabled = true; }
+  let offline = false;
+  try { offline = (typeof navigator !== "undefined" && navigator.onLine === false); } catch(e){}
+  if (offline){
+    refreshing = false;
+    if (refreshBtn){ refreshBtn.setAttribute("aria-busy", "false"); refreshBtn.disabled = false; }
+    sayRefresh("인터넷에 연결되어 있지 않아 최신 정보를 불러올 수 없습니다. 연결된 뒤 다시 눌러 주세요.");
+    return;
+  }
+  sayRefresh("최신 정보를 다시 불러오는 중…");
+  try { pauseGuide(); } catch(e){}
+  try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
+  /* 1) 이 앱의 캐시만 비우기 */
+  try {
+    if (typeof caches !== "undefined" && caches && caches.keys){
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.indexOf("gangjin-tour-") === 0)
+        .map(k => caches.delete(k).catch(() => false)));
+    }
+  } catch(e){}
+  /* 2) 서비스 워커 새 버전 확인 */
+  try {
+    if (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.getRegistrations &&
+        typeof location !== "undefined" && String(location.protocol).startsWith("http")){
+      const here = new URL("./", location.href).href;
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.filter(r => r.scope && r.scope.indexOf(here) === 0).map(async r => {
+        try {
+          await r.update();
+          if (r.waiting) r.waiting.postMessage({ type: "skipWaiting" });
+        } catch(e){}
+      }));
+      await refreshWait(250);
+    }
+  } catch(e){}
+  /* 3) 캐시를 피해 다시 열기 */
+  try {
+    let url = String(location.href).split("#")[0];
+    url = url.replace(/([?&])v=[^&]*/g, "$1").replace(/[?&]+$/, "");
+    const sep = url.indexOf("?") >= 0 ? "&" : "?";
+    location.replace(url + sep + "v=" + Date.now() + (location.hash || ""));
+  } catch(e){
+    try { location.reload(); } catch(e2){
+      refreshing = false;
+      if (refreshBtn){ refreshBtn.setAttribute("aria-busy", "false"); refreshBtn.disabled = false; }
+      sayRefresh("새로고침하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    }
+  }
+}
+if (refreshBtn) refreshBtn.addEventListener("click", () => { doRefresh(); });
+
+/* 새로고침으로 붙인 ?v=값은 주소창에서 조용히 지운다 */
+function stripRefreshQuery(){
+  try {
+    const s = String((typeof location !== "undefined" && location.search) || "");
+    if (!/[?&]v=/.test(s)) return;
+    const parts = s.replace(/^\?/, "").split("&").filter(p => p && !/^v=/.test(p));
+    const pn = (typeof location !== "undefined" && typeof location.pathname === "string") ? location.pathname : "";
+    if (!pn) return;
+    const clean = pn + (parts.length ? "?" + parts.join("&") : "") +
+                  String((typeof location !== "undefined" && location.hash) || "");
+    if (typeof history !== "undefined" && history && typeof history.replaceState === "function"){
+      history.replaceState(null, "", clean);
+    }
+  } catch(e){}
+}
+
 /* 서비스 워커: http/https에서만 등록한다(피클 미니앱 샌드박스 같은 곳에서 오류가 나지 않게). */
 try {
   if (typeof navigator !== "undefined" && "serviceWorker" in navigator &&
@@ -2388,6 +2506,7 @@ try {
 
 /* ── 시작 ── */
 try { instStripQuery(); } catch(e){}
+try { stripRefreshQuery(); } catch(e){}
 renderAreas();
 setGuideUI(false);
 $("#favCntHome").textContent = favCount();

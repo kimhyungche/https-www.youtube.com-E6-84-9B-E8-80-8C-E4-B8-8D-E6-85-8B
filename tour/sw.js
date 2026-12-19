@@ -1,7 +1,9 @@
 /* 강진투어 서비스 워커 — Network-first.
    페이지를 고친 뒤 예전 캐시에 갇히지 않도록, 인터넷이 되면 언제나 새로 받아
-   보여 주고 받은 것을 캐시에 덮어쓴다. 인터넷이 끊겼을 때만 캐시를 쓴다. */
-const CACHE = "gangjin-tour-v8";
+   보여 주고 받은 것을 캐시에 덮어쓴다. 인터넷이 끊겼을 때만 캐시를 쓴다.
+   2026-12-20 v9: 앱 안 ↻ 새로고침 단추에서 캐시를 비우고 새 워커로 넘어갈 수 있게
+   message(skipWaiting)를 받고, ?v= 값 같은 쿼리는 빼고 캐시에 저장한다. */
+const CACHE = "gangjin-tour-v9";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
@@ -23,6 +25,14 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+/* 새로고침 단추가 기다리는 새 워커에게 바로 넘어가라고 알려 온다 */
+self.addEventListener("message", (event) => {
+  const data = event && event.data;
+  if (data && data.type === "skipWaiting") {
+    try { self.skipWaiting(); } catch (e) {}
+  }
+});
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -35,7 +45,9 @@ self.addEventListener("fetch", (event) => {
       const fresh = await fetch(req, { cache: "no-store" });
       if (fresh && fresh.ok && fresh.type === "basic") {
         const cache = await caches.open(CACHE);
-        cache.put(req, fresh.clone()).catch(() => {});
+        /* ?v= 같은 쿼리는 빼고 같은 파일 하나로 저장한다 */
+        const key = url.origin + url.pathname;
+        cache.put(new Request(key), fresh.clone()).catch(() => {});
       }
       return fresh;
     } catch (err) {
