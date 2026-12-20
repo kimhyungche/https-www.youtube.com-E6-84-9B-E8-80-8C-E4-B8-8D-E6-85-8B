@@ -287,8 +287,8 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .chip{font-size:.8rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 .chip.gold{background:var(--gold-tint);border-color:var(--gold-line);color:var(--gold)}
 .pcNote{margin:8px 0 0;font-size:.92rem;color:var(--muted);line-height:1.55}
-.pcRel{margin:10px 0 0;display:grid;grid-template-columns:56px 1fr;gap:4px 8px;font-size:.95rem}
-.pcRel dt{color:var(--muted);font-size:.84rem;font-weight:600;padding-top:7px}
+.pcRel{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:.95rem}
+.pcRel dt{color:var(--muted);font-size:.84rem;font-weight:600;padding-top:7px;white-space:nowrap}
 .pcRel dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;min-height:36px}
 .pcRel .none{color:var(--faint);font-size:.86rem}
 .pcPath{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
@@ -359,6 +359,7 @@ html[data-fs="xl"] .famGoTxt b{font-size:1.06rem}
 .famLineHead{margin:12px 2px 2px}
 .famLineTitle{font-size:1.16rem;line-height:1.3;color:var(--ink)}
 .famLineSub{margin:3px 0 0;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.nb{white-space:nowrap}
 
 /* ♡ 여성 표시 · 직계 틀에서 보기 버튼 · 직계 경로 이동 버튼 */
 .fem{color:#B4556B;font-weight:700;margin-right:1px;font-size:.9em;line-height:1}
@@ -572,7 +573,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     <div class="lineSection" id="lineSection">
     <div class="sectHead">
       <h2>나의 직계 — 시조에서 66세 시우까지</h2>
-      <p>진한 동그라미는 대표 직계 — 65세 직계 아들은 장남 <b>훈</b>, 66세 <b>시우</b>는 둘째 아들 <b>현</b>의 아들(손자)이자 66대 직계입니다. 옅은 동그라미는 같은 세대의 자녀·손주(현·♡미애·♡지우·♡은우·♡민하은)입니다. 제1·2·3부 제목을 누르면 펼쳐지고, 제3부는 다시 <b>45~54세 · 55~63세 · 64~66세 우리 직계</b> 세 묶음으로 접혀 있습니다. 빠른 이동 칩으로도 바로 갈 수 있습니다. 큰 숫자는 대보공(시조) 기준 세수이고, 이름 아래에 경순왕·두계공 기준 세수를 함께 적었습니다.</p>
+      <p>진한 동그라미는 대표 직계 — 65세 직계 아들은 장남 <b>훈</b>, 66세 <b>시우</b>는 둘째 아들 <b>현</b>의 아들(손자)이자 66대 직계입니다. 옅은 동그라미는 같은 세대의 자녀·손주(현·<span class="nb">♡미애</span>·<span class="nb">♡지우</span>·<span class="nb">♡은우</span>·<span class="nb">♡민하은</span>)입니다. 제1·2·3부 제목을 누르면 펼쳐지고, 제3부는 다시 <b>45~54세 · 55~63세 · 64~66세 우리 직계</b> 세 묶음으로 접혀 있습니다. 빠른 이동 칩으로도 바로 갈 수 있습니다. 큰 숫자는 대보공(시조) 기준 세수이고, 이름 아래에 경순왕·두계공 기준 세수를 함께 적었습니다.</p>
     </div>
     <div class="jumps" aria-label="주요 대로 바로 가기"><button type="button" class="jump" data-jump="a1"><b>1세</b> 시조</button><button type="button" class="jump" data-jump="a28"><b>28세</b> 경순왕</button><button type="button" class="jump" data-jump="a29"><b>29세</b> 영분공</button><button type="button" class="jump" data-jump="a44"><b>44세</b> 두계공</button><button type="button" class="jump" data-jump="c45_1"><b>45세</b> 광우</button><button type="button" class="jump" data-jump="c64_18"><b>64세</b> 형채</button><button type="button" class="jump" data-jump="c65_17"><b>65세</b> 훈</button><button type="button" class="jump" data-jump="c65_18"><b>65세</b> 현</button><button type="button" class="jump" data-jump="c66_3"><b>66세</b> 시우</button></div>
     <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><div class="rpRow"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button></div><div class="rpRow"><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_17"><b>65세 장남</b><span>훈</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c66_3"><b>66세 손자</b><span>시우</span></button></div><p class="rpNote">65세 직계 아들은 장남 <b>훈</b>, 66세 <b>시우</b>는 둘째 아들 <b>현</b>의 아들(손자)입니다.</p></nav>
@@ -691,7 +692,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     <div class="famLine" id="famLine">
       <div class="famLineHead">
         <h2 class="famLineTitle">64~66세 직계</h2>
-        <p class="famLineSub">64세 형채 님 · 65세 훈(장남)·현·♡미애 · 66세 시우·♡지우·♡은우·♡민하은</p>
+        <p class="famLineSub">64세 형채 님 · 65세 훈(장남)·현·<span class="nb">♡미애</span> · 66세 시우·<span class="nb">♡지우</span>·<span class="nb">♡은우</span>·<span class="nb">♡민하은</span></p>
       </div>
       <div class="tl"><article class="tlItem mark key you" id="tl-c64_18"><div class="tlGen"><b>64</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 37세 · 두계공 21세</p><h3 class="tlName">형채<span class="tlTag">편찬 · 본인</span></h3><p class="tlNote">세계도를 편찬한 김형채 님. 부인은 김재님이며, 아래에 65세 장남 훈·차남 현·딸 미애가 있습니다.</p></div></article>
 <article class="tlItem mark key" id="tl-c65_17"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">훈<span class="tlTag">장남</span></h3><p class="tlNote">김형채 님의 큰아들(장남, 65세 직계)이자 은우의 아버지, 지우·시우의 큰아버지입니다. 배우자 박민아.</p></div></article>
