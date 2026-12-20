@@ -1,0 +1,28 @@
+{
+  "name": "김형채 유튜브 채널",
+  "short_name": "김형채 유튜브",
+  "description": "2018년부터 쌓아 온 유튜브 영상·자작곡·이야기 모음 (총 565편)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5eddd",
+  "theme_color": "#96662a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

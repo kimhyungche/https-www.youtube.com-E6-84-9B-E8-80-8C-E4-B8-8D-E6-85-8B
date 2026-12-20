@@ -7,6 +7,12 @@
 <title>김형채 유튜브 채널 (총 563편)</title>
 <meta name="description" content="2018년부터 쌓아 온 563편의 영상·자작곡·이야기 모음 (@愛而不態)">
 <link rel="canonical" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#96662a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="김형채 유튜브">
 <link rel="icon" href="logo.jpg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="김형채 유튜브 채널">
@@ -774,6 +780,29 @@
   @media (min-width:720px){
     .cat-drawer .chips{margin:0; padding:2px 12px 12px;}
   }
+
+  /* ── 🔔 새 영상 알림 버튼 ── */
+  .push-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:10px;}
+  .push-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    min-height:44px; padding:10px 16px;
+    border:1px solid var(--brass-2); border-radius:999px;
+    background:var(--paper-2); color:var(--brass);
+    font-family:inherit; font-size:14.5px; font-weight:700; letter-spacing:.01em;
+    cursor:pointer; user-select:none;
+    box-shadow:0 1px 0 rgba(90,70,40,.05);
+  }
+  .push-btn:active{transform:translateY(1px);}
+  .push-btn[disabled]{opacity:.65; cursor:default;}
+  .push-btn.on{background:var(--brass); border-color:var(--brass); color:var(--brass-ink);}
+  .push-btn .bell{font-size:15px; line-height:1;}
+  .push-btn.soft .bell{opacity:.75;}
+  .push-note{
+    flex:1 1 100%; margin:0;
+    font-size:13px; line-height:1.45; color:var(--ink-soft);
+    background:var(--paper-2); border:1px solid var(--line-soft);
+    border-radius:10px; padding:8px 11px;
+  }
 </style>
 <script>
   /* 썸네일을 못 불러온 영상 줄은 책등(spine) 모양으로 조용히 바꾼다 */
@@ -805,6 +834,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       유튜브 채널 열기
     </a>
+    <div class="push-row" id="pushRow">
+      <button class="push-btn" id="pushBtn" type="button" aria-pressed="false">
+        <span class="bell" aria-hidden="true">🔔</span><span id="pushLbl">새 영상 알림</span>
+      </button>
+      <p class="push-note" id="pushNote" hidden></p>
+    </div>
   </header>
 
   <section class="news" id="news" data-vid="Bjoe73vQjmg" data-d="2026-12-21" hidden aria-labelledby="newsBadge">
@@ -2647,6 +2682,151 @@
       }
     });
   }
+
+  /* ── 🔔 새 영상 알림 (Web Push + 아이콘 숫자 배지) — GitHub Pages 전용 ── */
+  var PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
+  var pushBtn = document.getElementById("pushBtn");
+  var pushLbl = document.getElementById("pushLbl");
+  var pushNote = document.getElementById("pushNote");
+  var pushReg = null, pushSub = null, pushBusy = false;
+
+  function pushNoteShow(msg, ms){
+    if (!pushNote) return;
+    pushNote.textContent = msg;
+    pushNote.hidden = false;
+    if (pushNote._t) clearTimeout(pushNote._t);
+    if (ms) pushNote._t = setTimeout(function(){ pushNote.hidden = true; }, ms);
+  }
+
+  function pushSupported(){
+    return ("serviceWorker" in navigator) && ("PushManager" in window) &&
+           ("Notification" in window) && (location.protocol === "https:");
+  }
+  function pushIsIOS(){
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function pushIsStandalone(){
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+           navigator.standalone === true;
+  }
+  function paintPush(state){
+    if (!pushBtn || !pushLbl) return;
+    pushBtn.classList.toggle("on", state === "on");
+    pushBtn.setAttribute("aria-pressed", state === "on" ? "true" : "false");
+    pushBtn.disabled = (state === "busy");
+    pushLbl.textContent = state === "busy" ? "알림 설정 중…" : (state === "on" ? "알림 켜짐" : "새 영상 알림");
+  }
+  function urlBase64ToUint8Array(base64String){
+    var padding = "=".repeat((4 - base64String.length % 4) % 4);
+    var base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(base64);
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function clearPushBadge(){
+    try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function(){}); } catch(e){}
+    if (pushReg && pushReg.getNotifications){
+      pushReg.getNotifications().then(function(list){
+        for (var i = 0; i < list.length; i++){ try { list[i].close(); } catch(e){} }
+      }).catch(function(){});
+    }
+  }
+  function pushInit(){
+    if (!pushBtn) return;
+    if (!pushSupported()){
+      /* 카톡 인앱 브라우저·인앱 WebView 등: 누르면 친절하게 안내만 한다 */
+      pushBtn.classList.add("soft");
+      pushBtn.addEventListener("click", function(){
+        pushNoteShow("이 브라우저에서는 알림을 받을 수 없어요. 삼성 인터넷·크롬에서 홈 화면에 추가하면 알림을 받으실 수 있어요.", 7000);
+      });
+      return;
+    }
+    if (pushIsIOS() && !pushIsStandalone()){
+      pushBtn.classList.add("soft");
+      pushBtn.addEventListener("click", function(){
+        pushNoteShow("아이폰은 Safari의 '공유 → 홈 화면에 추가'로 연 앱에서 알림을 켤 수 있어요.", 7000);
+      });
+      return;
+    }
+    navigator.serviceWorker.register("sw.js", {scope: "./", updateViaCache: "none"}).then(function(reg){
+      pushReg = reg;
+      try { reg.update(); } catch(e){}
+      return reg.pushManager.getSubscription();
+    }).then(function(sub){
+      pushSub = sub || null;
+      var granted = (Notification.permission === "granted");
+      paintPush(sub && granted ? "on" : "off");
+    }).catch(function(){ paintPush("off"); });
+
+    pushBtn.addEventListener("click", pushToggle);
+    /* 앱을 열 때(로드·포커스·화면 복귀) 아이콘 숫자 배지와 남은 알림을 지운다 */
+    clearPushBadge();
+    window.addEventListener("focus", clearPushBadge);
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden) clearPushBadge(); });
+  }
+  function pushToggle(){
+    if (pushBusy) return;
+    if (!pushReg){ pushNoteShow("알림을 준비하고 있어요. 잠시 뒤 다시 눌러 주세요.", 3000); return; }
+    if (pushSub && Notification.permission === "granted"){
+      pushBusy = true; paintPush("busy");
+      var ep = pushSub.endpoint;
+      pushSub.unsubscribe().then(function(){
+        return fetch(PUSH_WORKER + "/unsubscribe", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({endpoint: ep})}).catch(function(){});
+      }).then(function(){
+        pushSub = null; pushBusy = false; paintPush("off");
+        pushNoteShow("새 영상 알림을 껐어요. 언제든 다시 켤 수 있어요.", 4000);
+      }).catch(function(){
+        pushBusy = false; paintPush("on");
+        pushNoteShow("알림을 끄지 못했어요. 잠시 뒤 다시 눌러 주세요.", 4000);
+      });
+      return;
+    }
+    if (Notification.permission === "denied"){
+      pushNoteShow("알림이 차단되어 있어요. 브라우저 설정(사이트 설정 → 알림)에서 이 사이트를 '허용'으로 바꿔 주세요.", 7000);
+      return;
+    }
+    pushBusy = true; paintPush("busy");
+    Notification.requestPermission().then(function(perm){
+      if (perm !== "granted"){
+        pushBusy = false; paintPush("off");
+        pushNoteShow("알림이 허용되지 않았어요. 알림을 받으시려면 '허용'을 눌러 주세요.", 5000);
+        return null;
+      }
+      return fetch(PUSH_WORKER + "/vapid-public-key", {cache: "no-store"}).then(function(r){
+        if (!r.ok) throw new Error("key");
+        return r.json();
+      }).then(function(data){
+        return pushReg.pushManager.getSubscription().then(function(existing){
+          if (existing) return existing;
+          return pushReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(data.key)});
+        });
+      }).then(function(sub){
+        pushSub = sub;
+        var j = sub.toJSON();
+        return fetch(PUSH_WORKER + "/subscribe", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({endpoint: j.endpoint, keys: j.keys})}).then(function(r){
+            if (!r.ok) throw new Error("subscribe failed");
+            return j;
+          });
+      }).then(function(j){
+        if (!j) return;
+        pushBusy = false; paintPush("on");
+        toast("새 영상 알림을 켰어요 · 새 영상이 올라오면 알려 드릴게요");
+        pushNoteShow("앱 아이콘에 숫자 '1'이 생기고, 앱을 열면 지워져요.", 5000);
+      }).catch(function(){
+        pushBusy = false; paintPush("off");
+        pushNoteShow("알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요.", 5000);
+      });
+    }).catch(function(){
+      pushBusy = false; paintPush("off");
+      pushNoteShow("알림을 켜지 못했어요. 잠시 뒤 다시 시도해 주세요.", 5000);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pushInit);
+  else pushInit();
 
 })();
 </script>

@@ -1,0 +1,91 @@
+/* 김형채 유튜브 채널 — 서비스 워커
+ *   · 새 영상 Web Push 알림 표시 (제목·본문·아이콘·진동)
+ *   · 아이폰 홈 화면 웹앱: navigator.setAppBadge(1) → 아이콘 숫자 '1'
+ *   · 알림을 누르면 앱을 열고(또는 포커스) 숫자 배지를 지운다
+ *   · 페이지가 열릴 때의 배지 지우기는 페이지 스크립트가 한다
+ *   페이지 캐시는 하지 않는다(항상 최신 목록).
+ */
+const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
+const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
+const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
+
+self.addEventListener("install", function () { self.skipWaiting(); });
+self.addEventListener("activate", function (event) {
+  event.waitUntil(self.clients.claim());
+});
+/* 설치 요건(서비스 워커) 충족용 — 캐시 없이 네트워크 그대로 */
+self.addEventListener("fetch", function () { /* no-op */ });
+
+self.addEventListener("push", function (event) {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  const title = data.title || DEFAULT_TITLE;
+  const options = {
+    body: data.body || DEFAULT_BODY,
+    icon: data.icon || "icon-192.png",
+    badge: data.badge || "badge-96.png",
+    tag: data.tag || "new-video",
+    renotify: true,
+    vibrate: [200, 100, 200],
+    data: { url: data.url || "./", ts: data.ts || Date.now() },
+  };
+  event.waitUntil((async function () {
+    try {
+      if (self.navigator && typeof self.navigator.setAppBadge === "function") {
+        await self.navigator.setAppBadge(1);
+      }
+    } catch (e) {}
+    await self.registration.showNotification(title, options);
+  })());
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  try {
+    if (self.navigator && typeof self.navigator.clearAppBadge === "function") {
+      self.navigator.clearAppBadge();
+    }
+  } catch (e) {}
+  const target = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil((async function () {
+    const scope = self.registration.scope;
+    const inScope = target.indexOf(scope) === 0;
+    if (inScope) {
+      const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      for (const c of all) {
+        if (c.url.indexOf(scope) === 0) {
+          try { await c.focus(); } catch (e) {}
+          try { if ("navigate" in c) { await c.navigate(target); return; } } catch (e) {}
+          return;
+        }
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
+  })());
+});
+
+/* 브라우저가 구독을 갱신해 달라고 할 때: 새 구독을 만들어 Worker 에 다시 등록 */
+self.addEventListener("pushsubscriptionchange", function (event) {
+  event.waitUntil((async function () {
+    try {
+      const keyRes = await fetch(PUSH_WORKER + "/vapid-public-key", { cache: "no-store" });
+      const keyData = await keyRes.json();
+      const pad = "=".repeat((4 - keyData.key.length % 4) % 4);
+      const raw = atob((keyData.key + pad).replace(/-/g, "+").replace(/_/g, "/"));
+      const arr = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+      const fresh = event.newSubscription || await self.registration.pushManager.subscribe(
+        { userVisibleOnly: true, applicationServerKey: arr });
+      const j = fresh.toJSON();
+      await fetch(PUSH_WORKER + "/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ endpoint: j.endpoint, keys: j.keys }),
+      });
+    } catch (e) {}
+  })());
+});
