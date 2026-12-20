@@ -5,8 +5,9 @@
    message(skipWaiting)를 받고, ?v= 값 같은 쿼리는 빼고 캐시에 저장한다.
    2026-12-20 v10: 카페 목록 맨 앞 '커피타임' 고정과 함께 캐시 이름을 올린다.
    2026-12-20 v11: 강진읍 카페 56곳 보강·데이터 순서에서도 '커피타임' 맨 앞 고정.
-  2026-12-20 v12: 맛집 90→203곳·관광지 29→113곳 전수 보강(총 430곳)에 맞춰 캐시를 올린다. */
-const CACHE = "gangjin-tour-v12";
+  2026-12-20 v12: 맛집 90→203곳·관광지 29→113곳 전수 보강(총 430곳)에 맞춰 캐시를 올린다.
+  2026-12-21 v13: 맛집 누락분 288곳 보강(맛집 203→491곳, 총 718곳)에 맞춰 캐시를 올린다. */
+const CACHE = "gangjin-tour-v13";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
