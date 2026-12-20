@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17564A">
 <title>경주 김씨 두계공파 선원세계도</title>
-<meta name="description" content="新羅金氏 璿源世系圖 — 시조 대보공 김알지에서 경순왕·두계공 충유·광우·현을 거쳐 66세 시우까지. 경주 김씨 두계공파 66대 직계와 45~66세 전체 세계도, 이름 검색.">
+<meta name="description" content="新羅金氏 璿源世系圖 — 시조 대보공 김알지에서 경순왕·두계공 충유·광우·형채를 거쳐 66세 시우까지. 경주 김씨 두계공파 66대 직계와 45~66세 전체 세계도, 이름 검색.">
 <meta name="application-name" content="두계공파 선원세계도">
 <meta name="apple-mobile-web-app-title" content="두계공파 세계도">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -53,7 +53,7 @@ body{
   font-family:Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   font-size:1rem; line-height:1.6; word-break:keep-all; overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;
-  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
   background-image:repeating-linear-gradient(0deg, rgba(120,90,40,.022) 0 1px, transparent 1px 4px);
 }
 h1,h2,h3,.serif{font-family:Hahmlet, "Noto Serif KR", "Nanum Myeongjo", Batang, serif; font-weight:600; margin:0; letter-spacing:-.01em}
@@ -163,6 +163,10 @@ html[data-fs="xl"] .subTitle{font-size:.86rem}
 .rpNode span{font-size:.86rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .rpNode:active{background:var(--gold-tint)}
 .rpArrow{display:flex;align-items:center;color:var(--celadon);font-weight:700;font-size:.86rem;flex:0 0 auto;padding:0 1px}
+.rpNote{margin:5px 4px 1px;text-align:center;font-size:.78rem;line-height:1.45;color:var(--muted);letter-spacing:-.01em}
+.rpNote b{color:var(--gold);font-weight:700}
+html[data-fs="lg"] .rpNote{font-size:.74rem}
+html[data-fs="xl"] .rpNote{font-size:.7rem}
 
 /* 직계 부 구분 (접기·펼치기) */
 .part{margin:12px 0 6px}
@@ -306,14 +310,44 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .dl dt{font-weight:700;color:var(--ink)}
 .dl dd{margin:0;color:var(--muted)}
 
-/* 하단 탭 */
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px -18px rgba(0,0,0,.35)}
-.navIn{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.navBtn{position:relative;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:.86rem;font-weight:700;padding:6px 2px}
-.navBtn svg{width:22px;height:22px}
-.navBtn[aria-current="page"]{color:var(--celadon)}
-.navBtn[aria-current="page"]::before{content:"";position:absolute;left:18%;right:18%;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--gold-line)}
-.navBtn:active{background:var(--bg2)}
+/* 종합 카테고리 — 고정 탭바 대신 메인 틀 안의 4개 메뉴 카드 (v13) */
+.cats{margin:16px 0 2px}
+.catsTitle{font-size:1.08rem;line-height:1.3;margin:0 2px 8px;color:var(--ink)}
+.catGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catCard{display:flex;align-items:center;gap:9px;min-height:74px;min-width:0;padding:11px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);text-align:left;color:var(--ink)}
+.catCard:active{background:var(--bg2);transform:translateY(1px)}
+.catIco{flex:0 0 auto;width:26px;height:26px;color:var(--celadon)}
+.catTxt{display:flex;flex-direction:column;min-width:0;gap:1px;flex:1}
+.catTxt b{font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:1.04rem;font-weight:700;line-height:1.3;color:var(--ink);white-space:nowrap}
+.catTxt span{font-size:.74rem;line-height:1.35;color:var(--muted);letter-spacing:-.01em}
+.catGo{flex:0 0 auto;color:var(--celadon);font-size:.98rem;font-weight:700;line-height:1}
+.catCard--line{border-color:var(--gold-line);background:linear-gradient(180deg,var(--card) 0%,rgba(176,138,54,.16) 170%)}
+@media (prefers-color-scheme: dark){ .catCard--line{background:linear-gradient(180deg,var(--card) 0%,rgba(227,194,126,.12) 170%)} }
+html[data-fs="lg"] .catTxt span, html[data-fs="xl"] .catTxt span{font-size:.7rem}
+html[data-fs="xl"] .catTxt b{font-size:.98rem}
+@media (max-width:380px){
+  .catGrid{gap:8px}
+  .catCard{padding:10px 10px;gap:7px}
+  .catIco{width:22px;height:22px}
+  .catTxt b{font-size:.98rem}
+  .catTxt span{font-size:.7rem}
+}
+
+/* ♡ 여성 표시 · 직계 틀에서 보기 버튼 · 직계 경로 이동 버튼 */
+.fem{color:#B4556B;font-weight:700;margin-right:1px;font-size:.9em;line-height:1}
+@media (prefers-color-scheme: dark){ .fem{color:#F2A9B6} }
+.pcJump{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;margin:10px 0 0;padding:0 14px;border-radius:12px;border:1.5px solid var(--celadon);background:var(--bg);color:var(--celadon);font-size:.92rem;font-weight:700;text-align:left}
+.pcJump:active{background:var(--gold-tint);transform:translateY(1px)}
+.pcJump span:last-child{font-size:1rem;line-height:1;flex:0 0 auto}
+.pathList .pathJump{display:inline;min-height:0;padding:0 2px;border:0;border-bottom:1px dotted var(--gold-line);background:none;font:inherit;font-weight:600;color:inherit;text-align:left;line-height:1.45}
+.pathList li.self .pathJump{border-bottom-color:transparent}
+.pathList .pathJump:active{background:var(--gold-tint)}
+/* 가족 배열도: 누를 수 있는 이름 · ♡ 표시 · 65세 직계 표시 */
+button.famCell, button.famPerson{cursor:pointer;-webkit-appearance:none;appearance:none}
+button.famCell:active, button.famPerson:active{filter:brightness(1.18)}
+.famFem{color:#F4B8C0;font-weight:700;font-size:.86em;margin-right:1px;line-height:1}
+.famPerson.isMain65{border:1.5px solid #F7E1A5;background:rgba(247,225,165,.16);color:#FBEBC2;box-shadow:0 0 0 2px rgba(247,225,165,.14)}
+.famPerson.isMain65 .famAge{color:#F7E1A5}
 
 /* 시트 */
 .sheetWrap{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
@@ -428,7 +462,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
         <span class="plateCorner pc-br" aria-hidden="true"></span>
         <h1><span class="tMain">경주 김씨 두계공파</span> <span class="tSub">선원세계도</span></h1>
       </div>
-      <p class="topLead">시조 <b>김알지</b> → <b>66세 시우</b> · <span class="nw">96분 세계도</span></p>
+      <p class="topLead">시조 <b>김알지</b> → <b>66세 시우</b> · <span class="nw">100분 세계도</span></p>
     </div>
     <div class="subTitle" id="subTitle" hidden></div>
     <div class="fsbtns" aria-label="글자 크기">
@@ -441,9 +475,8 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <main id="main">
   <div class="wrap">
 
-  <!-- ① 나의 직계 -->
+  <!-- ① 나의 직계 (메인) -->
   <section id="tab-line" class="tab" aria-label="나의 직계">
-    <div class="jumps" aria-label="주요 대로 바로 가기"><button type="button" class="jump" data-jump="a1"><b>1세</b> 시조</button><button type="button" class="jump" data-jump="a28"><b>28세</b> 경순왕</button><button type="button" class="jump" data-jump="a29"><b>29세</b> 영분공</button><button type="button" class="jump" data-jump="a44"><b>44세</b> 두계공</button><button type="button" class="jump" data-jump="c45_1"><b>45세</b> 광우</button><button type="button" class="jump" data-jump="c64_18"><b>64세</b> 형채</button><button type="button" class="jump" data-jump="c65_18"><b>65세</b> 현</button><button type="button" class="jump" data-jump="c66_3"><b>66세</b> 시우</button></div>
     <section class="rootsCard" id="rootsCard" aria-labelledby="rootsTitle">
       <div class="rootsHead">
         <div>
@@ -473,11 +506,41 @@ html.vp-open, html.vp-open body{overflow:hidden}
         <p>특히 급변하는 현대 사회에서 <strong>뿌리</strong>에 대한 인식은 흔들리지 않는 정체성을 지키는 데 큰 힘이 됩니다. 조상을 기억하고 그 정신을 이어가는 일은 곧 나 자신을 지키고 다음 세대에도 소중한 유산을 물려주는 일입니다.</p>
       </div>
     </section>
-    <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><div class="rpRow"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button></div><div class="rpRow"><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_18"><b>65세</b><span>현</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c66_3"><b>66세</b><span>시우</span></button></div></nav>
+
+    <!-- 종합 카테고리 — 고정 탭바를 메인 틀 안으로 합류 (v13) -->
+    <nav class="cats" id="mainCats" aria-labelledby="catsTitle">
+      <h2 class="catsTitle" id="catsTitle">종합 카테고리</h2>
+      <div class="catGrid">
+        <button type="button" class="catCard catCard--line" id="catLine" data-cat="line">
+          <svg class="catIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><circle cx="12" cy="7" r="2.2"/><circle cx="12" cy="12.5" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg>
+          <span class="catTxt"><b>나의 직계</b><span>시조 → 66세 시우</span></span>
+          <span class="catGo" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="catCard" data-tab="tree">
+          <svg class="catIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5h6"/><path d="M6 9v4h6"/><path d="M6 13v6h6"/><circle cx="17.5" cy="6" r="2"/><circle cx="17.5" cy="13" r="2"/><circle cx="17.5" cy="19" r="2"/><path d="M12 6h3.5M12 13h3.5M12 19h3.5"/></svg>
+          <span class="catTxt"><b>세계도</b><span>두계공파 100분 전체</span></span>
+          <span class="catGo" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="catCard" data-tab="search">
+          <svg class="catIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <span class="catTxt"><b>이름 검색</b><span>성함 · 직계 경로</span></span>
+          <span class="catGo" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="catCard" data-tab="about">
+          <svg class="catIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5c0-.8.6-1.5 1.5-1.5H19v15H6.5c-.8 0-1.5.6-1.5 1.5z"/><path d="M5 18.5c0 .8.6 1.5 1.5 1.5H19"/><path d="M9 8h6M9 11.5h6"/></svg>
+          <span class="catTxt"><b>안내 · 출처</b><span>원본 · 판독 근거 · 영상</span></span>
+          <span class="catGo" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="lineSection" id="lineSection">
     <div class="sectHead">
       <h2>나의 직계 — 시조에서 66세 시우까지</h2>
-      <p>진한 동그라미가 직계 한 줄기(형채 → 현 → 시우)이고, 이어 붙은 카드는 같은 세대의 형제·손주입니다. 큰 숫자는 대보공(시조) 기준 세수이고, 이름 아래에 경순왕·두계공 기준 세수를 함께 적었습니다.</p>
+      <p>진한 동그라미는 대표 직계 — 65세 직계 아들은 장남 <b>훈</b>, 66세 <b>시우</b>는 둘째 아들 <b>현</b>의 아들(손자)이자 66대 직계입니다. 옅은 동그라미는 같은 세대의 자녀·손주(현·미애·지우·은우·민하은)입니다. 제1·2·3부 제목을 누르면 펼쳐지고, 빠른 이동 칩으로도 바로 갈 수 있습니다. 큰 숫자는 대보공(시조) 기준 세수이고, 이름 아래에 경순왕·두계공 기준 세수를 함께 적었습니다.</p>
     </div>
+    <div class="jumps" aria-label="주요 대로 바로 가기"><button type="button" class="jump" data-jump="a1"><b>1세</b> 시조</button><button type="button" class="jump" data-jump="a28"><b>28세</b> 경순왕</button><button type="button" class="jump" data-jump="a29"><b>29세</b> 영분공</button><button type="button" class="jump" data-jump="a44"><b>44세</b> 두계공</button><button type="button" class="jump" data-jump="c45_1"><b>45세</b> 광우</button><button type="button" class="jump" data-jump="c64_18"><b>64세</b> 형채</button><button type="button" class="jump" data-jump="c65_17"><b>65세</b> 훈</button><button type="button" class="jump" data-jump="c65_18"><b>65세</b> 현</button><button type="button" class="jump" data-jump="c66_3"><b>66세</b> 시우</button></div>
+    <nav class="rootPath" aria-label="한눈에 보는 직계 맥락"><div class="rpRow"><button type="button" class="rpNode" data-jump="a1"><b>시조 · 1세</b><span>김알지</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a28"><b>28세</b><span>경순왕</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="a44"><b>두계공 44세</b><span>충유</span></button></div><div class="rpRow"><button type="button" class="rpNode" data-jump="c64_18"><b>64세</b><span>형채</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c65_17"><b>65세 장남</b><span>훈</span></button><span class="rpArrow" aria-hidden="true">→</span><button type="button" class="rpNode" data-jump="c66_3"><b>66세 손자</b><span>시우</span></button></div><p class="rpNote">65세 직계 아들은 장남 <b>훈</b>, 66세 <b>시우</b>는 둘째 아들 <b>현</b>의 아들(손자)입니다.</p></nav>
     <details class="part" id="part-1">
 <summary class="partHead"><span class="partArrow" aria-hidden="true"></span><span class="partTxt"><span class="partLbl"><span class="whenClosed">제1부 · 신라 왕실 28대 펼쳐보기</span><span class="whenOpen">제1부 · 신라 왕실 28대 접어두기</span></span><span class="partSub">(1세 김알지 ~ 28세 경순왕)</span></span></summary>
 <div class="partBody">
@@ -530,7 +593,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <article class="tlItem mark" id="tl-a43"><div class="tlGen"><b>43</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 16세</p><h3 class="tlName">서인 <span class="hanja">金瑞仁</span></h3></div></article>
 <article class="tlItem mark key" id="tl-a44"><div class="tlGen"><b>44</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 17세 · 두계공 1세</p><h3 class="tlName">충유 <span class="hanja">金冲裕</span><span class="tlTag">두계공파 파조</span></h3><p class="tlNote">자 선경(善卿) · 호 두계(杜溪) · 예의판서. 1785년 《경주김씨족보》 계대의 끝이자 두계공파 파조입니다.</p></div></article>
 </div></details>
-<details class="part" id="part-3" open>
+<details class="part" id="part-3">
 <summary class="partHead"><span class="partArrow" aria-hidden="true"></span><span class="partTxt"><span class="partLbl"><span class="whenClosed">제3부 · 두계공파 22대 펼쳐보기</span><span class="whenOpen">제3부 · 두계공파 22대 접어두기</span></span><span class="partSub">(45세 광우 ~ 66세 시우)</span></span></summary>
 <div class="partBody">
 <article class="tlItem mark key" id="tl-c45_1"><div class="tlGen"><b>45</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 18세 · 두계공 2세</p><h3 class="tlName">광우</h3><p class="tlNote">두계공(44세)의 아들 · 두계공파 2세.</p></div></article>
@@ -552,13 +615,15 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <article class="tlItem mark key" id="tl-c61_2"><div class="tlGen"><b>61</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 34세 · 두계공 18세</p><h3 class="tlName">병철</h3></div></article>
 <article class="tlItem mark key" id="tl-c62_6"><div class="tlGen"><b>62</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 35세 · 두계공 19세</p><h3 class="tlName">성기 <span class="alt">(계자)</span></h3><p class="tlNote">병철의 系子(계자). 생부는 병권(61세)이며, 원본에는 병권 아래 ‘성기(系出)’·병철 아래 ‘성기(系子)’ 두 칸으로 적혀 있습니다.</p></div></article>
 <article class="tlItem mark key" id="tl-c63_10"><div class="tlGen"><b>63</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 36세 · 두계공 20세</p><h3 class="tlName">길석 <span class="alt">(종옥)</span></h3></div></article>
-<article class="tlItem mark key you" id="tl-c64_18"><div class="tlGen"><b>64</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 37세 · 두계공 21세</p><h3 class="tlName">형채<span class="tlTag">편찬 · 본인</span></h3><p class="tlNote">세계도를 편찬한 김형채 님. 아래 65세 훈·현의 아버지입니다.</p></div></article>
-<article class="tlItem mark key" id="tl-c65_18"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">현</h3><p class="tlNote">김형채 님의 아드님이자 지우·시우의 아버지입니다.</p></div></article>
-<article class="tlItem mark sib" id="tl-c65_17"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">훈<span class="tlTag">형제</span></h3><p class="tlNote">김형채 님의 아드님이자 은우의 아버지(시우의 큰아버지)입니다.</p></div></article>
-<section class="famCard" id="family-chart" aria-labelledby="famTitle"><div class="famHead"><h3 class="famTitle" id="famTitle">가족 배열도</h3><p class="famSub">증조부모부터 손주까지 · 다섯 대</p><div class="famRule" aria-hidden="true"><span>◆</span></div></div><div class="famPlaque">증조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--3"><span class="famCell">성기(봉수)</span><span class="famCell">위**</span><span class="famCell">윤옥순</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:16.6667%;top:0px;height:8px"></i><i class="v" style="left:50%;top:0px;height:8px"></i><i class="v" style="left:83.3333%;top:0px;height:8px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><span class="famCell">길석(종옥)</span><span class="famCell">위정희</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><span class="famCell">형채</span><span class="famCell">김재님</span></div><div class="famWire" style="height:36px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:28px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:18px"></i><i class="v" style="left:16.6667%;top:18px;height:18px"></i><i class="v" style="left:83.3333%;top:18px;height:18px"></i></div><div class="famPillars"><div class="famPillar"><div class="famPair"><span class="famPerson">훈</span><span class="famPerson">박민아</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><span class="famPerson">은우</span></div></div><div class="famPillar"><div class="famPair"><span class="famPerson">현</span><span class="famPerson">김정효</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:25%;top:8px;height:7px"></i><i class="v" style="left:75%;top:8px;height:7px"></i><i class="tip" style="left:25%;top:14px"></i><i class="tip" style="left:75%;top:14px"></i></div><div class="famKids famKids--2"><span class="famPerson">지우</span><span class="famPerson isSelf"><span class="famNm">시우</span><span class="famAge">66세</span></span></div></div><div class="famPillar"><div class="famPair"><span class="famPerson">미애</span><span class="famPerson">민웅기</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><span class="famPerson">민하은</span></div></div></div><p class="famFoot">금빛 이름 <b>시우</b> — 66세 직계</p></section>
-<article class="tlItem mark key" id="tl-c66_3" data-anchor="family-chart"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">시우</h3><p class="tlNote">66대 직계의 막내 — 65세 현 님의 아드님입니다.</p></div></article>
-<article class="tlItem mark sib" id="tl-c66_2"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">지우<span class="tlTag">손주</span></h3><p class="tlNote">65세 현 님의 자녀 — 시우의 형제입니다.</p></div></article>
-<article class="tlItem mark sib" id="tl-c66_1"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">은우<span class="tlTag">손주</span></h3><p class="tlNote">65세 훈 님의 자녀 — 시우의 사촌입니다.</p></div></article>
+<article class="tlItem mark key you" id="tl-c64_18"><div class="tlGen"><b>64</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 37세 · 두계공 21세</p><h3 class="tlName">형채<span class="tlTag">편찬 · 본인</span></h3><p class="tlNote">세계도를 편찬한 김형채 님. 부인은 김재님이며, 아래에 65세 장남 훈·차남 현·딸 미애가 있습니다.</p></div></article>
+<article class="tlItem mark key" id="tl-c65_17"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">훈<span class="tlTag">장남</span></h3><p class="tlNote">김형채 님의 큰아들(장남, 65세 직계)이자 은우의 아버지, 지우·시우의 큰아버지입니다. 배우자 박민아.</p></div></article>
+<article class="tlItem mark sib" id="tl-c65_18"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName">현<span class="tlTag">차남</span></h3><p class="tlNote">김형채 님의 둘째 아들(차남)이자 지우·시우의 아버지입니다. 배우자 김정효.</p></div></article>
+<article class="tlItem mark sib" id="tl-c65_19"><div class="tlGen"><b>65</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 38세 · 두계공 22세</p><h3 class="tlName"><span class="fem" aria-hidden="true">♡</span>미애<span class="tlTag">딸</span></h3><p class="tlNote">김형채 님의 딸 — 민웅기의 아내이자 민하은의 어머니입니다.</p></div></article>
+<section class="famCard" id="family-chart" aria-labelledby="famTitle"><div class="famHead"><h3 class="famTitle" id="famTitle">가족 배열도</h3><p class="famSub">증조부모부터 손주까지 · 다섯 대</p><div class="famRule" aria-hidden="true"><span>◆</span></div></div><div class="famPlaque">증조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--3"><span class="famCell">성기(봉수)</span><span class="famCell">위**</span><span class="famCell">윤옥순</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:16.6667%;top:0px;height:8px"></i><i class="v" style="left:50%;top:0px;height:8px"></i><i class="v" style="left:83.3333%;top:0px;height:8px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">조부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><span class="famCell">길석(종옥)</span><span class="famCell">위정희</span></div><div class="famWire" style="height:21px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:6px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famPlaque">부모</div><div class="famWire" style="height:16px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:9px"></i><i class="tip" style="left:50%;top:8px"></i></div><div class="famStrip famStrip--2"><button type="button" class="famCell" data-open="c64_18">형채</button><button type="button" class="famCell" data-open="c64_26"><span class="famFem" aria-hidden="true">♡</span>김재님</button></div><div class="famWire" style="height:36px" aria-hidden="true"><i class="v" style="left:25%;top:0px;height:8px"></i><i class="v" style="left:75%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:50%;top:8px;height:28px"></i><i class="h" style="left:16.6667%;right:16.6667%;top:18px"></i><i class="v" style="left:16.6667%;top:18px;height:18px"></i><i class="v" style="left:83.3333%;top:18px;height:18px"></i></div><div class="famPillars"><div class="famPillar"><div class="famPair"><button type="button" class="famPerson isMain65" data-open="c65_17"><span class="famNm">훈</span><span class="famAge">65세</span></button><span class="famPerson">박민아</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><button type="button" class="famPerson" data-open="c66_1">은우</button></div></div><div class="famPillar"><div class="famPair"><button type="button" class="famPerson" data-open="c65_18">현</button><span class="famPerson">김정효</span></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:8px"></i><i class="h" style="left:25%;right:25%;top:8px"></i><i class="v" style="left:25%;top:8px;height:7px"></i><i class="v" style="left:75%;top:8px;height:7px"></i><i class="tip" style="left:25%;top:14px"></i><i class="tip" style="left:75%;top:14px"></i></div><div class="famKids famKids--2"><button type="button" class="famPerson" data-open="c66_2">지우</button><button type="button" class="famPerson isSelf" data-open="c66_3"><span class="famNm">시우</span><span class="famAge">66세</span></button></div></div><div class="famPillar"><div class="famPair"><button type="button" class="famPerson" data-open="c65_19"><span class="famFem" aria-hidden="true">♡</span>미애</button><button type="button" class="famPerson" data-open="c65_20">민웅기</button></div><div class="famWire" style="height:22px" aria-hidden="true"><i class="v" style="left:50%;top:0px;height:14px"></i><i class="tip" style="left:50%;top:13px"></i></div><div class="famKids famKids--1"><button type="button" class="famPerson" data-open="c66_4"><span class="famFem" aria-hidden="true">♡</span>민하은</button></div></div></div><p class="famFoot">금빛 표시 — 65세 직계 장남 <b>훈</b> · 66세 직계 손자 <b>시우</b>(현의 아들)</p></section>
+<article class="tlItem mark key" id="tl-c66_3" data-anchor="family-chart"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">시우<span class="tlTag">66대 직계</span></h3><p class="tlNote">65세 현 님의 아드님 — 김형채 님의 손자입니다. 66대 직계의 막내입니다.</p></div></article>
+<article class="tlItem mark sib" id="tl-c66_2"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">지우<span class="tlTag">손자</span></h3><p class="tlNote">65세 현 님의 아드님 — 김형채 님의 손자, 시우의 형입니다.</p></div></article>
+<article class="tlItem mark sib" id="tl-c66_1"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName">은우<span class="tlTag">손녀</span></h3><p class="tlNote">65세 훈 님의 외동딸 — 김형채 님의 손녀입니다.</p></div></article>
+<article class="tlItem mark sib" id="tl-c66_4"><div class="tlGen"><b>66</b><span>세</span></div><div class="tlBody"><p class="tlSub">경순왕 39세 · 두계공 23세</p><h3 class="tlName"><span class="fem" aria-hidden="true">♡</span>민하은<span class="tlTag">외손녀</span></h3><p class="tlNote">김형채 님의 외손녀 — 미애·민웅기의 딸입니다.</p></div></article>
 </div></details>
     <div class="tlFoot">
       <div class="box">
@@ -569,6 +634,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
           <a class="vlink" href="https://youtu.be/2m6W_XimVyQ" target="_blank" rel="noopener">▶ 뿌리찾기 (2021)<span>2021년 9월 16일 · 유튜브에서 열기</span></a>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -583,7 +649,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
       <button type="button" class="tbtn" id="btnAll">모두 펼치기</button>
       <button type="button" class="tbtn" id="btnNone">모두 접기</button>
     </div>
-    <div class="legend"><span><i class="lgMain"></i>시조→시우 직계</span><span><i class="lgYou"></i>64세 형채 (편찬 · 본인)</span></div>
+    <div class="legend"><span><i class="lgMain"></i>대표 직계 (65세 장남 훈 · 66세 시우)</span><span><i class="lgYou"></i>64세 형채 (편찬 · 본인)</span></div>
     <div class="tree" id="tree"><div class="titem isMain open" data-id="c45_1">
 <div class="tn" style="--ind:0px">
 <button type="button" class="tog" aria-expanded="true" aria-label="광우 자녀 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1101,12 +1167,13 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <span class="tbadge">편찬 · 본인</span>
 </div>
 <div class="tchildren">
-<div class="titem" data-id="c65_17">
+<div class="titem isMain open" data-id="c65_17">
 <div class="tn" style="--ind:70px">
-<button type="button" class="tog" aria-expanded="false" aria-label="훈 자녀 펼치기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" class="tog" aria-expanded="true" aria-label="훈 자녀 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" class="tname" data-open="c65_17"><span class="tnTop"><span class="tgen">65세</span><span class="tnm">훈</span></span><span class="tmeta">경순왕 38세 · 두계공 22세</span></button>
+<span class="tbadge">장남</span>
 </div>
-<div class="tchildren" hidden>
+<div class="tchildren">
 <div class="titem" data-id="c66_1">
 <div class="tn" style="--ind:70px">
 <span class="togSpace" aria-hidden="true"></span>
@@ -1115,10 +1182,11 @@ html.vp-open, html.vp-open body{overflow:hidden}
 </div>
 </div>
 </div>
-<div class="titem isMain open" data-id="c65_18">
+<div class="titem hasMain open" data-id="c65_18">
 <div class="tn" style="--ind:70px">
 <button type="button" class="tog" aria-expanded="true" aria-label="현 자녀 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" class="tname" data-open="c65_18"><span class="tnTop"><span class="tgen">65세</span><span class="tnm">현</span></span><span class="tmeta">경순왕 38세 · 두계공 22세</span></button>
+<span class="tbadge">차남</span>
 </div>
 <div class="tchildren">
 <div class="titem" data-id="c66_2">
@@ -1131,6 +1199,21 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <div class="tn" style="--ind:70px">
 <span class="togSpace" aria-hidden="true"></span>
 <button type="button" class="tname" data-open="c66_3"><span class="tnTop"><span class="tgen">66세</span><span class="tnm">시우</span></span><span class="tmeta">경순왕 39세 · 두계공 23세</span></button>
+<span class="tbadge">66대 직계</span>
+</div>
+</div>
+</div>
+</div>
+<div class="titem" data-id="c65_19">
+<div class="tn" style="--ind:70px">
+<button type="button" class="tog" aria-expanded="false" aria-label="미애 자녀 펼치기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" class="tname" data-open="c65_19"><span class="tnTop"><span class="tgen">65세</span><span class="tnm"><span class="fem" aria-hidden="true">♡</span>미애</span></span><span class="tmeta">경순왕 38세 · 두계공 22세</span></button>
+</div>
+<div class="tchildren" hidden>
+<div class="titem" data-id="c66_4">
+<div class="tn" style="--ind:70px">
+<span class="togSpace" aria-hidden="true"></span>
+<button type="button" class="tname" data-open="c66_4"><span class="tnTop"><span class="tgen">66세</span><span class="tnm"><span class="fem" aria-hidden="true">♡</span>민하은</span></span><span class="tmeta">경순왕 39세 · 두계공 23세</span></button>
 </div>
 </div>
 </div>
@@ -1259,28 +1342,28 @@ html.vp-open, html.vp-open body{overflow:hidden}
   <section id="tab-search" class="tab" hidden aria-label="이름 검색">
     <div class="sectHead">
       <h2>이름 검색</h2>
-      <p>성함을 입력하면 세수·부모·형제·자녀·시조까지의 직계 경로를 바로 보여 드립니다. 괄호 속 이름(예: 종옥)으로도 찾을 수 있어요.</p>
+      <p>성함을 입력하면 세수·부모·형제·자녀·시조까지의 직계 경로를 바로 보여 드립니다. 괄호 속 이름(예: 종옥)이나 혼인으로 가족이 된 분(김재님·민웅기)도 찾을 수 있어요.</p>
     </div>
     <div class="searchBox">
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름을 입력하세요 (예: 종옥, 형채, 시우)" aria-label="이름 검색">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름을 입력하세요 (예: 종옥, 형채, 시우, 미애)" aria-label="이름 검색">
       <button type="button" class="clr" id="qClear" aria-label="입력 지우기">✕</button>
     </div>
-    <div class="qchips" id="qchips"><button type="button" class="qchip" data-q="시우">시우</button><button type="button" class="qchip" data-q="형채">형채</button><button type="button" class="qchip" data-q="현">현</button><button type="button" class="qchip" data-q="훈">훈</button><button type="button" class="qchip" data-q="은우">은우</button><button type="button" class="qchip" data-q="지우">지우</button><button type="button" class="qchip" data-q="종옥">종옥</button><button type="button" class="qchip" data-q="길석">길석</button><button type="button" class="qchip" data-q="경순왕">경순왕</button><button type="button" class="qchip" data-q="두계공">두계공</button><button type="button" class="qchip" data-q="광우">광우</button><button type="button" class="qchip" data-q="병철">병철</button><button type="button" class="qchip" data-q="준호">준호</button><button type="button" class="qchip" data-q="빛나리">빛나리</button></div>
+    <div class="qchips" id="qchips"><button type="button" class="qchip" data-q="시우">시우</button><button type="button" class="qchip" data-q="형채">형채</button><button type="button" class="qchip" data-q="훈">훈</button><button type="button" class="qchip" data-q="현">현</button><button type="button" class="qchip" data-q="은우">은우</button><button type="button" class="qchip" data-q="지우">지우</button><button type="button" class="qchip" data-q="미애">미애</button><button type="button" class="qchip" data-q="민하은">민하은</button><button type="button" class="qchip" data-q="민웅기">민웅기</button><button type="button" class="qchip" data-q="김재님">김재님</button><button type="button" class="qchip" data-q="종옥">종옥</button><button type="button" class="qchip" data-q="길석">길석</button><button type="button" class="qchip" data-q="경순왕">경순왕</button><button type="button" class="qchip" data-q="두계공">두계공</button><button type="button" class="qchip" data-q="광우">광우</button><button type="button" class="qchip" data-q="병철">병철</button><button type="button" class="qchip" data-q="준호">준호</button><button type="button" class="qchip" data-q="빛나리">빛나리</button></div>
     <p class="qhint" id="qHint">이름 · 괄호 속 이름 · 한자 이름으로 찾을 수 있습니다.</p>
     <div class="resCount" id="resCount" hidden></div>
     <div id="results"></div>
   </section>
 
-  <!-- ④ 안내 -->
-  <section id="tab-about" class="tab" hidden aria-label="안내와 출처">
+  <!-- ④ 안내 · 출처 -->
+  <section id="tab-about" class="tab" hidden aria-label="안내 · 출처">
     <div class="sectHead">
-      <h2>안내와 출처</h2>
+      <h2>안내 · 출처</h2>
       <p>세계도의 원본 그림과 판독 근거, 용어 풀이를 모았습니다.</p>
     </div>
     
 <div class="acard">
   <h3>원본 세계도 — 《신라김씨 선원세계도 (두계공 – 현재)》</h3>
-  <p>김형채 님이 보내주신 원본 그림입니다. 45세 광우부터 65세까지, 이 앱의 세계도는 이 그림을 상자 하나하나 확대해 판독해 옮겼습니다. 66세 시우는 65세 현 님의 아드님으로 새로 이어 붙인 66대 직계의 막내이며, 66세 은우(65세 훈 님의 자녀)·지우(65세 현 님의 자녀)를 가족 배열도에 맞춰 함께 넣었습니다.</p>
+  <p>김형채 님이 보내주신 원본 그림입니다. 45세 광우부터 65세까지, 이 앱의 세계도는 이 그림을 상자 하나하나 확대해 판독해 옮겼습니다. 65세는 큰아들 훈(장남, 65세 직계)·둘째 아들 현·딸 미애이고, 66세는 훈의 외동딸 은우·현의 아들 지우와 시우·미애의 딸 민하은입니다. 66대 직계 대표 시우는 둘째 아들 현의 아들(김형채 님의 손자)이며, 부인 김재님과 사위 민웅기도 함께 담았습니다.</p>
   <button type="button" class="chartThumb" data-open-imgv aria-label="원본 세계도 크게 보기"><img alt="신라김씨 선원세계도 (두계공 – 현재) 원본" loading="lazy" data-thumb></button>
   <button type="button" class="chartBtn" data-open-imgv>원본 크게 보기 · 확대</button>
 </div>
@@ -1288,7 +1371,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <div class="acard">
   <h3>자료의 출처와 판독 근거</h3>
   <dl class="dl">
-    <dt>45~66세</dt><dd>45~65세는 김형채 님 제공 원본 《신라김씨 선원세계도(두계공 – 현재)》 이미지를 직접 판독한 것입니다. 괄호 표기((달용)·(계출)·(계자)·(承子) 등)와 자녀가 비어 있는 칸도 원본 그대로 두었습니다. 66세 시우는 65세 현 님의 아드님으로 추가한 66대 직계의 막내이고, 66세 은우·지우는 가족 배열도(훈 → 은우 / 현 → 지우·시우)에 맞춰 넣었습니다. 훈은 시우의 큰아버지입니다.</dd>
+    <dt>45~66세</dt><dd>45~65세는 김형채 님 제공 원본 《신라김씨 선원세계도(두계공 – 현재)》 이미지를 직접 판독한 것입니다. 괄호 표기((달용)·(계출)·(계자)·(承子) 등)와 자녀가 비어 있는 칸도 원본 그대로 두었습니다. 원본 아래 세대는 가족 배열도에 맞춰 넣었습니다 — 65세 장남 훈(배우자 박민아, 딸 은우)·차남 현(배우자 김정효, 아들 지우·시우)·딸 미애(배우자 민웅기, 딸 민하은), 64세 형채의 부인 김재님. 65세 직계 아들은 장남 훈이고, 66대 직계 대표 시우는 둘째 아들 현의 아들(손자)입니다.</dd>
     <dt>1~28세</dt><dd>경주 김씨 종친 자료 《시조에서 경순대왕까지의 가계도》(운장산, nagan.co.kr)와 1814년 《신라경순왕전비》 음기 계열. 10~13세 등 일부 대는 문헌·파보에 따라 이름·서열 표기가 다릅니다(예: 계림군파 계보도는 10세 사도, 11세 구해, 12세 이천, 13세 미휴로 전합니다).</dd>
     <dt>29~44세</dt><dd>1785년 목간본 《경주김씨족보》에 전하는 영분공파 계대(영분공–임흥공–억종–계옹–아개공–예겸–주정–의진–후덕–수지–영고–인경–궤–영–서인–충유)와 공개 문헌(위키백과 ‘경주 김씨’ 등). 이 상계 계대의 연대에는 학계 일부의 이견이 있습니다.</dd>
   </dl>
@@ -1302,6 +1385,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     <li><strong>系出(계출)</strong> — 다른 집으로 출계한 사람 (원본에 병권 아래 ‘성기(系出)’로 표기)</li>
     <li><strong>承子(승자)</strong> — 대를 이어 받는 양자 (64세 준호)</li>
     <li><strong>괄호 속 이름</strong>(종옥·종화·종철·종래·형석·종윤·종근·달용·남두·남식·남수·접수 등)은 원본에 함께 적힌 그대로 옮겼습니다.</li>
+    <li><strong>♡ 표시</strong> — 김재님(부인)·미애(딸)·민하은(외손녀) 이름 앞에 붙인 표시입니다.</li>
   </ul>
   <p>판독 메모: 64세 칸은 원본 스캔에서 획이 뭉개져 ‘형재’로도 읽히나, 김형채 님의 성함대로 적었습니다. 검색은 ‘형재’로도 됩니다.</p>
 </div>
@@ -1317,36 +1401,15 @@ html.vp-open, html.vp-open body{overflow:hidden}
 
 <div class="acard">
   <h3>이 앱에 대하여</h3>
-  <p>경주 김씨 두계공파 선원세계도 · 시조 대보공 김알지(1세)에서 시우(66세)까지 66대 직계와, 두계공 2세 광우부터 66세까지 96분의 세계도를 담았습니다.</p>
+  <p>경주 김씨 두계공파 선원세계도 · 시조 대보공 김알지(1세)에서 시우(66세)까지 66대 직계와, 두계공 2세 광우부터 66세까지 100분의 세계도를 담았습니다.</p>
   <p>화면 오른쪽 위 <strong>가+</strong> 버튼으로 글자를 크게 하실 수 있습니다.</p>
-  <p>만든 날 2026년 12월 18일.</p>
+  <p>만든 날 2026년 12월 18일 · 고침 2026년 12월 21일.</p>
 </div>
 
   </section>
 
   </div>
 </main>
-
-<nav class="nav" aria-label="화면 이동">
-  <div class="navIn">
-    <button type="button" class="navBtn" data-tab="line" aria-current="page">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><circle cx="12" cy="7" r="2.2"/><circle cx="12" cy="12.5" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg>
-      나의 직계
-    </button>
-    <button type="button" class="navBtn" data-tab="tree">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v5h6"/><path d="M6 9v4h6"/><path d="M6 13v6h6"/><circle cx="17.5" cy="6" r="2"/><circle cx="17.5" cy="13" r="2"/><circle cx="17.5" cy="19" r="2"/><path d="M12 6h3.5M12 13h3.5M12 19h3.5"/></svg>
-      세계도
-    </button>
-    <button type="button" class="navBtn" data-tab="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      이름 검색
-    </button>
-    <button type="button" class="navBtn" data-tab="about">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5c0-.8.6-1.5 1.5-1.5H19v15H6.5c-.8 0-1.5.6-1.5 1.5z"/><path d="M5 18.5c0 .8.6 1.5 1.5 1.5H19"/><path d="M9 8h6M9 11.5h6"/></svg>
-      안내
-    </button>
-  </div>
-</nav>
 
 <div class="sheetWrap" id="sheetWrap" hidden>
   <div class="sheetBg" id="sheetBg"></div>
@@ -1385,7 +1448,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   </div>
 </div>
 
-<script id="data" type="application/json">{"people":[{"id":"a1","gen":1,"name":"김알지","hanja":"金閼智","note":"대보공(大輔公) · 경주 김씨 시조. 탈해왕 9년(65년) 시림(계림)의 금궤에서 났다는 전설이 《삼국사기》에 전합니다.","src":"doc","tag":"시조"},{"id":"a2","gen":2,"name":"세한","hanja":"勢漢","note":"일명 성한(星漢) · 이찬. 문무왕비에 ‘성한왕’으로 전합니다.","src":"doc","father":"a1"},{"id":"a3","gen":3,"name":"아도","hanja":"阿道","note":"파진찬(波珍湌) · 갈문왕으로 추존.","src":"doc","father":"a2"},{"id":"a4","gen":4,"name":"수류","hanja":"首留","note":"일명 수류(壽留) · 각간.","src":"doc","father":"a3"},{"id":"a5","gen":5,"name":"욱보","hanja":"郁甫","note":"일명 욱부(郁部) · 각간.","src":"doc","father":"a4"},{"id":"a6","gen":6,"name":"구도","hanja":"仇道","note":"갈문왕 · 미추 이사금의 아버지.","src":"doc","father":"a5"},{"id":"a7","gen":7,"name":"말구","hanja":"末仇","note":"일명 말굴(末屈) · 미추 이사금의 아우 · 내물왕의 아버지.","src":"doc","father":"a6"},{"id":"a8","gen":8,"name":"내물왕","hanja":"奈勿王","note":"신라 제17대 왕 (356~402).","src":"doc","father":"a7"},{"id":"a9","gen":9,"name":"복호","hanja":"卜好","note":"갈문왕 · 눌지왕의 아버지.","src":"doc","father":"a8"},{"id":"a10","gen":10,"name":"습보","hanja":"習寶","note":"일명 사보(斯寶) · 갈문왕 · 지증왕의 아버지.","src":"doc","father":"a9"},{"id":"a11","gen":11,"name":"지증왕","hanja":"智證王","note":"휘 지대로(智大路) · 신라 제22대 왕 (500~514).","src":"doc","father":"a10"},{"id":"a12","gen":12,"name":"진종","hanja":"眞宗","note":"각간.","src":"doc","father":"a11"},{"id":"a13","gen":13,"name":"흠운","hanja":"欽運","note":"일길찬(일설 각간).","src":"doc","father":"a12"},{"id":"a14","gen":14,"name":"마차","hanja":"摩次","note":"일명 마질차(摩叱次) · 잡간.","src":"doc","father":"a13"},{"id":"a15","gen":15,"name":"법선","hanja":"法宣","note":"대아찬 · 현성왕으로 추존.","src":"doc","father":"a14"},{"id":"a16","gen":16,"name":"의관","hanja":"義寬","note":"이찬 · 신영왕으로 추존.","src":"doc","father":"a15"},{"id":"a17","gen":17,"name":"위문","hanja":"魏文","note":"일명 훈인(訓人) · 시중 · 흥평왕으로 추존.","src":"doc","father":"a16"},{"id":"a18","gen":18,"name":"효양","hanja":"孝讓","note":"각간 · 명덕왕으로 추존.","src":"doc","father":"a17"},{"id":"a19","gen":19,"name":"원성왕","hanja":"元聖王","note":"휘 경신(敬信) · 신라 제38대 왕 (785~798).","src":"doc","father":"a18"},{"id":"a20","gen":20,"name":"예영","hanja":"禮英","note":"각간 · 혜강왕으로 추존.","src":"doc","father":"a19"},{"id":"a21","gen":21,"name":"균정","hanja":"均貞","note":"시중 · 성덕왕으로 추존.","src":"doc","father":"a20"},{"id":"a22","gen":22,"name":"신무왕","hanja":"神武王","note":"휘 우징(祐徵) · 신라 제45대 왕 (839).","src":"doc","father":"a21"},{"id":"a23","gen":23,"name":"문성왕","hanja":"文聖王","note":"휘 경응(慶膺) · 신라 제46대 왕 (839~857).","src":"doc","father":"a22"},{"id":"a24","gen":24,"name":"안","hanja":"安","note":"이찬 · 상대등.","src":"doc","father":"a23"},{"id":"a25","gen":25,"name":"민공","hanja":"敏恭","note":"시중.","src":"doc","father":"a24"},{"id":"a26","gen":26,"name":"실홍","hanja":"實虹","note":"일명 인경(仁慶) · 각간 · 의흥왕(懿興王)으로 추존.","src":"doc","father":"a25"},{"id":"a27","gen":27,"name":"효종","hanja":"孝宗","note":"시중 · 신흥왕으로 추존.","src":"doc","father":"a26"},{"id":"a28","gen":28,"name":"경순왕","hanja":"敬順王","note":"휘 부(傅) · 신라 제56대 왕 (927~935). 935년 고려에 나라를 넘기고 경주를 식읍으로 받았습니다.","src":"doc","tag":"대보공 28세 · 경순왕 1세","father":"a27"},{"id":"a29","gen":29,"name":"영분공 김명종","hanja":"金鳴鍾","note":"경순왕의 셋째 아들(1814년 《신라경순왕전비》 기준) · 영분공파 파조. 일설에 둘째 아들이라 합니다.","src":"doc","tag":"영분공파 파조","father":"a28"},{"id":"a30","gen":30,"name":"임흥공","hanja":"林興公","note":"봉호(封號)로만 전하고 개인 이름은 확인되지 않습니다.","src":"doc","father":"a29"},{"id":"a31","gen":31,"name":"억종","hanja":"嶷宗","note":"파간(波干).","src":"doc","father":"a30"},{"id":"a32","gen":32,"name":"계옹","hanja":"季邕","note":"파간(波干).","src":"doc","father":"a31"},{"id":"a33","gen":33,"name":"아개공","hanja":"阿盖公","note":"봉호로만 전하고 개인 이름은 확인되지 않습니다.","src":"doc","father":"a32"},{"id":"a34","gen":34,"name":"예겸","hanja":"金禮謙","note":"삼한벽상공신 · 내사령(內史令).","src":"doc","father":"a33"},{"id":"a35","gen":35,"name":"주정","hanja":"金周鼎","note":"","src":"doc","father":"a34"},{"id":"a36","gen":36,"name":"의진","hanja":"金義珍","note":"평장사 · 시호 양신(良愼).","src":"doc","father":"a35"},{"id":"a37","gen":37,"name":"후덕","hanja":"金侯德","note":"전중내급사(殿中內給事) · 증 문하시중.","src":"doc","father":"a36"},{"id":"a38","gen":38,"name":"수지","hanja":"金壽之","note":"서도감판관(西都監判官).","src":"doc","father":"a37"},{"id":"a39","gen":39,"name":"영고","hanja":"金永固","note":"합문지후(閤門祗候).","src":"doc","father":"a38"},{"id":"a40","gen":40,"name":"인경","hanja":"金仁鏡","note":"초명 양경(良鏡) · 중서시랑평장사 · 시호 정숙(貞肅).","src":"doc","father":"a39"},{"id":"a41","gen":41,"name":"궤","hanja":"金軌","note":"초휘 연성(鍊成) · 상서좌복야.","src":"doc","father":"a40"},{"id":"a42","gen":42,"name":"영","hanja":"金瑩","note":"전객시령(典客寺令).","src":"doc","father":"a41"},{"id":"a43","gen":43,"name":"서인","hanja":"金瑞仁","note":"","src":"doc","father":"a42"},{"id":"a44","gen":44,"name":"충유","hanja":"金冲裕","note":"자 선경(善卿) · 호 두계(杜溪) · 예의판서. 1785년 《경주김씨족보》 계대의 끝이자 두계공파 파조입니다.","src":"doc","tag":"두계공파 파조","father":"a43"},{"id":"c45_1","gen":45,"name":"광우","src":"chart","father":"a44","main":true,"note":"두계공(44세)의 아들 · 두계공파 2세."},{"id":"c46_1","gen":46,"name":"세좌","src":"chart","father":"c45_1","main":true},{"id":"c47_1","gen":47,"name":"근","src":"chart","father":"c46_1"},{"id":"c47_2","gen":47,"name":"진","src":"chart","father":"c46_1"},{"id":"c47_3","gen":47,"name":"당","src":"chart","father":"c46_1","main":true},{"id":"c48_1","gen":48,"name":"수걸","src":"chart","father":"c47_3","main":true},{"id":"c49_1","gen":49,"name":"호양","src":"chart","father":"c48_1","main":true},{"id":"c50_1","gen":50,"name":"락윤","src":"chart","father":"c49_1","main":true},{"id":"c51_1","gen":51,"name":"영준","src":"chart","father":"c50_1","main":true},{"id":"c52_1","gen":52,"name":"만희","src":"chart","father":"c51_1","main":true},{"id":"c53_1","gen":53,"name":"언성","src":"chart","father":"c52_1"},{"id":"c53_2","gen":53,"name":"언경","src":"chart","father":"c52_1"},{"id":"c53_3","gen":53,"name":"언보","src":"chart","father":"c52_1","main":true},{"id":"c54_1","gen":54,"name":"근성","src":"chart","father":"c53_3","main":true},{"id":"c55_1","gen":55,"name":"진생","src":"chart","father":"c54_1","main":true},{"id":"c56_1","gen":56,"name":"석구","src":"chart","father":"c55_1"},{"id":"c56_2","gen":56,"name":"세구","src":"chart","father":"c55_1","main":true},{"id":"c57_1","gen":57,"name":"윤택","src":"chart","father":"c56_2"},{"id":"c57_2","gen":57,"name":"윤황","src":"chart","father":"c56_2","main":true},{"id":"c57_3","gen":57,"name":"윤옥","src":"chart","father":"c56_2"},{"id":"c57_4","gen":57,"name":"윤덕","src":"chart","father":"c56_2"},{"id":"c57_5","gen":57,"name":"윤호","src":"chart","father":"c56_2"},{"id":"c58_1","gen":58,"name":"이신","src":"chart","father":"c57_2","main":true},{"id":"c59_1","gen":59,"name":"철규","src":"chart","father":"c58_1"},{"id":"c59_2","gen":59,"name":"석규","src":"chart","father":"c58_1"},{"id":"c59_3","gen":59,"name":"벽규","src":"chart","father":"c58_1","main":true},{"id":"c60_1","gen":60,"name":"두열","src":"chart","father":"c59_2"},{"id":"c60_2","gen":60,"name":"두용","src":"chart","father":"c59_2"},{"id":"c60_3","gen":60,"name":"두전","src":"chart","father":"c59_3","main":true},{"id":"c61_1","gen":61,"name":"병권","src":"chart","father":"c60_1"},{"id":"c61_2","gen":61,"name":"병철","src":"chart","father":"c60_3","main":true},{"id":"c62_1","gen":62,"name":"득기","src":"chart","father":"c61_1","alt":"달용"},{"id":"c62_2","gen":62,"name":"화기","src":"chart","father":"c61_1","alt":"남두"},{"id":"c62_3","gen":62,"name":"영기","src":"chart","father":"c61_1","alt":"남식"},{"id":"c62_4","gen":62,"name":"남기","src":"chart","father":"c61_1","alt":"남수"},{"id":"c62_5","gen":62,"name":"춘기","src":"chart","father":"c61_1","alt":"접수"},{"id":"c62_6","gen":62,"name":"성기","src":"chart","father":"c61_1","main":true,"alt":"계자","note":"병철의 系子(계자). 생부는 병권(61세)이며, 원본에는 병권 아래 ‘성기(系出)’·병철 아래 ‘성기(系子)’ 두 칸으로 적혀 있습니다.","heirOf":"c61_2","crossNote":"병철의 系子로 출계"},{"id":"c63_1","gen":63,"name":"은식","src":"chart","father":"c62_1"},{"id":"c63_2","gen":63,"name":"희석","src":"chart","father":"c62_3","alt":"종화"},{"id":"c63_3","gen":63,"name":"채석","src":"chart","father":"c62_4","alt":"종철"},{"id":"c63_4","gen":63,"name":"홍석","src":"chart","father":"c62_5","alt":"종래"},{"id":"c63_5","gen":63,"name":"종율","src":"chart","father":"c62_5","alt":"형석"},{"id":"c63_6","gen":63,"name":"이석","src":"chart","father":"c62_5"},{"id":"c63_7","gen":63,"name":"일석","src":"chart","father":"c62_5"},{"id":"c63_8","gen":63,"name":"종식","src":"chart","father":"c62_5","alt":"종윤"},{"id":"c63_9","gen":63,"name":"근식","src":"chart","father":"c62_5","alt":"종근"},{"id":"c63_10","gen":63,"name":"길석","src":"chart","father":"c62_6","main":true,"alt":"종옥"},{"id":"c63_11","gen":63,"name":"종갑","src":"chart","father":"c62_6"},{"id":"c63_12","gen":63,"name":"종복","src":"chart","father":"c62_6"},{"id":"c63_13","gen":63,"name":"종진","src":"chart","father":"c62_6"},{"id":"c64_1","gen":64,"name":"재영","src":"chart","father":"c63_1"},{"id":"c64_2","gen":64,"name":"영찬","src":"chart","father":"c63_2"},{"id":"c64_3","gen":64,"name":"재현","src":"chart","father":"c63_3"},{"id":"c64_4","gen":64,"name":"길환","src":"chart","father":"c63_4"},{"id":"c64_5","gen":64,"name":"한주","src":"chart","father":"c63_4"},{"id":"c64_6","gen":64,"name":"한철","src":"chart","father":"c63_4"},{"id":"c64_7","gen":64,"name":"혜숙","src":"chart","father":"c63_6"},{"id":"c64_8","gen":64,"name":"준숙","src":"chart","father":"c63_6"},{"id":"c64_9","gen":64,"name":"성홍","src":"chart","father":"c63_6"},{"id":"c64_10","gen":64,"name":"준호","src":"chart","father":"c63_6","alt":"承子","note":"생부는 이석(63세). 원본에는 이석 아래 다섯 이름 가운데 하나로, 또 종율 아래 ‘준호(承子)’로 적혀 있습니다.","heirOf":"c63_5","crossNote":"종율의 承子로 출계"},{"id":"c64_11","gen":64,"name":"준홍","src":"chart","father":"c63_6"},{"id":"c64_12","gen":64,"name":"은욱","src":"chart","father":"c63_7","note":"원본에서 은욱·명숙 두 이름이 한 칸에 함께 적혀 있고, 그 아래에 민재·인애·초희·구민이 놓여 있습니다."},{"id":"c64_13","gen":64,"name":"명숙","src":"chart","father":"c63_7"},{"id":"c64_14","gen":64,"name":"상훈","src":"chart","father":"c63_7"},{"id":"c64_15","gen":64,"name":"재훈","src":"chart","father":"c63_7"},{"id":"c64_16","gen":64,"name":"경훈","src":"chart","father":"c63_7"},{"id":"c64_17","gen":64,"name":"명제","src":"chart","father":"c63_9"},{"id":"c64_18","gen":64,"name":"형채","src":"chart","father":"c63_10","main":true,"note":"세계도를 편찬한 김형채 님. 아래 65세 훈·현의 아버지입니다.","tag":"편찬 · 본인","aliases":["형재"]},{"id":"c64_19","gen":64,"name":"윤창","src":"chart","father":"c63_10"},{"id":"c64_20","gen":64,"name":"석재","src":"chart","father":"c63_10"},{"id":"c64_21","gen":64,"name":"정민","src":"chart","father":"c63_10"},{"id":"c64_22","gen":64,"name":"영근","src":"chart","father":"c63_10"},{"id":"c64_23","gen":64,"name":"영일","src":"chart","father":"c63_10"},{"id":"c64_24","gen":64,"name":"명철","src":"chart","father":"c63_10"},{"id":"c64_25","gen":64,"name":"재호","src":"chart","father":"c63_10"},{"id":"c65_1","gen":65,"name":"빛나리","src":"chart","father":"c64_1"},{"id":"c65_2","gen":65,"name":"진현","src":"chart","father":"c64_2"},{"id":"c65_3","gen":65,"name":"태균","src":"chart","father":"c64_3"},{"id":"c65_4","gen":65,"name":"민재","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_5","gen":65,"name":"인애","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_6","gen":65,"name":"초희","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_7","gen":65,"name":"구민","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_8","gen":65,"name":"동찬","src":"chart","father":"c64_14"},{"id":"c65_9","gen":65,"name":"선희","src":"chart","father":"c64_14"},{"id":"c65_10","gen":65,"name":"보미","src":"chart","father":"c64_14"},{"id":"c65_11","gen":65,"name":"동준","src":"chart","father":"c64_15"},{"id":"c65_12","gen":65,"name":"동헌","src":"chart","father":"c64_15"},{"id":"c65_13","gen":65,"name":"은지","src":"chart","father":"c64_16"},{"id":"c65_14","gen":65,"name":"은영","src":"chart","father":"c64_16"},{"id":"c65_15","gen":65,"name":"소영","src":"chart","father":"c64_16"},{"id":"c65_16","gen":65,"name":"동휘","src":"chart","father":"c64_17"},{"id":"c65_17","gen":65,"name":"훈","src":"chart","father":"c64_18","note":"김형채 님의 아드님이자 은우의 아버지(시우의 큰아버지)입니다."},{"id":"c65_18","gen":65,"name":"현","src":"chart","father":"c64_18","main":true,"note":"김형채 님의 아드님이자 지우·시우의 아버지입니다."},{"id":"c66_1","gen":66,"name":"은우","src":"chart","father":"c65_17","note":"65세 훈 님의 자녀 — 시우의 사촌입니다."},{"id":"c66_2","gen":66,"name":"지우","src":"chart","father":"c65_18","note":"65세 현 님의 자녀 — 시우의 형제입니다."},{"id":"c66_3","gen":66,"name":"시우","src":"chart","father":"c65_18","main":true,"note":"66대 직계의 막내 — 65세 현 님의 아드님입니다."}]}</script>
+<script id="data" type="application/json">{"people":[{"id":"a1","gen":1,"name":"김알지","hanja":"金閼智","note":"대보공(大輔公) · 경주 김씨 시조. 탈해왕 9년(65년) 시림(계림)의 금궤에서 났다는 전설이 《삼국사기》에 전합니다.","src":"doc","tag":"시조"},{"id":"a2","gen":2,"name":"세한","hanja":"勢漢","note":"일명 성한(星漢) · 이찬. 문무왕비에 ‘성한왕’으로 전합니다.","src":"doc","father":"a1"},{"id":"a3","gen":3,"name":"아도","hanja":"阿道","note":"파진찬(波珍湌) · 갈문왕으로 추존.","src":"doc","father":"a2"},{"id":"a4","gen":4,"name":"수류","hanja":"首留","note":"일명 수류(壽留) · 각간.","src":"doc","father":"a3"},{"id":"a5","gen":5,"name":"욱보","hanja":"郁甫","note":"일명 욱부(郁部) · 각간.","src":"doc","father":"a4"},{"id":"a6","gen":6,"name":"구도","hanja":"仇道","note":"갈문왕 · 미추 이사금의 아버지.","src":"doc","father":"a5"},{"id":"a7","gen":7,"name":"말구","hanja":"末仇","note":"일명 말굴(末屈) · 미추 이사금의 아우 · 내물왕의 아버지.","src":"doc","father":"a6"},{"id":"a8","gen":8,"name":"내물왕","hanja":"奈勿王","note":"신라 제17대 왕 (356~402).","src":"doc","father":"a7"},{"id":"a9","gen":9,"name":"복호","hanja":"卜好","note":"갈문왕 · 눌지왕의 아버지.","src":"doc","father":"a8"},{"id":"a10","gen":10,"name":"습보","hanja":"習寶","note":"일명 사보(斯寶) · 갈문왕 · 지증왕의 아버지.","src":"doc","father":"a9"},{"id":"a11","gen":11,"name":"지증왕","hanja":"智證王","note":"휘 지대로(智大路) · 신라 제22대 왕 (500~514).","src":"doc","father":"a10"},{"id":"a12","gen":12,"name":"진종","hanja":"眞宗","note":"각간.","src":"doc","father":"a11"},{"id":"a13","gen":13,"name":"흠운","hanja":"欽運","note":"일길찬(일설 각간).","src":"doc","father":"a12"},{"id":"a14","gen":14,"name":"마차","hanja":"摩次","note":"일명 마질차(摩叱次) · 잡간.","src":"doc","father":"a13"},{"id":"a15","gen":15,"name":"법선","hanja":"法宣","note":"대아찬 · 현성왕으로 추존.","src":"doc","father":"a14"},{"id":"a16","gen":16,"name":"의관","hanja":"義寬","note":"이찬 · 신영왕으로 추존.","src":"doc","father":"a15"},{"id":"a17","gen":17,"name":"위문","hanja":"魏文","note":"일명 훈인(訓人) · 시중 · 흥평왕으로 추존.","src":"doc","father":"a16"},{"id":"a18","gen":18,"name":"효양","hanja":"孝讓","note":"각간 · 명덕왕으로 추존.","src":"doc","father":"a17"},{"id":"a19","gen":19,"name":"원성왕","hanja":"元聖王","note":"휘 경신(敬信) · 신라 제38대 왕 (785~798).","src":"doc","father":"a18"},{"id":"a20","gen":20,"name":"예영","hanja":"禮英","note":"각간 · 혜강왕으로 추존.","src":"doc","father":"a19"},{"id":"a21","gen":21,"name":"균정","hanja":"均貞","note":"시중 · 성덕왕으로 추존.","src":"doc","father":"a20"},{"id":"a22","gen":22,"name":"신무왕","hanja":"神武王","note":"휘 우징(祐徵) · 신라 제45대 왕 (839).","src":"doc","father":"a21"},{"id":"a23","gen":23,"name":"문성왕","hanja":"文聖王","note":"휘 경응(慶膺) · 신라 제46대 왕 (839~857).","src":"doc","father":"a22"},{"id":"a24","gen":24,"name":"안","hanja":"安","note":"이찬 · 상대등.","src":"doc","father":"a23"},{"id":"a25","gen":25,"name":"민공","hanja":"敏恭","note":"시중.","src":"doc","father":"a24"},{"id":"a26","gen":26,"name":"실홍","hanja":"實虹","note":"일명 인경(仁慶) · 각간 · 의흥왕(懿興王)으로 추존.","src":"doc","father":"a25"},{"id":"a27","gen":27,"name":"효종","hanja":"孝宗","note":"시중 · 신흥왕으로 추존.","src":"doc","father":"a26"},{"id":"a28","gen":28,"name":"경순왕","hanja":"敬順王","note":"휘 부(傅) · 신라 제56대 왕 (927~935). 935년 고려에 나라를 넘기고 경주를 식읍으로 받았습니다.","src":"doc","tag":"대보공 28세 · 경순왕 1세","father":"a27"},{"id":"a29","gen":29,"name":"영분공 김명종","hanja":"金鳴鍾","note":"경순왕의 셋째 아들(1814년 《신라경순왕전비》 기준) · 영분공파 파조. 일설에 둘째 아들이라 합니다.","src":"doc","tag":"영분공파 파조","father":"a28"},{"id":"a30","gen":30,"name":"임흥공","hanja":"林興公","note":"봉호(封號)로만 전하고 개인 이름은 확인되지 않습니다.","src":"doc","father":"a29"},{"id":"a31","gen":31,"name":"억종","hanja":"嶷宗","note":"파간(波干).","src":"doc","father":"a30"},{"id":"a32","gen":32,"name":"계옹","hanja":"季邕","note":"파간(波干).","src":"doc","father":"a31"},{"id":"a33","gen":33,"name":"아개공","hanja":"阿盖公","note":"봉호로만 전하고 개인 이름은 확인되지 않습니다.","src":"doc","father":"a32"},{"id":"a34","gen":34,"name":"예겸","hanja":"金禮謙","note":"삼한벽상공신 · 내사령(內史令).","src":"doc","father":"a33"},{"id":"a35","gen":35,"name":"주정","hanja":"金周鼎","note":"","src":"doc","father":"a34"},{"id":"a36","gen":36,"name":"의진","hanja":"金義珍","note":"평장사 · 시호 양신(良愼).","src":"doc","father":"a35"},{"id":"a37","gen":37,"name":"후덕","hanja":"金侯德","note":"전중내급사(殿中內給事) · 증 문하시중.","src":"doc","father":"a36"},{"id":"a38","gen":38,"name":"수지","hanja":"金壽之","note":"서도감판관(西都監判官).","src":"doc","father":"a37"},{"id":"a39","gen":39,"name":"영고","hanja":"金永固","note":"합문지후(閤門祗候).","src":"doc","father":"a38"},{"id":"a40","gen":40,"name":"인경","hanja":"金仁鏡","note":"초명 양경(良鏡) · 중서시랑평장사 · 시호 정숙(貞肅).","src":"doc","father":"a39"},{"id":"a41","gen":41,"name":"궤","hanja":"金軌","note":"초휘 연성(鍊成) · 상서좌복야.","src":"doc","father":"a40"},{"id":"a42","gen":42,"name":"영","hanja":"金瑩","note":"전객시령(典客寺令).","src":"doc","father":"a41"},{"id":"a43","gen":43,"name":"서인","hanja":"金瑞仁","note":"","src":"doc","father":"a42"},{"id":"a44","gen":44,"name":"충유","hanja":"金冲裕","note":"자 선경(善卿) · 호 두계(杜溪) · 예의판서. 1785년 《경주김씨족보》 계대의 끝이자 두계공파 파조입니다.","src":"doc","tag":"두계공파 파조","father":"a43"},{"id":"c45_1","gen":45,"name":"광우","src":"chart","father":"a44","main":true,"note":"두계공(44세)의 아들 · 두계공파 2세."},{"id":"c46_1","gen":46,"name":"세좌","src":"chart","father":"c45_1","main":true},{"id":"c47_1","gen":47,"name":"근","src":"chart","father":"c46_1"},{"id":"c47_2","gen":47,"name":"진","src":"chart","father":"c46_1"},{"id":"c47_3","gen":47,"name":"당","src":"chart","father":"c46_1","main":true},{"id":"c48_1","gen":48,"name":"수걸","src":"chart","father":"c47_3","main":true},{"id":"c49_1","gen":49,"name":"호양","src":"chart","father":"c48_1","main":true},{"id":"c50_1","gen":50,"name":"락윤","src":"chart","father":"c49_1","main":true},{"id":"c51_1","gen":51,"name":"영준","src":"chart","father":"c50_1","main":true},{"id":"c52_1","gen":52,"name":"만희","src":"chart","father":"c51_1","main":true},{"id":"c53_1","gen":53,"name":"언성","src":"chart","father":"c52_1"},{"id":"c53_2","gen":53,"name":"언경","src":"chart","father":"c52_1"},{"id":"c53_3","gen":53,"name":"언보","src":"chart","father":"c52_1","main":true},{"id":"c54_1","gen":54,"name":"근성","src":"chart","father":"c53_3","main":true},{"id":"c55_1","gen":55,"name":"진생","src":"chart","father":"c54_1","main":true},{"id":"c56_1","gen":56,"name":"석구","src":"chart","father":"c55_1"},{"id":"c56_2","gen":56,"name":"세구","src":"chart","father":"c55_1","main":true},{"id":"c57_1","gen":57,"name":"윤택","src":"chart","father":"c56_2"},{"id":"c57_2","gen":57,"name":"윤황","src":"chart","father":"c56_2","main":true},{"id":"c57_3","gen":57,"name":"윤옥","src":"chart","father":"c56_2"},{"id":"c57_4","gen":57,"name":"윤덕","src":"chart","father":"c56_2"},{"id":"c57_5","gen":57,"name":"윤호","src":"chart","father":"c56_2"},{"id":"c58_1","gen":58,"name":"이신","src":"chart","father":"c57_2","main":true},{"id":"c59_1","gen":59,"name":"철규","src":"chart","father":"c58_1"},{"id":"c59_2","gen":59,"name":"석규","src":"chart","father":"c58_1"},{"id":"c59_3","gen":59,"name":"벽규","src":"chart","father":"c58_1","main":true},{"id":"c60_1","gen":60,"name":"두열","src":"chart","father":"c59_2"},{"id":"c60_2","gen":60,"name":"두용","src":"chart","father":"c59_2"},{"id":"c60_3","gen":60,"name":"두전","src":"chart","father":"c59_3","main":true},{"id":"c61_1","gen":61,"name":"병권","src":"chart","father":"c60_1"},{"id":"c61_2","gen":61,"name":"병철","src":"chart","father":"c60_3","main":true},{"id":"c62_1","gen":62,"name":"득기","src":"chart","father":"c61_1","alt":"달용"},{"id":"c62_2","gen":62,"name":"화기","src":"chart","father":"c61_1","alt":"남두"},{"id":"c62_3","gen":62,"name":"영기","src":"chart","father":"c61_1","alt":"남식"},{"id":"c62_4","gen":62,"name":"남기","src":"chart","father":"c61_1","alt":"남수"},{"id":"c62_5","gen":62,"name":"춘기","src":"chart","father":"c61_1","alt":"접수"},{"id":"c62_6","gen":62,"name":"성기","src":"chart","father":"c61_1","main":true,"alt":"계자","note":"병철의 系子(계자). 생부는 병권(61세)이며, 원본에는 병권 아래 ‘성기(系出)’·병철 아래 ‘성기(系子)’ 두 칸으로 적혀 있습니다.","heirOf":"c61_2","crossNote":"병철의 系子로 출계"},{"id":"c63_1","gen":63,"name":"은식","src":"chart","father":"c62_1"},{"id":"c63_2","gen":63,"name":"희석","src":"chart","father":"c62_3","alt":"종화"},{"id":"c63_3","gen":63,"name":"채석","src":"chart","father":"c62_4","alt":"종철"},{"id":"c63_4","gen":63,"name":"홍석","src":"chart","father":"c62_5","alt":"종래"},{"id":"c63_5","gen":63,"name":"종율","src":"chart","father":"c62_5","alt":"형석"},{"id":"c63_6","gen":63,"name":"이석","src":"chart","father":"c62_5"},{"id":"c63_7","gen":63,"name":"일석","src":"chart","father":"c62_5"},{"id":"c63_8","gen":63,"name":"종식","src":"chart","father":"c62_5","alt":"종윤"},{"id":"c63_9","gen":63,"name":"근식","src":"chart","father":"c62_5","alt":"종근"},{"id":"c63_10","gen":63,"name":"길석","src":"chart","father":"c62_6","main":true,"alt":"종옥"},{"id":"c63_11","gen":63,"name":"종갑","src":"chart","father":"c62_6"},{"id":"c63_12","gen":63,"name":"종복","src":"chart","father":"c62_6"},{"id":"c63_13","gen":63,"name":"종진","src":"chart","father":"c62_6"},{"id":"c64_1","gen":64,"name":"재영","src":"chart","father":"c63_1"},{"id":"c64_2","gen":64,"name":"영찬","src":"chart","father":"c63_2"},{"id":"c64_3","gen":64,"name":"재현","src":"chart","father":"c63_3"},{"id":"c64_4","gen":64,"name":"길환","src":"chart","father":"c63_4"},{"id":"c64_5","gen":64,"name":"한주","src":"chart","father":"c63_4"},{"id":"c64_6","gen":64,"name":"한철","src":"chart","father":"c63_4"},{"id":"c64_7","gen":64,"name":"혜숙","src":"chart","father":"c63_6"},{"id":"c64_8","gen":64,"name":"준숙","src":"chart","father":"c63_6"},{"id":"c64_9","gen":64,"name":"성홍","src":"chart","father":"c63_6"},{"id":"c64_10","gen":64,"name":"준호","src":"chart","father":"c63_6","alt":"承子","note":"생부는 이석(63세). 원본에는 이석 아래 다섯 이름 가운데 하나로, 또 종율 아래 ‘준호(承子)’로 적혀 있습니다.","heirOf":"c63_5","crossNote":"종율의 承子로 출계"},{"id":"c64_11","gen":64,"name":"준홍","src":"chart","father":"c63_6"},{"id":"c64_12","gen":64,"name":"은욱","src":"chart","father":"c63_7","note":"원본에서 은욱·명숙 두 이름이 한 칸에 함께 적혀 있고, 그 아래에 민재·인애·초희·구민이 놓여 있습니다."},{"id":"c64_13","gen":64,"name":"명숙","src":"chart","father":"c63_7"},{"id":"c64_14","gen":64,"name":"상훈","src":"chart","father":"c63_7"},{"id":"c64_15","gen":64,"name":"재훈","src":"chart","father":"c63_7"},{"id":"c64_16","gen":64,"name":"경훈","src":"chart","father":"c63_7"},{"id":"c64_17","gen":64,"name":"명제","src":"chart","father":"c63_9"},{"id":"c64_18","gen":64,"name":"형채","src":"chart","father":"c63_10","main":true,"note":"세계도를 편찬한 김형채 님. 부인은 김재님이며, 아래에 65세 장남 훈·차남 현·딸 미애가 있습니다.","tag":"편찬 · 본인","aliases":["형재"],"spouse":"c64_26"},{"id":"c64_19","gen":64,"name":"윤창","src":"chart","father":"c63_10"},{"id":"c64_20","gen":64,"name":"석재","src":"chart","father":"c63_10"},{"id":"c64_21","gen":64,"name":"정민","src":"chart","father":"c63_10"},{"id":"c64_22","gen":64,"name":"영근","src":"chart","father":"c63_10"},{"id":"c64_23","gen":64,"name":"영일","src":"chart","father":"c63_10"},{"id":"c64_24","gen":64,"name":"명철","src":"chart","father":"c63_10"},{"id":"c64_25","gen":64,"name":"재호","src":"chart","father":"c63_10"},{"id":"c65_1","gen":65,"name":"빛나리","src":"chart","father":"c64_1"},{"id":"c65_2","gen":65,"name":"진현","src":"chart","father":"c64_2"},{"id":"c65_3","gen":65,"name":"태균","src":"chart","father":"c64_3"},{"id":"c65_4","gen":65,"name":"민재","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_5","gen":65,"name":"인애","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_6","gen":65,"name":"초희","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_7","gen":65,"name":"구민","src":"chart","father":"c64_12","note":"원본에서 은욱·명숙 한 칸 아래의 자녀로 적혀 있습니다."},{"id":"c65_8","gen":65,"name":"동찬","src":"chart","father":"c64_14"},{"id":"c65_9","gen":65,"name":"선희","src":"chart","father":"c64_14"},{"id":"c65_10","gen":65,"name":"보미","src":"chart","father":"c64_14"},{"id":"c65_11","gen":65,"name":"동준","src":"chart","father":"c64_15"},{"id":"c65_12","gen":65,"name":"동헌","src":"chart","father":"c64_15"},{"id":"c65_13","gen":65,"name":"은지","src":"chart","father":"c64_16"},{"id":"c65_14","gen":65,"name":"은영","src":"chart","father":"c64_16"},{"id":"c65_15","gen":65,"name":"소영","src":"chart","father":"c64_16"},{"id":"c65_16","gen":65,"name":"동휘","src":"chart","father":"c64_17"},{"id":"c65_17","gen":65,"name":"훈","src":"chart","father":"c64_18","main":true,"note":"김형채 님의 큰아들(장남, 65세 직계)이자 은우의 아버지, 지우·시우의 큰아버지입니다. 배우자 박민아.","tag":"장남","spouseName":"박민아"},{"id":"c65_18","gen":65,"name":"현","src":"chart","father":"c64_18","note":"김형채 님의 둘째 아들(차남)이자 지우·시우의 아버지입니다. 배우자 김정효.","tag":"차남","spouseName":"김정효"},{"id":"c66_1","gen":66,"name":"은우","src":"chart","father":"c65_17","note":"65세 훈 님의 외동딸 — 김형채 님의 손녀입니다."},{"id":"c66_2","gen":66,"name":"지우","src":"chart","father":"c65_18","note":"65세 현 님의 아드님 — 김형채 님의 손자, 시우의 형입니다."},{"id":"c66_3","gen":66,"name":"시우","src":"chart","father":"c65_18","main":true,"note":"65세 현 님의 아드님 — 김형채 님의 손자입니다. 66대 직계의 막내입니다.","tag":"66대 직계"},{"id":"c64_26","gen":64,"name":"김재님","src":"chart","note":"김형채 님의 부인 — 훈·현·미애의 어머니, 은우·지우·시우·민하은의 할머니입니다.","aliases":["부인","아내","어머니","할머니"],"mark":"♡","sex":"f","spouseOf":"c64_18","chips":["김형채 님의 부인"]},{"id":"c65_19","gen":65,"name":"미애","src":"chart","father":"c64_18","note":"김형채 님의 딸 — 민웅기의 아내이자 민하은의 어머니입니다.","aliases":["딸"],"mark":"♡","sex":"f","spouse":"c65_20"},{"id":"c65_20","gen":65,"name":"민웅기","src":"chart","note":"김형채 님의 사위 — 미애 님의 남편이자 민하은의 아버지입니다.","aliases":["사위"],"sex":"m","spouseOf":"c65_19","chips":["김형채 님의 사위"]},{"id":"c66_4","gen":66,"name":"민하은","src":"chart","father":"c65_20","note":"김형채 님의 외손녀 — 미애·민웅기의 딸입니다.","aliases":["외손녀"],"mother":"c65_19","mark":"♡","sex":"f"}]}</script>
 <script>
 (function(){
   "use strict";
@@ -1394,11 +1457,20 @@ html.vp-open, html.vp-open body{overflow:hidden}
   var byId = {};
   P.forEach(function(p){ byId[p.id] = p; });
 
+  /* 혈통 위로 오르는 부모 — 혼인으로 들어온 배우자(spouseOf)는 건너뛰고 모친 쪽으로 잇는다 */
+  function lineParent(p){
+    if (!p) return null;
+    if (p.heirOf) return p.heirOf;
+    var f = p.father ? byId[p.father] : null;
+    if (f && !f.spouseOf) return p.father;
+    if (p.mother) return p.mother;
+    return p.father || null;
+  }
   /* 자녀 목록: 계자(heirOf)가 있으면 양부 아래에 세운다 */
   var childOf = {}, crossOf = {};
   P.forEach(function(p){ childOf[p.id] = []; crossOf[p.id] = []; });
   P.forEach(function(p){
-    var lp = p.heirOf || p.father;
+    var lp = lineParent(p);
     if (lp && childOf[lp]) childOf[lp].push(p.id);
     if (p.heirOf && p.father && crossOf[p.father]) crossOf[p.father].push(p.id);
   });
@@ -1411,79 +1483,117 @@ html.vp-open, html.vp-open body{overflow:hidden}
     return s;
   }
   function genLine(p){
+    if (p.chips && p.chips.length) return p.chips.slice();   /* 혼인으로 가족이 된 분(부인·사위) */
     var g = p.gen, a = ['대보공 ' + g + '세'];
     if (g >= 28) a.push('경순왕 ' + (g - 27) + '세');
     if (g >= 44) a.push('두계공 ' + (g - 43) + '세');
     return a;
   }
+  function markHtml(p){
+    return (p && p.mark) ? '<span class="fem" aria-hidden="true">' + esc(p.mark) + '</span>' : '';
+  }
   function plink(id){
     var p = byId[id]; if (!p) return '';
-    var s = esc(p.name);
+    var s = markHtml(p) + esc(p.name);
     if (p.alt) s += ' <span class="pl-alt">(' + esc(p.alt) + ')</span>';
     return '<button type="button" class="plink" data-open="' + p.id + '">' + s + '</button>';
   }
 
   function lineage(id){
     var chain = [], cur = byId[id], guard = 0;
-    while (cur && guard++ < 200) { chain.push(cur.id); cur = byId[cur.heirOf || cur.father]; }
+    while (cur && guard++ < 200) { chain.push(cur.id); cur = byId[lineParent(cur)]; }
     return chain.reverse();
+  }
+  /* 이 인물이 «나의 직계» 틀 안 어느 카드로 이어지는지 (배우자는 배우자 카드로) */
+  function tlTargetFor(id){
+    if (!id) return null;
+    if (document.getElementById('tl-' + id)) return id;
+    var p = byId[id];
+    if (p && p.spouseOf && document.getElementById('tl-' + p.spouseOf)) return p.spouseOf;
+    return null;
   }
 
   function personCard(id, openPath){
     var p = byId[id];
-    var chips = genLine(p).map(function(t, i){ return '<span class="chip' + (i === genLine(p).length - 1 ? ' gold' : '') + '">' + t + '</span>'; }).join('');
+    var gl = genLine(p);
+    var chips = gl.map(function(t, i){ return '<span class="chip' + (i === gl.length - 1 ? ' gold' : '') + '">' + esc(t) + '</span>'; }).join('');
     var h = '';
     h += '<div class="pcard">';
-    h += '<div class="pcHead"><div class="pcDisc"><b>' + p.gen + '</b><span>세</span></div><div class="pcHeadTxt">';
-    h += '<h3 class="pcName">' + esc(p.name) + (p.alt ? ' <span class="alt">(' + esc(p.alt) + ')</span>' : '') + (p.hanja ? ' <span class="hanja">' + esc(p.hanja) + '</span>' : '') + '</h3>';
+    h += '<div class="pcHead"><div class="pcDisc">' + (p.spouseOf ? '<b aria-hidden="true">♡</b><span>가족</span>' : '<b>' + p.gen + '</b><span>세</span>') + '</div><div class="pcHeadTxt">';
+    h += '<h3 class="pcName">' + markHtml(p) + esc(p.name) + (p.alt ? ' <span class="alt">(' + esc(p.alt) + ')</span>' : '') + (p.hanja ? ' <span class="hanja">' + esc(p.hanja) + '</span>' : '') + '</h3>';
     h += '<div class="pcChips">' + chips + (p.tag ? '<span class="chip gold">' + esc(p.tag) + '</span>' : '') + '</div>';
     h += '</div></div>';
     if (p.note) h += '<p class="pcNote">' + esc(p.note) + '</p>';
 
     h += '<dl class="pcRel">';
-    /* 부친 */
-    h += '<dt>부친</dt><dd>';
-    if (p.father) { h += plink(p.father); if (p.heirOf) h += '<span class="none">(생부)</span>'; }
-    else h += '<span class="none">' + (p.gen === 1 ? '시조 — 위로 더 오르지 않습니다' : '기록 없음') + '</span>';
-    h += '</dd>';
-    if (p.heirOf) {
-      h += '<dt>양부</dt><dd>' + plink(p.heirOf) + '<span class="none">' + (p.alt === '承子' ? '의 承子(승자)' : '의 系子(계자)') + '</span></dd>';
-    }
-    /* 형제: 생부 기준 */
-    var sibs = P.filter(function(x){ return x.father === p.father && p.father && x.id !== p.id; });
-    h += '<dt>형제</dt><dd>' + (sibs.length ? sibs.map(function(x){ return plink(x.id); }).join('') : '<span class="none">외아들(기록 없음)</span>') + '</dd>';
-    /* 자녀 */
-    var kids = childOf[p.id] || [];
-    var cross = (crossOf[p.id] || []).filter(function(x){ return kids.indexOf(x) < 0; });
-    h += '<dt>자녀</dt><dd>';
-    if (kids.length || cross.length) {
-      h += kids.map(function(x){ return plink(x); }).join('');
-      cross.forEach(function(x){ var c = byId[x]; h += '<span class="none">· ' + esc(c.name) + '(' + esc(c.alt || '') + ') — ' + esc(c.crossNote || '다른 집에 출계') + '</span>'; });
+    if (p.spouseOf) {
+      /* 혼인으로 가족이 된 분 — 배우자와 그 자녀를 보여 드린다 */
+      h += '<dt>배우자</dt><dd>' + plink(p.spouseOf) + '</dd>';
+      var skids = childOf[p.spouseOf] || [];
+      h += '<dt>자녀</dt><dd>' + (skids.length ? skids.map(function(x){ return plink(x); }).join('') : '<span class="none">기록 없음</span>') + '</dd>';
     } else {
-      h += '<span class="none">' + (p.gen === 66 ? '66세 — 아직 자녀 기록이 없습니다' : (p.gen === 65 ? '65세 — 이 세계도에 자녀 기록이 없습니다' : '원본에 자녀 기록 없음(빈 칸)')) + '</span>';
+      /* 부친·모친 */
+      h += '<dt>부친</dt><dd>';
+      if (p.father) { h += plink(p.father); if (p.heirOf) h += '<span class="none">(생부)</span>'; }
+      else h += '<span class="none">' + (p.gen === 1 ? '시조 — 위로 더 오르지 않습니다' : '기록 없음') + '</span>';
+      h += '</dd>';
+      if (p.mother) {
+        h += '<dt>모친</dt><dd>' + plink(p.mother) + '</dd>';
+      }
+      if (p.heirOf) {
+        h += '<dt>양부</dt><dd>' + plink(p.heirOf) + '<span class="none">' + (p.alt === '承子' ? '의 承子(승자)' : '의 系子(계자)') + '</span></dd>';
+      }
+      /* 배우자 */
+      if (p.spouse) h += '<dt>배우자</dt><dd>' + plink(p.spouse) + '</dd>';
+      else if (p.spouseName) h += '<dt>배우자</dt><dd>' + esc(p.spouseName) + '</dd>';
+      /* 형제: 생부·생모 기준 */
+      var sibs = P.filter(function(x){ return x.id !== p.id && ((p.father && x.father === p.father) || (p.mother && x.mother === p.mother)); });
+      h += '<dt>형제</dt><dd>' + (sibs.length ? sibs.map(function(x){ return plink(x.id); }).join('') : '<span class="none">' + (p.gen >= 65 ? '형제 기록 없음' : '외아들(기록 없음)') + '</span>') + '</dd>';
+      /* 자녀 */
+      var kids = childOf[p.id] || [];
+      var cross = (crossOf[p.id] || []).filter(function(x){ return kids.indexOf(x) < 0; });
+      h += '<dt>자녀</dt><dd>';
+      if (kids.length || cross.length) {
+        h += kids.map(function(x){ return plink(x); }).join('');
+        cross.forEach(function(x){ var c = byId[x]; h += '<span class="none">· ' + esc(c.name) + '(' + esc(c.alt || '') + ') — ' + esc(c.crossNote || '다른 집에 출계') + '</span>'; });
+      } else {
+        h += '<span class="none">' + (p.gen === 66 ? '66세 — 아직 자녀 기록이 없습니다' : (p.gen === 65 ? '65세 — 이 세계도에 자녀 기록이 없습니다' : '원본에 자녀 기록 없음(빈 칸)')) + '</span>';
+      }
+      h += '</dd>';
     }
-    h += '</dd></dl>';
+    h += '</dl>';
 
-    var lin = lineage(id);
-    h += '<details class="pcPath" ' + (openPath ? 'open' : '') + '><summary><span>시조까지 직계 경로 · ' + lin.length + '대</span></summary><ol class="pathList">';
+    /* «나의 직계» 틀에서 보기 — 누르면 해당 부를 펼치고 그 카드로 스크롤 */
+    var tgt = tlTargetFor(id);
+    if (tgt) {
+      var jl = (tgt !== id && byId[tgt]) ? ('배우자 ' + esc(byId[tgt].name) + ' 카드 — 직계 틀에서 보기') : '나의 직계 틀에서 보기';
+      h += '<button type="button" class="pcJump" data-jump="' + tgt + '"><span>' + jl + '</span><span aria-hidden="true">→</span></button>';
+    }
+
+    var linBase = p.spouseOf || id;
+    var lin = lineage(linBase);
+    var linTitle = p.spouseOf ? ('배우자 ' + esc(byId[linBase].name) + ' 님의 시조까지 직계 경로 · ' + lin.length + '대') : ('시조까지 직계 경로 · ' + lin.length + '대');
+    h += '<details class="pcPath" ' + (openPath ? 'open' : '') + '><summary><span>' + linTitle + '</span></summary><ol class="pathList">';
     lin.forEach(function(x, i){
       var a = byId[x];
-      h += '<li class="' + (x === id ? 'self' : '') + '"><span class="pg">' + a.gen + '세</span><span class="pn">' + esc(a.name) + (a.alt ? ' <span class="ph">(' + esc(a.alt) + ')</span>' : (a.hanja ? ' <span class="ph">' + esc(a.hanja) + '</span>' : '')) + '</span></li>';
+      var inner = markHtml(a) + esc(a.name) + (a.alt ? ' <span class="ph">(' + esc(a.alt) + ')</span>' : (a.hanja ? ' <span class="ph">' + esc(a.hanja) + '</span>' : ''));
+      h += '<li class="' + (x === linBase ? 'self' : '') + '"><span class="pg">' + a.gen + '세</span><button type="button" class="pathJump" data-jump="' + x + '">' + inner + '</button></li>';
     });
     h += '</ol><p class="pathFoot">' + (byId[lin[lin.length - 1]].heirOf ? '계자(양자) 관계를 따라 이은 직계입니다.' : '부자(父子) 관계를 따라 시조까지 이은 직계입니다.') + '</p></details>';
     h += '</div>';
     return h;
   }
 
-  /* ---------- 탭 ---------- */
+  /* ---------- 탭 (종합 카테고리 카드 · 전체 보기) ---------- */
   var tabs = ['line', 'tree', 'search', 'about'];
-  var navBtns = Array.prototype.slice.call(document.querySelectorAll('.navBtn'));
+  var catTabs = Array.prototype.slice.call(document.querySelectorAll('.catCard[data-tab]'));
+  var catLine = document.getElementById('catLine');
   function paintTab(name){
     tabs.forEach(function(t){
       var sec = document.getElementById('tab-' + t);
       if (sec) sec.hidden = (t !== name);
     });
-    navBtns.forEach(function(b){ if (b.getAttribute('data-tab') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    catTabs.forEach(function(b){ if (b.getAttribute('data-tab') === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     paintAllView();
   }
   function focusSearchSoon(){
@@ -1504,7 +1614,8 @@ html.vp-open, html.vp-open body{overflow:hidden}
     showTab(name);
     if (!histPushState(0)) histSave();
   }
-  navBtns.forEach(function(b){ b.addEventListener('click', function(){ goTab(b.getAttribute('data-tab')); }); });
+  catTabs.forEach(function(b){ b.addEventListener('click', function(){ goTab(b.getAttribute('data-tab')); }); });
+  if (catLine) catLine.addEventListener('click', function(){ jumpToSection('lineSection'); });
 
   /* ---------- 글자 크기 ---------- */
   var fsStates = ['', 'lg', 'xl'];
@@ -1613,46 +1724,88 @@ html.vp-open, html.vp-open body{overflow:hidden}
     });
   }
 
-  /* ---------- 직계 타임라인 빠른 이동 (접힌 부는 펼쳐서 이동) ---------- */
-  document.querySelectorAll('[data-jump]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var el = document.getElementById('tl-' + b.getAttribute('data-jump'));
-      if (!el) return;
-      var part = el.closest('details.part');
-      if (part && !part.open) part.open = true;
-      /* 66세 시우는 바로 위 「가족 배열도」가 화면 위쪽에 먼저 오게 한다 */
-      var target = el;
-      var anchorId = el.getAttribute('data-anchor');
-      if (anchorId) { var anchorEl = document.getElementById(anchorId); if (anchorEl) target = anchorEl; }
-      var tabAt = curTab;
-      histSave();
-      /* 직계 안의 다른 자리로 빠졌다 — 상단 좌측에 '← 전체 보기'를 띄우고(머리 고정)
-         누르면 맨 위 기본 화면으로 돌아온다. */
-      if (tabAt === 'line') {
-        lineJumped = true;
-        lineJumpLabel = target.classList.contains('famCard') ? '가족 배열도' : '';
-        paintAllView();
+  /* ---------- 직계 틀 이동 — 접힌 부는 펼쳐서 그 카드로 스크롤 ----------
+     빠른 이동 칩 · 요약 띠 · 검색 결과의 「직계 틀에서 보기」 · 인물 시트의 경로 목록
+     모두 `[data-jump]` 하나로 처리한다(위임). */
+  function smoothTo(dest, mine){
+    setTimeout(function(){
+      if (histDepth === mine && curTab === 'line' && !curSheet && !curImgv && !curVid) {
+        try { window.scrollTo({ top: dest, behavior: 'smooth' }); }
+        catch (e) { window.scrollTo(0, dest); }
       }
-      /* 머리가 고정되면 그만큼을 빼고 스크롤 자리를 잡는다 */
-      var from = currentScroll();
-      var headH = (tabAt === 'line' && topHeader) ? topHeader.offsetHeight : 0;
-      var targetTop = target.getBoundingClientRect().top + currentScroll();
-      var margin = target.classList.contains('famCard') ? (headH + 10) : (headH ? headH + 2 : 64);
-      var dest = Math.max(0, Math.round(targetTop - margin));
-      if (Math.abs(dest - from) < 8) dest = from;
-      var pushed = histPushState(dest);
-      if (!pushed) histSave();
-      var mine = histDepth;
-      setTimeout(function(){
-        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv && !curVid) {
-          try { window.scrollTo({ top: dest, behavior: 'smooth' }); }
-          catch (e) { window.scrollTo(0, dest); }
-        }
-      }, 60);
-      setTimeout(function(){
-        if (histDepth === mine && curTab === tabAt && !curSheet && !curImgv && !curVid) histSave();
-      }, 1100);
-    });
+    }, 60);
+    setTimeout(function(){
+      if (histDepth === mine && curTab === 'line' && !curSheet && !curImgv && !curVid) histSave();
+    }, 1100);
+  }
+  function jumpToPerson(pid){
+    var el = document.getElementById('tl-' + pid);
+    if (!el) {
+      var pp = byId[pid];
+      if (pp && pp.spouseOf) el = document.getElementById('tl-' + pp.spouseOf);
+    }
+    if (!el) return;
+    /* 시트·확대·영상이 열려 있으면 먼저 닫고, 직전 화면을 현재 칸에 새긴다 (부는 아직 접힌 상태) */
+    if (curSheet) hideSheet(true);
+    if (curImgv) hideImgvDom();
+    if (curVid) hideVideoDom();
+    var tabAt = curTab;
+    histSave();
+    var part = el.closest('details.part');
+    if (part && !part.open) part.open = true;
+    /* 66세 시우는 바로 위 「가족 배열도」가 화면 위쪽에 먼저 오게 한다 */
+    var target = el;
+    var anchorId = el.getAttribute('data-anchor');
+    if (anchorId) { var anchorEl = document.getElementById(anchorId); if (anchorEl) target = anchorEl; }
+    if (tabAt !== 'line') {
+      curTab = 'line';
+      paintTab('line');
+      window.scrollTo(0, 0);
+    }
+    /* 직계 안의 다른 자리로 빠졌다 — 상단 좌측에 '← 전체 보기'를 띄우고(머리 고정)
+       누르면 맨 위 기본 화면으로 돌아온다. */
+    lineJumped = true;
+    lineJumpLabel = target.classList.contains('famCard') ? '가족 배열도' : '';
+    paintAllView();
+    /* 머리가 고정되면 그만큼을 빼고 스크롤 자리를 잡는다 */
+    var from = currentScroll();
+    var headH = topHeader ? topHeader.offsetHeight : 0;
+    var targetTop = target.getBoundingClientRect().top + currentScroll();
+    var margin = target.classList.contains('famCard') ? (headH + 10) : (headH ? headH + 2 : 64);
+    var dest = Math.max(0, Math.round(targetTop - margin));
+    if (tabAt === 'line' && Math.abs(dest - from) < 8) dest = from;
+    var pushed = histPushState(dest);
+    if (!pushed) histSave();
+    smoothTo(dest, histDepth);
+  }
+  function jumpToSection(secId){
+    var target = document.getElementById(secId);
+    if (!target) return;
+    var tabAt = curTab;
+    if (tabAt !== 'line') {
+      histSave();
+      curTab = 'line';
+      paintTab('line');
+      window.scrollTo(0, 0);
+    }
+    histSave();
+    lineJumped = true;
+    lineJumpLabel = '';
+    paintAllView();
+    var headH = topHeader ? topHeader.offsetHeight : 0;
+    var targetTop = target.getBoundingClientRect().top + currentScroll();
+    var dest = Math.max(0, Math.round(targetTop - headH - 2));
+    var from = currentScroll();
+    if (Math.abs(dest - from) < 8) dest = from;
+    var pushed = histPushState(dest);
+    if (!pushed) histSave();
+    smoothTo(dest, histDepth);
+  }
+  document.addEventListener('click', function(ev){
+    var b = (ev.target && ev.target.closest) ? ev.target.closest('[data-jump]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    jumpToPerson(b.getAttribute('data-jump'));
   });
 
   /* ---------- 세계도 트리 ---------- */
@@ -1674,7 +1827,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   });
   function expandMain(){
     tree.querySelectorAll('.titem').forEach(function(it){ setOpen(it, false); });
-    tree.querySelectorAll('.titem.isMain').forEach(function(it){ if (it.querySelector(':scope > .tchildren')) setOpen(it, true); });
+    tree.querySelectorAll('.titem.isMain, .titem.hasMain').forEach(function(it){ if (it.querySelector(':scope > .tchildren')) setOpen(it, true); });
   }
   function expandAll(){ tree.querySelectorAll('.titem').forEach(function(it){ if (it.querySelector(':scope > .tchildren')) setOpen(it, true); }); }
   function collapseAll(){ tree.querySelectorAll('.titem').forEach(function(it){ setOpen(it, false); }); }
@@ -1729,7 +1882,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   var resEl = document.getElementById('results');
   var cntEl = document.getElementById('resCount');
   var hintEl = document.getElementById('qHint');
-  function norm(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+  function norm(s){ return String(s || '').replace(/♡/g, '').replace(/\s+/g, '').toLowerCase(); }
   var INDEX = P.map(function(p){
     return { id: p.id, hay: norm([p.name, p.alt, p.hanja, p.name + '(' + (p.alt || '') + ')'].concat(p.aliases || []).join(' ')) };
   });
@@ -1822,24 +1975,32 @@ html.vp-open, html.vp-open body{overflow:hidden}
   var histStack = [];
   var histCur = null;
   var histApplying = false;
+  var partQuiet = false;
   var lineJumped = false;
   var lineJumpLabel = '';
   var topHeader = document.getElementById('topHeader');
   var topTxtEl = document.getElementById('topTxt');
   var subTitleEl = document.getElementById('subTitle');
   var allViewBtn = document.getElementById('allView');
-  var TAB_LABEL = { line: '나의 직계', tree: '세계도', search: '이름 검색', about: '안내와 출처' };
+  var TAB_LABEL = { line: '나의 직계', tree: '세계도', search: '이름 검색', about: '안내 · 출처' };
 
   function currentScroll(){ return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); }
+  function openPartIds(){
+    var a = [];
+    document.querySelectorAll('#tab-line details.part').forEach(function(d){ if (d.open) a.push(d.id); });
+    return a;
+  }
   function histSnap(depth){
     return { jokbo: 1, d: depth, tab: curTab, sheet: curSheet, imgv: curImgv,
              vid: curVid, vt: curVid ? curVidTitle : '',
-             q: qEl ? qEl.value : '', y: currentScroll(), lj: lineJumped ? 1 : 0 };
+             q: qEl ? qEl.value : '', y: currentScroll(), lj: lineJumped ? 1 : 0,
+             op: openPartIds() };
   }
   function histSame(a, b){
     return !!a && !!b && a.tab === b.tab && (a.sheet || null) === (b.sheet || null) &&
            !!a.imgv === !!b.imgv && (a.vid || null) === (b.vid || null) &&
-           (a.q || '') === (b.q || '') && !!a.lj === !!b.lj;
+           (a.q || '') === (b.q || '') && !!a.lj === !!b.lj &&
+           (a.op || []).join(',') === (b.op || []).join(',');
   }
   function histWrite(st){
     try { if (history.replaceState) history.replaceState(st, ''); } catch (e) {}
@@ -1918,7 +2079,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
     }
     return false;
   }
-  function histApply(st){
+  function histApply(st, rootBack){
     var tab = (st.tab && tabs.indexOf(st.tab) >= 0) ? st.tab : 'line';
     curTab = tab; paintTab(tab);
     var wantSheet = st.sheet || null;
@@ -1943,6 +2104,14 @@ html.vp-open, html.vp-open body{overflow:hidden}
     }
     lineJumped = !!st.lj;
     if (!lineJumped) lineJumpLabel = '';
+    /* 부(details) 펼침 상태 복원 — '← 전체 보기'로 돌아온 기본 칸(rootBack)은 모두 접는다 */
+    var opList = rootBack ? [] : (st.op || []);
+    partQuiet = true;
+    document.querySelectorAll('#tab-line details.part').forEach(function(d){
+      var want = opList.indexOf(d.id) >= 0;
+      if (d.open !== want) d.open = want;
+    });
+    setTimeout(function(){ partQuiet = false; }, 0);
     document.body.style.overflow = (curSheet || curImgv || curVid) ? 'hidden' : '';
     var y = (typeof st.y === 'number' && st.y >= 0) ? st.y : 0;
     window.scrollTo(0, y);
@@ -1956,6 +2125,9 @@ html.vp-open, html.vp-open body{overflow:hidden}
     if (curVid) hideVideoDom();
     if (qEl) qEl.value = '';
     doSearch();
+    partQuiet = true;
+    document.querySelectorAll('#tab-line details.part').forEach(function(d){ if (d.open) d.open = false; });
+    setTimeout(function(){ partQuiet = false; }, 0);
     curTab = 'line'; lineJumped = false; lineJumpLabel = '';
     paintTab('line');
     document.body.style.overflow = '';
@@ -1983,13 +2155,14 @@ html.vp-open, html.vp-open body{overflow:hidden}
   }
   window.addEventListener('popstate', function(ev){
     var st = ev && ev.state;
+    var rootBack = histRootGoing;
     histBacking = false; histRootGoing = false;
     histApplying = true;
     try {
       if (st && st.jokbo === 1) {
         histDepth = (typeof st.d === 'number' && st.d >= 0) ? st.d : 0;
         histRemember(st);
-        histApply(st);
+        histApply(st, rootBack);
       } else {
         /* 우리 칸이 아닌 빈 상태로 돌아오면 창을 빠져나가지 않고 기본 화면으로 복원한다 */
         histDepth = 0; histStack = [];
@@ -2000,7 +2173,15 @@ html.vp-open, html.vp-open body{overflow:hidden}
     } finally {
       histApplying = false;
     }
+    if (rootBack) histSave();   /* 기본 칸은 부를 모두 접은 상태(op:[])로 정리 */
     paintAllView();
+  });
+  /* 부(details)를 직접 펼치고 접어도 지금 히스토리 칸의 op가 따라가게 한다 */
+  document.querySelectorAll('#tab-line details.part').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (partQuiet || histApplying) return;
+      histSave();
+    });
   });
   if (allViewBtn) allViewBtn.addEventListener('click', histRootBack);
 
@@ -2112,7 +2293,13 @@ html.vp-open, html.vp-open body{overflow:hidden}
     if (/^https?:$/.test(location.protocol)) {
       var ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = './manifest.json'; document.head.appendChild(ml);
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+        window.addEventListener('load', function(){
+          /* GitHub Pages·브라우저 캐시가 sw.js를 오래 쥐지 않도록 updateViaCache:none으로 등록하고,
+             등록 직후 한 번 더 업데이트를 확인한다. */
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function(reg){ try { if (reg && reg.update) reg.update().catch(function(){}); } catch (e) {} })
+            .catch(function(){});
+        });
       }
     }
   } catch (e) {}
