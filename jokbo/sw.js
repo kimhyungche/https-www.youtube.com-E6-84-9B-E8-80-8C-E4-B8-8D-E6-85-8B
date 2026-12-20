@@ -1,6 +1,6 @@
 /* 경주 김씨 두계공파 선원세계도 — Network-first 서비스 워커.
    인터넷이 되면 새로 받아 보여 주고, 끊겼을 때만 캐시를 쓴다. */
-const CACHE = "jokbo-v16";
+const CACHE = "jokbo-v17";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
