@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1c5644">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1613">
 <title>강진투어</title>
 <meta name="description" content="전남 강진 11개 읍·면 전체 안내. 관광지 113곳 · 음식점 491곳 · 카페 95곳 · 숙박 216곳 · 관공서 79곳 · 제과·시장 40곳 · 병원·약국 50곳 · 교통·주유 83곳 · 금융·마트 47곳, 모두 1214곳과 마을 293곳을 골라 주소·운영시간·전화와 네이버 지도·카카오맵·로드뷰·홈페이지로 바로 넘어갑니다.">
 <meta name="application-name" content="강진투어">
@@ -46,34 +47,33 @@
   --fin:#5A6B24;
   --shadow:0 1px 2px rgba(18,78,66,.06), 0 10px 26px -14px rgba(18,78,66,.28);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --ground:#0F1613;
-    --ground2:#121C18;
-    --card:#18221D;
-    --fill:rgba(255,255,255,.07);
-    --ink:#F2EEE2;
-    --muted:#BEC8BE;
-    --faint:#8D988F;
-    --line:rgba(255,255,255,.13);
-    --celadon:#8FD6BC;
-    --celadon-deep:#123F36;
-    --celadon-dark:#0B2A24;
-    --on-celadon:#F7F1E3;
-    --gold:#E8CE92;
-    --gold-line:rgba(232,206,146,.35);
-    --att:#8FD6BC;
-    --food:#E9A472;
-    --cafe:#E8CE92;
-    --stay:#A8C2E6;
-    --gov:#AAB7E0;
-    --mkt:#E8B98A;
-    --med:#F0A0A0;
-    --trn:#9ACFE6;
-    --fin:#C6D98A;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 28px -16px rgba(0,0,0,.7);
-  }
+:root{
+  --ground:#0F1613;
+  --ground2:#121C18;
+  --card:#18221D;
+  --fill:rgba(255,255,255,.07);
+  --ink:#F2EEE2;
+  --muted:#BEC8BE;
+  --faint:#8D988F;
+  --line:rgba(255,255,255,.13);
+  --celadon:#8FD6BC;
+  --celadon-deep:#123F36;
+  --celadon-dark:#0B2A24;
+  --on-celadon:#F7F1E3;
+  --gold:#E8CE92;
+  --gold-line:rgba(232,206,146,.35);
+  --att:#8FD6BC;
+  --food:#E9A472;
+  --cafe:#E8CE92;
+  --stay:#A8C2E6;
+  --gov:#AAB7E0;
+  --mkt:#E8B98A;
+  --med:#F0A0A0;
+  --trn:#9ACFE6;
+  --fin:#C6D98A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 12px 28px -16px rgba(0,0,0,.7);
 }
+
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html,body{margin:0;padding:0}
@@ -176,10 +176,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .micBtn.listening .micIc{display:none}
 .micBtn.listening .micTxt{display:inline}
 .barSearch .micBtn{background:rgba(29,106,88,.10);color:var(--celadon)}
-@media (prefers-color-scheme: dark){
-  .barSearch .micBtn{background:rgba(143,214,188,.14);color:#8FD6BC}
-  .barSearch .micBtn.listening{background:#2B7A62;color:#FFFDF5}
-}
+.barSearch .micBtn{background:rgba(143,214,188,.14);color:#8FD6BC}
+.barSearch .micBtn.listening{background:#2B7A62;color:#FFFDF5}
+
 @keyframes micPulse{
   0%,100%{box-shadow:0 0 0 0 rgba(29,106,88,.55)}
   50%{box-shadow:0 0 0 8px rgba(29,106,88,0)}
@@ -199,9 +198,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-color:rgba(168,122,34,.4);
   color:var(--ink);
 }
-@media (prefers-color-scheme: dark){
-  #list .micNote{background:rgba(232,206,146,.14);border-color:rgba(232,206,146,.4);color:#F4E7C6}
-}
+#list .micNote{background:rgba(232,206,146,.14);border-color:rgba(232,206,146,.4);color:#F4E7C6}
+
 .heroTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .heroTop .heroTopText{min-width:0}
 /* 강진군 심볼(청자 항아리·물결·대지)을 금빛·상아빛·에메랄드빛으로 다시 그린 배지 */
@@ -303,9 +301,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .cat.med .ic.emoji{box-shadow:inset 0 0 0 1px rgba(166,60,60,.28),0 4px 10px -5px rgba(14,63,53,.35)}
 .cat.trn .ic.emoji{box-shadow:inset 0 0 0 1px rgba(43,110,133,.28),0 4px 10px -5px rgba(14,63,53,.35)}
 .cat.fin .ic.emoji{box-shadow:inset 0 0 0 1px rgba(90,107,36,.28),0 4px 10px -5px rgba(14,63,53,.35)}
-@media (prefers-color-scheme: dark){
-  .cat .ic{box-shadow:0 4px 10px -5px rgba(0,0,0,.6), 0 0 0 1px rgba(232,206,146,.18)}
-}
+.cat .ic{box-shadow:0 4px 10px -5px rgba(0,0,0,.6), 0 0 0 1px rgba(232,206,146,.18)}
+
 
 /* ───────── 11개 읍·면 ───────── */
 .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -411,11 +408,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .vilDesc.full{display:block}
 .vilMore{display:block;margin:1px 0 0 -3px;padding:5px 4px;min-height:36px;font-size:12.5px;font-weight:700;color:var(--celadon);letter-spacing:.01em}
 .vilMore:active{opacity:.6}
-@media (prefers-color-scheme: dark){
-  .vilBtn.n{background:rgba(3,199,90,.18);color:#8FE6B4}
-  .vilBtn.k{background:rgba(254,229,0,.2);color:#F2E27A}
-  .vilBtn.r{background:rgba(29,106,88,.28);color:#9FD8C8}
-}
+.vilBtn.n{background:rgba(3,199,90,.18);color:#8FE6B4}
+.vilBtn.k{background:rgba(254,229,0,.2);color:#F2E27A}
+.vilBtn.r{background:rgba(29,106,88,.28);color:#9FD8C8}
+
 
 /* ───────── 유튜브 ───────── */
 .vidList{display:grid;gap:9px}
@@ -497,9 +493,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .chip[aria-pressed="true"]{
   background:var(--celadon-deep);border-color:var(--celadon-deep);color:#FFFDF5;font-weight:600;
 }
-@media (prefers-color-scheme: dark){
-  .chip[aria-pressed="true"]{background:#2B7A62;border-color:#2B7A62;color:#FFFDF5}
-}
+.chip[aria-pressed="true"]{background:#2B7A62;border-color:#2B7A62;color:#FFFDF5}
+
 .resHead{
   display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   margin:20px 0 10px;padding-bottom:7px;
@@ -532,15 +527,14 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .tag.trn{color:var(--trn);background:rgba(43,110,133,.12)}
 .tag.fin{color:var(--fin);background:rgba(90,107,36,.13)}
 .tag.addr{color:#7A5A17;background:rgba(168,122,34,.14)}
-@media (prefers-color-scheme: dark){
-  .tag.addr{background:rgba(232,206,146,.16);color:#E8CE92}
-  .tag.cafe{background:rgba(232,206,146,.16)}
-  .tag.gov{background:rgba(170,183,224,.16)}
-  .tag.mkt{background:rgba(232,185,138,.16)}
-  .tag.med{background:rgba(240,160,160,.16)}
-  .tag.trn{background:rgba(154,207,230,.16)}
-  .tag.fin{background:rgba(198,217,138,.16)}
-}
+.tag.addr{background:rgba(232,206,146,.16);color:#E8CE92}
+.tag.cafe{background:rgba(232,206,146,.16)}
+.tag.gov{background:rgba(170,183,224,.16)}
+.tag.mkt{background:rgba(232,185,138,.16)}
+.tag.med{background:rgba(240,160,160,.16)}
+.tag.trn{background:rgba(154,207,230,.16)}
+.tag.fin{background:rgba(198,217,138,.16)}
+
 /* ───────── 입력한 주소 길찾기 카드 ───────── */
 .addrCard{border-color:rgba(168,122,34,.5)}
 .addrCard .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -567,12 +561,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .btn.tel{background:rgba(29,106,88,.1);color:var(--celadon)}
 .btn.web{background:rgba(59,91,128,.1);color:var(--stay)}
 .btn.fav[aria-pressed="true"]{background:var(--celadon-deep);color:#FFFDF5}
-@media (prefers-color-scheme: dark){
-  .btn.mapN{background:rgba(3,199,90,.18);color:#8FE6B4}
-  .btn.mapK{background:rgba(254,229,0,.2);color:#F2E27A}
-  .btn.road{background:rgba(232,206,146,.16);color:#E8CE92}
-  .btn.fav[aria-pressed="true"]{background:#2B7A62;color:#FFFDF5}
-}
+.btn.mapN{background:rgba(3,199,90,.18);color:#8FE6B4}
+.btn.mapK{background:rgba(254,229,0,.2);color:#F2E27A}
+.btn.road{background:rgba(232,206,146,.16);color:#E8CE92}
+.btn.fav[aria-pressed="true"]{background:#2B7A62;color:#FFFDF5}
+
 .empty{
   margin:26px 0;padding:26px 18px;
   border-radius:18px;border:1px dashed var(--line);
@@ -738,9 +731,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   font-size:14.5px;font-weight:700;
 }
 .vidOpen:active{transform:scale(.98)}
-@media (prefers-color-scheme: dark){
-  .vidOpen{background:rgba(143,214,188,.14);color:#8FD6BC}
-}
+.vidOpen{background:rgba(143,214,188,.14);color:#8FD6BC}
+
 
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;line-height:1.8}
 footer b{color:var(--muted)}
