@@ -605,6 +605,50 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .vplayerOpen:active{transform:translateY(1px)}
 .vplayerClose{color:#0E2A24}
 
+/* 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23). 갈래 칩 + 2열 썸네일 카드.
+   썸네일은 유튜브 i.ytimg.com(hqdefault, lazy)을 쓰고, 못 불러오면(피클 미니앱은 바깥
+   인터넷을 막는다) 깔끔한 다크·금빛 폴백(.fvThumb.err)을 보여 준다. */
+.famVids{position:relative;margin:20px 0 2px;padding:16px 14px 12px;border-radius:18px;border:1px solid var(--gold-line);
+  background:radial-gradient(120% 80% at 50% 0%, rgba(227,194,126,.10) 0%, rgba(227,194,126,0) 55%),linear-gradient(180deg,var(--card) 0%,#1A1610 100%);
+  box-shadow:var(--shadow)}
+.fvHead{margin:0 2px 10px}
+.fvTitle{font-size:1.18rem;line-height:1.3;color:#F4E0AC;letter-spacing:-.01em}
+.fvSub{margin:5px 0 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.fvSub .fvSub2{display:block;margin-top:1px;color:var(--faint);font-size:.78rem}
+.fvSub .fvSub2 b{color:var(--gold);font-weight:700}
+.fvChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fvChip{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap}
+.fvChip b{font-size:.72rem;font-weight:700;color:var(--gold)}
+.fvChip:active{background:var(--bg2)}
+.fvChip[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-tint);color:#F7E3AE}
+.fvChip[aria-pressed="true"] b{color:#F7E3AE}
+.fvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:620px){.fvGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fvCard{display:flex;flex-direction:column;min-width:0;padding:6px 6px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.fvCard:active{background:var(--bg2);transform:translateY(1px)}
+.fvThumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:1px solid rgba(214,180,108,.35);background:linear-gradient(150deg,#123C33 0%,#1B1610 74%)}
+.fvImg{display:block;width:100%;height:100%;object-fit:cover}
+.fvFb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(120% 100% at 50% 0%, rgba(214,180,108,.22) 0%, rgba(214,180,108,0) 62%),linear-gradient(160deg,#123C33 0%,#1A1510 100%);
+  color:#F4E0AC;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",serif;font-size:.76rem;font-weight:700;letter-spacing:.04em;line-height:1.25}
+.fvFb i{font-style:normal;font-size:1.1rem;line-height:1}
+.fvThumb.err{border-color:var(--gold-line)}
+.fvThumb.err .fvImg{display:none}
+.fvThumb.err .fvFb{display:flex}
+.fvPlay{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:rgba(10,7,3,.72);border:1px solid rgba(232,206,146,.5);color:#F6E7C2;font-size:.62rem;line-height:1;padding-left:1px}
+.fvTxt{display:flex;flex-direction:column;gap:1px;min-width:0;padding:6px 3px 0}
+.fvT{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.86rem;font-weight:700;line-height:1.38;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.fvM{font-size:.68rem;font-weight:600;color:var(--gold);line-height:1.3;letter-spacing:.02em}
+.fvNote{margin:10px 2px 0;font-size:.74rem;line-height:1.5;color:var(--faint)}
+html[data-fs="lg"] .fvT{font-size:.8rem}
+html[data-fs="xl"] .fvT{font-size:.74rem}
+html[data-fs="xl"] .fvChip{font-size:.76rem;padding:0 10px}
+@media (max-width:380px){
+  .famVids{padding:14px 10px 10px}
+  .fvGrid{gap:8px}
+  .fvT{font-size:.8rem}
+}
+
 </style>
 </head>
 <body>
@@ -706,6 +750,132 @@ html.vp-open, html.vp-open body{overflow:hidden}
         </button>
       </div>
     </nav>
+    <!-- 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23) -->
+    <section class="famVids" id="famVids" aria-labelledby="famVidsTitle">
+  <div class="fvHead">
+    <h2 class="fvTitle" id="famVidsTitle">🎬 가족 이야기 영상</h2>
+    <p class="fvSub">어머니의 일생을 논픽션으로 쓴 소설 「엄니」 시리즈와 어머님 헌정 영상입니다.<span class="fvSub2">뿌리찾기 · 가족 · 부부 · 자매 · 고향 이야기 <b>27</b>편</span></p>
+  </div>
+  <div class="fvChips" id="fvChips" role="group" aria-label="가족 영상 갈래 고르기">
+    <button type="button" class="fvChip" data-fv="all" aria-pressed="true">전체 <b>27</b></button>
+    <button type="button" class="fvChip" data-fv="mom" aria-pressed="false">엄니·어머님 <b>7</b></button>
+    <button type="button" class="fvChip" data-fv="root" aria-pressed="false">뿌리찾기 <b>2</b></button>
+    <button type="button" class="fvChip" data-fv="fam" aria-pressed="false">가족·부부 <b>7</b></button>
+    <button type="button" class="fvChip" data-fv="sis" aria-pressed="false">자매 <b>5</b></button>
+    <button type="button" class="fvChip" data-fv="home" aria-pressed="false">고향 <b>6</b></button>
+  </div>
+  <div class="fvGrid" id="fvGrid">
+    <a class="fvCard" data-fv="mom" data-vid="dZcHk3TMa7s" data-vtitle="소설 '엄니' 풀버전" href="https://youtu.be/dZcHk3TMa7s" target="_blank" rel="noopener" aria-label="소설 '엄니' 풀버전 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/dZcHk3TMa7s/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">소설 '엄니' 풀버전</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="-qihU8bpx7s" data-vtitle="읽어주는소설/엄니1" href="https://youtu.be/-qihU8bpx7s" target="_blank" rel="noopener" aria-label="읽어주는소설/엄니1 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/-qihU8bpx7s/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">읽어주는소설/엄니1</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="K2XtIWtfkRo" data-vtitle="읽어주는소설/엄니2" href="https://youtu.be/K2XtIWtfkRo" target="_blank" rel="noopener" aria-label="읽어주는소설/엄니2 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/K2XtIWtfkRo/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">읽어주는소설/엄니2</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="0DPTJUkcIpQ" data-vtitle="읽어주는소설/엄니3" href="https://youtu.be/0DPTJUkcIpQ" target="_blank" rel="noopener" aria-label="읽어주는소설/엄니3 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/0DPTJUkcIpQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">읽어주는소설/엄니3</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="FVhOe8IWiyE" data-vtitle="엄니, 우리들의 이름1" href="https://youtu.be/FVhOe8IWiyE" target="_blank" rel="noopener" aria-label="엄니, 우리들의 이름1 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/FVhOe8IWiyE/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">엄니, 우리들의 이름1</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="wXwTs1vHCbA" data-vtitle="엄니, 우리들의 이름2" href="https://youtu.be/wXwTs1vHCbA" target="_blank" rel="noopener" aria-label="엄니, 우리들의 이름2 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/wXwTs1vHCbA/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">엄니, 우리들의 이름2</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="mom" data-vid="cctZMtB9gBY" data-vtitle="그리운 우리 어머님" href="https://youtu.be/cctZMtB9gBY" target="_blank" rel="noopener" aria-label="그리운 우리 어머님 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/cctZMtB9gBY/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">그리운 우리 어머님</span><span class="fvM">엄니·어머님</span></span>
+    </a>
+    <a class="fvCard" data-fv="root" data-vid="2m6W_XimVyQ" data-vtitle="뿌리찾기 (2021)" href="https://youtu.be/2m6W_XimVyQ" target="_blank" rel="noopener" aria-label="뿌리찾기 (2021) — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/2m6W_XimVyQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">뿌리찾기 (2021)</span><span class="fvM">뿌리찾기</span></span>
+    </a>
+    <a class="fvCard" data-fv="root" data-vid="fGc7AL8rVOs" data-vtitle="뿌리찾기 (2025 · 일부공개)" href="https://youtu.be/fGc7AL8rVOs" target="_blank" rel="noopener" aria-label="뿌리찾기 (2025 · 일부공개) — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/fGc7AL8rVOs/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">뿌리찾기 (2025 · 일부공개)</span><span class="fvM">뿌리찾기 · 일부공개</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="Oh8L__LRaBo" data-vtitle="피아노 - 가족" href="https://youtu.be/Oh8L__LRaBo" target="_blank" rel="noopener" aria-label="피아노 - 가족 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/Oh8L__LRaBo/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">피아노 - 가족</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="6qrN9Vz6Hf4" data-vtitle="설맞이 가족여행" href="https://youtu.be/6qrN9Vz6Hf4" target="_blank" rel="noopener" aria-label="설맞이 가족여행 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/6qrN9Vz6Hf4/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">설맞이 가족여행</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="bmI_1Pw3_eU" data-vtitle="은우 돌" href="https://youtu.be/bmI_1Pw3_eU" target="_blank" rel="noopener" aria-label="은우 돌 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/bmI_1Pw3_eU/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">은우 돌</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="Qrx02XmWd1U" data-vtitle="부부" href="https://youtu.be/Qrx02XmWd1U" target="_blank" rel="noopener" aria-label="부부 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/Qrx02XmWd1U/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">부부</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="daGk4sSTcgk" data-vtitle="부부(ST)" href="https://youtu.be/daGk4sSTcgk" target="_blank" rel="noopener" aria-label="부부(ST) — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/daGk4sSTcgk/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">부부(ST)</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="_YHeWUC_mfg" data-vtitle="어느 60대 노부부 (김광석 노래)" href="https://youtu.be/_YHeWUC_mfg" target="_blank" rel="noopener" aria-label="어느 60대 노부부 (김광석 노래) — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/_YHeWUC_mfg/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">어느 60대 노부부 (김광석 노래)</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="fam" data-vid="xpADH8ckpXg" data-vtitle="어느 60대 노부부 이야기" href="https://youtu.be/xpADH8ckpXg" target="_blank" rel="noopener" aria-label="어느 60대 노부부 이야기 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/xpADH8ckpXg/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">어느 60대 노부부 이야기</span><span class="fvM">가족·부부</span></span>
+    </a>
+    <a class="fvCard" data-fv="sis" data-vid="i2ldo9djOyk" data-vtitle="2022 자매의 추억" href="https://youtu.be/i2ldo9djOyk" target="_blank" rel="noopener" aria-label="2022 자매의 추억 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/i2ldo9djOyk/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">2022 자매의 추억</span><span class="fvM">자매</span></span>
+    </a>
+    <a class="fvCard" data-fv="sis" data-vid="77E8riC9-Qs" data-vtitle="2023자매여행" href="https://youtu.be/77E8riC9-Qs" target="_blank" rel="noopener" aria-label="2023자매여행 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/77E8riC9-Qs/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">2023자매여행</span><span class="fvM">자매</span></span>
+    </a>
+    <a class="fvCard" data-fv="sis" data-vid="8V4EO2mQKpQ" data-vtitle="자매 1" href="https://youtu.be/8V4EO2mQKpQ" target="_blank" rel="noopener" aria-label="자매 1 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/8V4EO2mQKpQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">자매 1</span><span class="fvM">자매</span></span>
+    </a>
+    <a class="fvCard" data-fv="sis" data-vid="7dmbGmIr3k8" data-vtitle="자매 2" href="https://youtu.be/7dmbGmIr3k8" target="_blank" rel="noopener" aria-label="자매 2 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/7dmbGmIr3k8/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">자매 2</span><span class="fvM">자매</span></span>
+    </a>
+    <a class="fvCard" data-fv="sis" data-vid="yTP9KLXG9Jc" data-vtitle="'26자매의 추억여행" href="https://youtu.be/yTP9KLXG9Jc" target="_blank" rel="noopener" aria-label="'26자매의 추억여행 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/yTP9KLXG9Jc/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">'26자매의 추억여행</span><span class="fvM">자매</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="LA0G8bk24nA" data-vtitle="내고향 감나무골" href="https://youtu.be/LA0G8bk24nA" target="_blank" rel="noopener" aria-label="내고향 감나무골 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/LA0G8bk24nA/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">내고향 감나무골</span><span class="fvM">고향</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="dvQTS6Mjy48" data-vtitle="내 고향 감나무골" href="https://youtu.be/dvQTS6Mjy48" target="_blank" rel="noopener" aria-label="내 고향 감나무골 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/dvQTS6Mjy48/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">내 고향 감나무골</span><span class="fvM">고향</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="LGPuLKkGfSs" data-vtitle="고향의 푸른잔디 (Green Green Grass Of Home)" href="https://youtu.be/LGPuLKkGfSs" target="_blank" rel="noopener" aria-label="고향의 푸른잔디 (Green Green Grass Of Home) — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/LGPuLKkGfSs/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">고향의 푸른잔디 (Green Green Grass Of Home)</span><span class="fvM">고향</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="miBq3TmKAfY" data-vtitle="고향의 푸른잔디 — Elvis Presley" href="https://youtu.be/miBq3TmKAfY" target="_blank" rel="noopener" aria-label="고향의 푸른잔디 — Elvis Presley — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/miBq3TmKAfY/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">고향의 푸른잔디 — Elvis Presley</span><span class="fvM">고향</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="POj9UPbU3wQ" data-vtitle="고향 골목을 걸으며" href="https://youtu.be/POj9UPbU3wQ" target="_blank" rel="noopener" aria-label="고향 골목을 걸으며 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/POj9UPbU3wQ/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">고향 골목을 걸으며</span><span class="fvM">고향</span></span>
+    </a>
+    <a class="fvCard" data-fv="home" data-vid="TjA12REo4ao" data-vtitle="고향의 빈집" href="https://youtu.be/TjA12REo4ao" target="_blank" rel="noopener" aria-label="고향의 빈집 — 영상 보기">
+      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/TjA12REo4ao/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvTxt"><span class="fvT">고향의 빈집</span><span class="fvM">고향</span></span>
+    </a>
+  </div>
+  <p class="fvNote" id="fvNote">영상을 누르면 앱 안에서 바로 재생됩니다 · 뒤로가기로 돌아옵니다</p>
+</section>
     <footer class="homeFoot">
       <span class="footCredit">기획·편찬 · 김형채 (2026)</span>
     </footer>
@@ -2696,6 +2866,8 @@ html.vp-open, html.vp-open body{overflow:hidden}
   }
   function vlinkTitle(a){
     var t = '';
+    var dt = a ? (a.getAttribute('data-vtitle') || '') : '';
+    if (dt) return dt;
     if (a) { for (var n = a.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3) t += n.nodeValue; } }
     t = t.replace(/\s+/g, ' ').trim().replace(/^▶\s*/, '');
     if (!t && a) t = String(a.textContent || '').replace(/\s+/g, ' ').trim();
@@ -2753,7 +2925,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   if (vp.box) {
     document.addEventListener('click', function(ev){
       if (!vidAllowed()) return;
-      var a = (ev.target && ev.target.closest) ? ev.target.closest('a.vlink') : null;
+      var a = (ev.target && ev.target.closest) ? ev.target.closest('a.vlink, a.fvCard') : null;
       if (!a) return;
       var vid = ytIdFromHref(a.getAttribute('href') || '');
       if (!vid) return;
@@ -2767,6 +2939,36 @@ html.vp-open, html.vp-open body{overflow:hidden}
       if ((ev.key === 'Escape' || ev.key === 'Esc') && curVid) { ev.preventDefault(); closeVideo(); }
     });
   }
+
+  /* ---------- 🎬 가족 이야기 영상 — 갈래 칩으로 거르기 · 썸네일 폴백 (v23) ---------- */
+  (function(){
+    var box = document.getElementById('famVids');
+    if (!box) return;
+    var chips = Array.prototype.slice.call(box.querySelectorAll('.fvChip'));
+    var cards = Array.prototype.slice.call(box.querySelectorAll('.fvCard'));
+    var now = 'all';
+    function paint(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-fv') === now ? 'true' : 'false'); });
+      cards.forEach(function(a){ a.hidden = !(now === 'all' || a.getAttribute('data-fv') === now); });
+    }
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){
+        var k = c.getAttribute('data-fv'); if (!k || k === now) return;
+        now = k; paint();
+      });
+    });
+    paint();
+    /* 유튜브 썸네일(i.ytimg.com)을 못 불러오면(피클 미니앱은 바깥 인터넷을 막는다) 다크·금빛 폴백 카드로 */
+    box.addEventListener('error', function(ev){
+      var t = ev.target;
+      if (t && t.tagName === 'IMG' && t.classList && t.classList.contains('fvImg')) {
+        var th = t.parentElement;
+        if (th && th.classList && th.classList.contains('fvThumb')) th.classList.add('err');
+      }
+    }, true);
+    var note = document.getElementById('fvNote');
+    if (note) note.textContent = vidAllowed() ? '영상을 누르면 앱 안에서 바로 재생됩니다 · 뒤로가기로 돌아옵니다' : '영상을 누르면 유튜브에서 열립니다';
+  })();
 
   /* ---------- 매니페스트·서비스 워커 (웹 주소일 때만) ---------- */
   try {
