@@ -1,8 +1,9 @@
 /* 경주 김씨 두계공파 선원세계도 — Network-first 서비스 워커.
    인터넷이 되면 새로 받아 보여 주고, 끊겼을 때만 캐시를 쓴다.
    2026-12-22 v18: 방문자 기기 설정과 상관없이 다크 디자인 고정(라이트 모드에서도 어둡게).
-   2026-12-22 v19: 인물 데이터 정리(사용자 요청). */
-const CACHE = "jokbo-v19";
+   2026-12-22 v19: 인물 데이터 정리(사용자 요청).
+   2026-12-23 v20: 안내·출처 원본 세계도 소장품 액자 리디자인. */
+const CACHE = "jokbo-v20";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
