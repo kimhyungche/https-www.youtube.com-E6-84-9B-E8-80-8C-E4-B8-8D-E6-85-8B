@@ -380,8 +380,9 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .chartThumbDark{background:linear-gradient(180deg,#1A241F 0%,#0C1310 100%);border-color:rgba(214,180,108,.55)}
 .chartThumbDark img{filter:none;background:#0D1411}
 .sourceDiagramFrame .chartNote{margin:10px 2px 0;font-size:.78rem;line-height:1.55;color:var(--faint)}
-/* IT · 웹 역사 (v22 → v23) — 머리말 + IT 경력 네 묶음만 (v23에서 옛 홈페이지 갈래들을 덜어 냄) */
+/* 제작자의 IT 발자취 (v22 → v25) — 머리말 + IT 경력 네 묶음만 (v23에서 옛 홈페이지 갈래들을 덜어 냄 · v25에서 2×2 격자 아래로 옮기고 이름을 바꿈) */
 .ithGoBtn{background:linear-gradient(135deg, rgba(143,214,188,.20) 0%, var(--card) 62%)}
+.cats .catGrid + .ithGoBtn{margin:12px 0 0}
 .ithGoIco{display:flex;align-items:center;justify-content:center;font-size:1.5rem;line-height:1}
 .ithIntro{border-color:var(--gold-line);background:linear-gradient(160deg, rgba(227,194,126,.10) 0%, var(--card) 58%)}
 .ithIntro h3{font-size:1.08rem;line-height:1.4}
@@ -586,7 +587,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
 /* 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23 → v24: 갈래 칩 3×2 격자·누르면 목록으로 이동). 갈래 칩 + 2열 썸네일 카드.
    썸네일은 유튜브 i.ytimg.com(hqdefault, lazy)을 쓰고, 못 불러오면(피클 미니앱은 바깥
    인터넷을 막는다) 깔끔한 다크·금빛 폴백(.fvThumb.err)을 보여 준다. */
-.famVids{position:relative;margin:20px 0 2px;padding:16px 14px 12px;border-radius:18px;border:1px solid var(--gold-line);
+.famVids{position:relative;margin:16px 0 2px;padding:16px 14px 12px;border-radius:18px;border:1px solid var(--gold-line);
   background:radial-gradient(120% 80% at 50% 0%, rgba(227,194,126,.10) 0%, rgba(227,194,126,0) 55%),linear-gradient(180deg,var(--card) 0%,#1A1610 100%);
   box-shadow:var(--shadow)}
 .fvHead{margin:0 2px 10px}
@@ -710,11 +711,6 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
         <span class="famGoTxt"><b>제사 지방 보기</b><span>큰아들 훈 기준 · 부모 · 조부모 · 증조부모 3종</span></span>
         <span class="catGo" aria-hidden="true">›</span>
       </button>
-      <button type="button" class="famGoBtn ithGoBtn" id="ithGoBtn" data-tab="ithistory">
-        <span class="famGoIco ithGoIco" aria-hidden="true">💻</span>
-        <span class="famGoTxt"><b>IT · 웹 역사</b><span>1998년 첫 홈페이지부터 · 64세 김형채의 디지털 발자국</span></span>
-        <span class="catGo" aria-hidden="true">›</span>
-      </button>
       <div class="catGrid">
         <button type="button" class="catCard catCard--line" id="catLine" data-tab="line">
           <svg class="catIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><circle cx="12" cy="7" r="2.2"/><circle cx="12" cy="12.5" r="2.2"/><circle cx="12" cy="18" r="2.2"/></svg>
@@ -737,6 +733,12 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
           <span class="catGo" aria-hidden="true">›</span>
         </button>
       </div>
+      <!-- v25: 「제작자의 IT 발자취」 — 2×2 격자 바로 아래 · 🎬 가족 이야기 영상 바로 위 -->
+      <button type="button" class="famGoBtn ithGoBtn" id="ithGoBtn" data-tab="ithistory">
+        <span class="famGoIco ithGoIco" aria-hidden="true">💻</span>
+        <span class="famGoTxt"><b>제작자의 IT 발자취</b><span>1998년 첫 홈페이지부터 · 64세 김형채의 발자국</span></span>
+        <span class="catGo" aria-hidden="true">›</span>
+      </button>
     </nav>
     <!-- 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23 → v24) -->
     <section class="famVids" id="famVids" aria-labelledby="famVidsTitle">
@@ -1704,7 +1706,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
       <span class="jibangJumpGo" aria-hidden="true">›</span>
     </button>
     <button type="button" class="jibangJumpBtn" id="aboutIthBtn" data-tab="ithistory">
-      <span class="jibangJumpTxt"><b>💻 IT · 웹 역사 — 1998년 첫 홈페이지부터</b><span>IT 관련 경력 · 발자국 네 묶음</span></span>
+      <span class="jibangJumpTxt"><b>💻 제작자의 IT 발자취 — 1998년 첫 홈페이지부터</b><span>IT 관련 경력 · 발자취 네 묶음</span></span>
       <span class="jibangJumpGo" aria-hidden="true">›</span>
     </button>
     
@@ -1763,7 +1765,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   <p>경주 김씨 두계공파 선원세계도 · 시조 대보공 김알지(1세)에서 시우(66세)까지 66대 직계와, 두계공 2세 광우부터 66세까지 102분의 세계도를 담았습니다.</p>
   <p>첫 화면의 <strong>종합 카테고리</strong>에서 <strong>가족 배열도</strong>·<strong>나의 직계</strong>·<strong>세계도</strong>·<strong>이름 검색</strong>·<strong>안내 · 출처</strong>로 들어갑니다. 나의 직계의 제3부는 45~54세 · 55~63세 · 64~66세 우리 직계 세 묶음으로 나누어 접어 두었습니다.</p>
   <p><strong>🕯️ 제사 · 지방</strong> — 큰아들 <strong>훈</strong> 님 기준으로 부모님 · 조부모님 · 증조부모님 세 대의 지방(紙榜) 세 종을 담았습니다. 첫 화면의 <strong>제사 지방 보기</strong> 버튼이나 가족 배열도의 바로가기, 이 안내 화면의 버튼으로 들어가며, 그림을 누르면 크게 확대됩니다.</p>
-  <p><strong>💻 IT · 웹 역사</strong> — 1998년 첫 홈페이지부터 이어 온 IT 관련 경력 · 발자국을 네 묶음(수상 · 표창 / 웹 · 신문 · 커뮤니티 / 교육 · 연수 · 자격 / 최근 창작 활동)으로 담았습니다. 첫 화면의 <strong>IT · 웹 역사</strong> 버튼, 64세 형채 님 인물 카드, 이 안내 화면의 버튼으로 들어갑니다.</p>
+  <p><strong>💻 제작자의 IT 발자취</strong> — 1998년 첫 홈페이지부터 이어 온 IT 관련 경력 · 발자국을 네 묶음(수상 · 표창 / 웹 · 신문 · 커뮤니티 / 교육 · 연수 · 자격 / 최근 창작 활동)으로 담았습니다. 첫 화면의 <strong>제작자의 IT 발자취</strong> 버튼, 64세 형채 님 인물 카드, 이 안내 화면의 버튼으로 들어갑니다.</p>
   <p>화면 오른쪽 위 <strong>가+</strong> 버튼으로 글자를 크게 하실 수 있습니다.</p>
   <p>만든 날 2026년 12월 18일 · 고침 2026년 12월 24일.</p>
 </div>
@@ -1839,14 +1841,14 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     </div>
   </section>
 
-  <!-- ⑧ IT · 웹 역사 (v22 → v23: 머리말 + IT 경력 네 묶음만 간결하게) -->
-  <section id="tab-ithistory" class="tab" hidden aria-label="IT · 웹 역사">
+  <!-- ⑧ 제작자의 IT 발자취 (v22 → v23: 머리말 + IT 경력 네 묶음만 간결하게 · v25: 이름 통일) -->
+  <section id="tab-ithistory" class="tab" hidden aria-label="제작자의 IT 발자취">
     <div class="sectHead">
-      <h2>💻 IT · 웹 역사</h2>
-      <p>1998년 첫 개인 홈페이지부터 오늘까지 — <b>64세 김형채</b>의 디지털 발자국입니다.</p>
+      <h2>💻 제작자의 IT 발자취</h2>
+      <p>1998년 첫 개인 홈페이지부터 오늘까지 — <b>64세 김형채</b>의 IT 발자취입니다.</p>
     </div>
     <div class="acard ithIntro">
-  <h3>💻 아버지 · 할아버지의 IT · 웹 역사</h3>
+  <h3>💻 제작자의 IT 발자취</h3>
   <p class="ithIntroLead">공개 채널에는 조용히 두고, 자녀와 손주들이 함께 보는 이 족보 앱에 64세 김형채의 디지털 발자국을 남깁니다.</p>
   <p>1998년 9월 1일 손수 만든 개인 홈페이지(<b>Copyright 1998.9.1, Hyung Chea</b>)에서 시작해 학교·봉사단체·신문 홈페이지를 만들고 가르쳤습니다. 2022년부터는 유튜브 크리에이터이자 MuseScore 작곡가로 매일 영상과 음악을 짓고 있습니다.</p>
 </div>
@@ -2077,9 +2079,9 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
       var jl = (tgt !== id && byId[tgt]) ? ('배우자 ' + esc(byId[tgt].name) + ' 카드 — ' + where) : (inFam ? '가족 배열도에서 보기' : '나의 직계 틀에서 보기');
       h += '<button type="button" class="pcJump" data-jump="' + tgt + '"><span>' + jl + '</span><span aria-hidden="true">→</span></button>';
     }
-    /* 64세 형채 님 인물 시트 — 「💻 IT · 웹 역사 보기 ▸」 바로가기 (v22) */
+    /* 64세 형채 님 인물 시트 — 「💻 제작자의 IT 발자취 보기 ▸」 바로가기 (v22 → v25) */
     if (id === 'c64_18') {
-      h += '<button type="button" class="pcJump ithSheetBtn" data-tab="ithistory"><span>💻 IT · 웹 역사 보기</span><span aria-hidden="true">▸</span></button>';
+      h += '<button type="button" class="pcJump ithSheetBtn" data-tab="ithistory"><span>💻 제작자의 IT 발자취 보기</span><span aria-hidden="true">▸</span></button>';
     }
 
     var linBase = p.spouseOf || id;
@@ -2123,7 +2125,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   /* 탭 클릭: 떠나는 화면(스크롤·검색어)을 지금 히스토리 칸에 새기고 새 칸을 쌓는다 → 뒤로가기 = 이전 탭 */
   function goTab(name){
     if (tabs.indexOf(name) < 0) return;
-    /* 인물 시트·확대 뷰어·영상 팝업이 열린 채 탭 단추를 누르면 먼저 덮은 화면을 닫는다 (v22: 시트 안 「IT · 웹 역사 보기」) */
+    /* 인물 시트·확대 뷰어·영상 팝업이 열린 채 탭 단추를 누르면 먼저 덮은 화면을 닫는다 (v22: 시트 안 「제작자의 IT 발자취 보기」) */
     if (curSheet) hideSheet(true);
     if (curImgv) hideImgvDom();
     if (curVid) hideVideoDom();
@@ -2507,7 +2509,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   var topTxtEl = document.getElementById('topTxt');
   var subTitleEl = document.getElementById('subTitle');
   var allViewBtn = document.getElementById('allView');
-  var TAB_LABEL = { home: '', line: '나의 직계', tree: '세계도', search: '이름 검색', about: '안내 · 출처', family: '가족 배열도', jibang: '제사 · 지방', ithistory: 'IT · 웹 역사' };
+  var TAB_LABEL = { home: '', line: '나의 직계', tree: '세계도', search: '이름 검색', about: '안내 · 출처', family: '가족 배열도', jibang: '제사 · 지방', ithistory: '제작자의 IT 발자취' };
 
   function currentScroll(){ return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); }
   function openPartIds(){
