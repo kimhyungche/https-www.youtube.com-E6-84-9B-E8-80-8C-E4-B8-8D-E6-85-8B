@@ -327,9 +327,30 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .acard ul{margin:4px 0 0;padding-left:1.2em}
 .acard ol{margin:4px 0 0;padding-left:1.3em}
 .acard strong{color:var(--ink)}
-.chartThumb{display:block;width:100%;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:0}
-.chartThumb img{display:block;width:100%;height:auto}
-.chartBtn{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:1.5px solid var(--celadon);color:var(--celadon);font-weight:700;font-size:.95rem;background:var(--card)}
+/* 원본 세계도 — 소장품 액자 (v20) */
+.sourceDiagramFrame{position:relative;margin-top:26px;padding:16px 16px 16px;border-radius:14px;border:1px solid rgba(214,180,108,.45);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(214,180,108,.16) 0%, rgba(214,180,108,0) 58%),
+    linear-gradient(180deg,#2A2217 0%,#1A1510 58%,#120F0A 100%);
+  box-shadow:inset 0 0 0 4px rgba(14,11,7,.6), inset 0 0 0 5px rgba(214,180,108,.28), inset 0 1px 0 rgba(255,236,190,.10),
+    0 14px 30px -16px rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.45)}
+.sourceDiagramHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;margin:1px 2px 12px}
+.sourceDiagramHeadTxt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sourceDiagramTitle{font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:.94rem;font-weight:700;letter-spacing:.02em;line-height:1.3;color:#F4E0AC}
+.sourceDiagramSub{font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:.72rem;font-weight:600;letter-spacing:.08em;line-height:1.3;color:#C8B385}
+.sourceDiagramHint{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(214,180,108,.5);background:rgba(214,180,108,.12);color:#EAD7A8;font-size:.66rem;font-weight:700;letter-spacing:.02em;line-height:1.3;white-space:nowrap}
+.sourceDiagramHint::after{content:"▸";font-size:.8em;line-height:1}
+.chartThumb{display:block;width:100%;padding:8px;border-radius:10px;border:1px solid rgba(214,180,108,.55);overflow:hidden;cursor:zoom-in;
+  background:linear-gradient(180deg,#FBF5E4 0%,#EFE4CB 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 6px 16px -10px rgba(0,0,0,.75)}
+.chartThumb img{display:block;width:100%;height:auto;border-radius:4px;filter:contrast(1.12) brightness(1.03);background:#fff}
+.chartThumb:active{transform:translateY(1px);filter:brightness(.97)}
+.chartBtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid rgba(240,216,156,.9);
+  background:linear-gradient(180deg,#114F43 0%,#0D4036 55%,#0A3029 100%);
+  color:#F8EACA;font-weight:800;font-size:1rem;letter-spacing:.02em;
+  box-shadow:inset 0 1px 0 rgba(255,238,190,.22), inset 0 -1px 0 rgba(0,0,0,.35), 0 8px 18px -12px rgba(0,0,0,.9);
+  text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.chartBtn:active{transform:translateY(1px);background:linear-gradient(180deg,#0D4036 0%,#0A3029 100%)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0 0;font-size:.9rem}
 .dl dt{font-weight:700;color:var(--ink)}
 .dl dd{margin:0;color:var(--muted)}
@@ -1440,8 +1461,17 @@ html.vp-open, html.vp-open body{overflow:hidden}
 <div class="acard">
   <h3>원본 세계도 — 《신라김씨 선원세계도 (두계공 – 현재)》</h3>
   <p>김형채 님이 보내주신 원본 그림입니다. 45세 광우부터 65세까지, 이 앱의 세계도는 이 그림을 상자 하나하나 확대해 판독해 옮겼습니다. 65세는 큰아들 훈(장남, 65세 직계)·둘째 아들 현·딸 미애이고, 66세는 훈의 외동딸 은우·현의 딸 지우와 아들 시우·미애의 딸 민하은입니다. 66대 직계 대표 시우는 둘째 아들 현의 아들(김형채 님의 손자)이며, 부인 김재님·두 며느리 박민아(훈의 부인)·김정효(현의 부인)와 사위 민웅기도 함께 담았습니다.</p>
-  <button type="button" class="chartThumb" data-open-imgv aria-label="원본 세계도 크게 보기"><img alt="신라김씨 선원세계도 (두계공 – 현재) 원본" loading="lazy" data-thumb></button>
-  <button type="button" class="chartBtn" data-open-imgv>원본 크게 보기 · 확대</button>
+  <div class="sourceDiagramFrame">
+    <div class="sourceDiagramHead">
+      <div class="sourceDiagramHeadTxt">
+        <span class="sourceDiagramTitle">📜 원본 선원세계도</span>
+        <span class="sourceDiagramSub">두계공 ~ 현재</span>
+      </div>
+      <span class="sourceDiagramHint">눌러서 확대</span>
+    </div>
+    <button type="button" class="chartThumb" data-open-imgv aria-label="원본 선원세계도(두계공 ~ 현재) 크게 보기 · 확대"><img alt="신라김씨 선원세계도 (두계공 – 현재) 원본" loading="lazy" data-thumb></button>
+    <button type="button" class="chartBtn" data-open-imgv>원본 크게 보기 · 확대</button>
+  </div>
 </div>
 
 <div class="acard">
@@ -1482,7 +1512,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   <p>경주 김씨 두계공파 선원세계도 · 시조 대보공 김알지(1세)에서 시우(66세)까지 66대 직계와, 두계공 2세 광우부터 66세까지 102분의 세계도를 담았습니다.</p>
   <p>첫 화면의 <strong>종합 카테고리</strong>에서 <strong>가족 배열도</strong>·<strong>나의 직계</strong>·<strong>세계도</strong>·<strong>이름 검색</strong>·<strong>안내 · 출처</strong>로 들어갑니다. 나의 직계의 제3부는 45~54세 · 55~63세 · 64~66세 우리 직계 세 묶음으로 나누어 접어 두었습니다.</p>
   <p>화면 오른쪽 위 <strong>가+</strong> 버튼으로 글자를 크게 하실 수 있습니다.</p>
-  <p>만든 날 2026년 12월 18일 · 고침 2026년 12월 22일.</p>
+  <p>만든 날 2026년 12월 18일 · 고침 2026년 12월 23일.</p>
 </div>
 
   </section>
