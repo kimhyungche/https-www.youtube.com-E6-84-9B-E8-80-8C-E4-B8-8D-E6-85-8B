@@ -583,7 +583,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .vplayerOpen:active{transform:translateY(1px)}
 .vplayerClose{color:#0E2A24}
 
-/* 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23). 갈래 칩 + 2열 썸네일 카드.
+/* 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23 → v24: 갈래 칩 3×2 격자·누르면 목록으로 이동). 갈래 칩 + 2열 썸네일 카드.
    썸네일은 유튜브 i.ytimg.com(hqdefault, lazy)을 쓰고, 못 불러오면(피클 미니앱은 바깥
    인터넷을 막는다) 깔끔한 다크·금빛 폴백(.fvThumb.err)을 보여 준다. */
 .famVids{position:relative;margin:20px 0 2px;padding:16px 14px 12px;border-radius:18px;border:1px solid var(--gold-line);
@@ -594,13 +594,17 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .fvSub{margin:5px 0 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
 .fvSub .fvSub2{display:block;margin-top:1px;color:var(--faint);font-size:.78rem}
 .fvSub .fvSub2 b{color:var(--gold);font-weight:700}
-.fvChips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.fvChip{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.82rem;font-weight:600;line-height:1.2;white-space:nowrap}
-.fvChip b{font-size:.72rem;font-weight:700;color:var(--gold)}
+/* v24: 갈래 칩 6개 — 3칸 × 2줄 반듯한 격자(360·390px, 가/가+/가++ 모두) · 누르면 목록으로 이동 */
+.fvChips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.fvChip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:0 3px;width:100%;min-width:0;min-height:46px;padding:4px 3px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.76rem;font-weight:700;line-height:1.22;letter-spacing:-.02em;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.fvChip b{font-size:.72rem;font-weight:700;color:var(--gold);line-height:1.1}
 .fvChip:active{background:var(--bg2)}
-.fvChip[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-tint);color:#F7E3AE}
-.fvChip[aria-pressed="true"] b{color:#F7E3AE}
-.fvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fvChip[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-tint);color:#FCEBC0;box-shadow:inset 0 0 0 1px rgba(227,194,126,.55)}
+.fvChip[aria-pressed="true"] b{color:#FCEBC0}
+.fvNow{display:flex;align-items:center;gap:7px;margin:-2px 2px 8px;font-size:.78rem;font-weight:700;line-height:1.35;color:#F7E3AE;letter-spacing:.01em}
+.fvNow::before{content:"";flex:0 0 3px;align-self:stretch;border-radius:2px;background:var(--gold)}
+.fvNow[hidden]{display:none}
+.fvGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;scroll-margin-top:46px}
 @media (min-width:620px){.fvGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fvCard{display:flex;flex-direction:column;min-width:0;padding:6px 6px 8px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .fvCard:active{background:var(--bg2);transform:translateY(1px)}
@@ -620,11 +624,17 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .fvNote{margin:10px 2px 0;font-size:.74rem;line-height:1.5;color:var(--faint)}
 html[data-fs="lg"] .fvT{font-size:.8rem}
 html[data-fs="xl"] .fvT{font-size:.74rem}
-html[data-fs="xl"] .fvChip{font-size:.76rem;padding:0 10px}
+html[data-fs="lg"] .fvChip{font-size:.8rem}
+html[data-fs="xl"] .fvChip{font-size:.7rem}
 @media (max-width:380px){
   .famVids{padding:14px 10px 10px}
   .fvGrid{gap:8px}
   .fvT{font-size:.8rem}
+}
+@media (max-width:340px){
+  .fvChip{font-size:.68rem}
+  html[data-fs="lg"] .fvChip{font-size:.68rem}
+  html[data-fs="xl"] .fvChip{font-size:.64rem}
 }
 
 </style>
@@ -728,7 +738,7 @@ html[data-fs="xl"] .fvChip{font-size:.76rem;padding:0 10px}
         </button>
       </div>
     </nav>
-    <!-- 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23) -->
+    <!-- 🎬 가족 이야기 영상 — 첫 화면 맨 아래 선반 (v23 → v24) -->
     <section class="famVids" id="famVids" aria-labelledby="famVidsTitle">
   <div class="fvHead">
     <h2 class="fvTitle" id="famVidsTitle">🎬 가족 이야기 영상</h2>
@@ -742,6 +752,7 @@ html[data-fs="xl"] .fvChip{font-size:.76rem;padding:0 10px}
     <button type="button" class="fvChip" data-fv="sis" aria-pressed="false">자매 <b>5</b></button>
     <button type="button" class="fvChip" data-fv="home" aria-pressed="false">고향 <b>6</b></button>
   </div>
+  <p class="fvNow" id="fvNow" aria-live="polite" hidden></p>
   <div class="fvGrid" id="fvGrid">
     <a class="fvCard" data-fv="mom" data-vid="dZcHk3TMa7s" data-vtitle="소설 '엄니' 풀버전" href="https://youtu.be/dZcHk3TMa7s" target="_blank" rel="noopener" aria-label="소설 '엄니' 풀버전 — 영상 보기">
       <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/dZcHk3TMa7s/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
@@ -2805,21 +2816,39 @@ html[data-fs="xl"] .fvChip{font-size:.76rem;padding:0 10px}
     });
   }
 
-  /* ---------- 🎬 가족 이야기 영상 — 갈래 칩으로 거르기 · 썸네일 폴백 (v23) ---------- */
+  /* ---------- 🎬 가족 이야기 영상 — 갈래 칩으로 거르기 · 목록으로 이동 · 썸네일 폴백 (v23 → v24) ---------- */
   (function(){
     var box = document.getElementById('famVids');
     if (!box) return;
     var chips = Array.prototype.slice.call(box.querySelectorAll('.fvChip'));
     var cards = Array.prototype.slice.call(box.querySelectorAll('.fvCard'));
+    var grid = document.getElementById('fvGrid');
+    var nowEl = document.getElementById('fvNow');
     var now = 'all';
     function paint(){
       chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-fv') === now ? 'true' : 'false'); });
       cards.forEach(function(a){ a.hidden = !(now === 'all' || a.getAttribute('data-fv') === now); });
+      if (nowEl) {
+        if (now === 'all') { nowEl.hidden = true; nowEl.textContent = ''; }
+        else {
+          var cur = chips.filter(function(c){ return c.getAttribute('data-fv') === now; })[0];
+          var lab = cur ? cur.firstChild.textContent.trim() : '';
+          var n = cards.filter(function(a){ return a.getAttribute('data-fv') === now; }).length;
+          nowEl.textContent = lab + ' · ' + n + '편';
+          nowEl.hidden = false;
+        }
+      }
+    }
+    function goGrid(){
+      if (!grid) return;
+      try { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { grid.scrollIntoView(true); }
     }
     chips.forEach(function(c){
       c.addEventListener('click', function(){
-        var k = c.getAttribute('data-fv'); if (!k || k === now) return;
-        now = k; paint();
+        var k = c.getAttribute('data-fv'); if (!k) return;
+        if (k !== now) { now = k; paint(); }
+        goGrid();
       });
     });
     paint();
