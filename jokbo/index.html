@@ -397,6 +397,20 @@ html[data-fs="lg"] .tlGen b, html[data-fs="xl"] .tlGen b{font-size:1rem}
 .ithYear{flex:0 0 auto;display:inline-block;min-width:64px;padding:0 7px;border-radius:6px;border:1px solid rgba(214,180,108,.45);background:rgba(214,180,108,.12);color:#EAD7A8;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:.72rem;font-weight:700;line-height:1.7;text-align:center;letter-spacing:.01em;white-space:nowrap}
 .ithItem{flex:1 1 190px;min-width:0;color:var(--ink);overflow-wrap:anywhere}
 html[data-fs="lg"] .ithCareer .ithList li, html[data-fs="xl"] .ithCareer .ithList li{font-size:.86rem}
+/* 강진일보 기고문 (v26) — #tab-ithistory 맨 아래, 다크·금빛 기사 카드 2장 */
+.opedHead{margin-top:26px}
+.opedList{display:flex;flex-direction:column;gap:12px;margin:10px 0 6px}
+.opedCard{display:flex;flex-direction:column;gap:4px;min-width:0;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--gold-line);background:linear-gradient(160deg, rgba(227,194,126,.13) 0%, var(--card) 62%);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.opedCard:active{transform:translateY(1px);background:linear-gradient(160deg, rgba(227,194,126,.22) 0%, var(--card) 62%)}
+.opedCard:focus-visible{outline:3px solid var(--celadon);outline-offset:2px;border-radius:16px}
+.opedTitle{display:block;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-size:1.08rem;font-weight:700;line-height:1.4;color:#FBF3DF;letter-spacing:-.005em;overflow-wrap:anywhere}
+.opedSub{display:block;margin-top:1px;font-size:.9rem;line-height:1.58;color:#E6D8BA;letter-spacing:-.005em;overflow-wrap:anywhere}
+.opedMeta{display:block;margin-top:6px;font-size:.78rem;line-height:1.45;font-weight:600;color:var(--gold);letter-spacing:.01em}
+.opedGo{display:inline-flex;align-items:center;justify-content:center;gap:6px;align-self:flex-start;min-height:44px;margin-top:8px;padding:0 16px;border-radius:999px;border:1px solid rgba(227,194,126,.62);background:rgba(227,194,126,.14);color:#F3DFA9;font-size:.88rem;font-weight:700;line-height:1.2;white-space:nowrap}
+.opedCard:active .opedGo{background:rgba(227,194,126,.24)}
+.opedArrow{font-size:1rem;line-height:1}
+html[data-fs="xl"] .opedTitle{font-size:1.02rem}
+html[data-fs="xl"] .opedSub{font-size:.86rem}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0 0;font-size:.9rem}
 .dl dt{font-weight:700;color:var(--ink)}
 .dl dd{margin:0;color:var(--muted)}
@@ -1911,6 +1925,23 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     <li><span class="ithYear">2022~</span><span class="ithItem">MuseScore 작곡가 — 자작곡 200여 곡</span></li>
     <li><span class="ithYear">2026~</span><span class="ithItem">AI 도구를 활용한 영상 · 음악 · 미니앱 제작 — 강진 투어 · 두계공파 족보 · 유튜브 영상 아카이브</span></li>
   </ul>
+</div>
+<div class="sectHead ithHead opedHead">
+  <h2>📰 강진일보 기고문</h2>
+  <p>강진일보 「외부기고」에 실린 김형채의 글 두 편입니다.</p>
+</div>
+<div class="opedList">
+  <a class="opedCard" href="https://www.nsori.com/news/articleView.html?idxno=31404" target="_blank" rel="noopener noreferrer" aria-label="[기고] 마타도어의 알고리즘 — 강진일보 기고문, 기사 바로 보기">
+    <span class="opedTitle">[기고] 마타도어의 알고리즘</span>
+    <span class="opedMeta">강진일보 외부기고 · 2026.04.30</span>
+    <span class="opedGo">기사 바로 보기 <span class="opedArrow" aria-hidden="true">↗</span></span>
+  </a>
+  <a class="opedCard" href="https://www.nsori.com/news/articleView.html?idxno=30867" target="_blank" rel="noopener noreferrer" aria-label="[기고] 강진의 봄은 속지 않는다 — 강진일보 기고문, 기사 바로 보기">
+    <span class="opedTitle">[기고] 강진의 봄은 속지 않는다</span>
+    <span class="opedSub">네거티브와 마타도어 정치를 넘어, 군민의 품격을 말하다</span>
+    <span class="opedMeta">강진일보 외부기고 · 2026.03.05</span>
+    <span class="opedGo">기사 바로 보기 <span class="opedArrow" aria-hidden="true">↗</span></span>
+  </a>
 </div>
   </section>
 
