@@ -3,8 +3,9 @@
    2026-12-22 v18: 방문자 기기 설정과 상관없이 다크 디자인 고정(라이트 모드에서도 어둡게).
    2026-12-22 v19: 인물 데이터 정리(사용자 요청).
    2026-12-23 v20: 안내·출처 원본 세계도 소장품 액자 리디자인.
-   2026-12-23 v21: 제사·지방 3종(부모·조부모·증조부모, 큰아들 훈 기준) 추가. */
-const CACHE = "jokbo-v21";
+   2026-12-23 v21: 제사·지방 3종(부모·조부모·증조부모, 큰아들 훈 기준) 추가.
+   2026-12-24 v22: IT · 웹 역사 탭(1998~2001 옛 홈페이지 다섯 갈래 캡처 7장 · IT 경력 네 묶음) 추가. */
+const CACHE = "jokbo-v22";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
