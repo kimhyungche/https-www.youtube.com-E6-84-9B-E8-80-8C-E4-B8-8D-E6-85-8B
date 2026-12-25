@@ -1682,31 +1682,37 @@ function goHome(){
   window.scrollTo(0, 0);
 }
 
-/* ── 뒤로가기 히스토리 (2026-12-19) ─────────────────────────
-   안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가게 한다.
-   (이용자 요청: 검색하거나 화면을 오간 뒤 뒤로가기를 누르면 앞서 본 화면으로)
+/* ── 뒤로가기 히스토리 (2026-12-26 v41: 메인에서 뒤로가기 한 번이면 앱 종료) ──
+   ─────────────────────────────────────────────────────────────
+   안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가되,
+   메인(허브) 화면에서는 뒤로가기를 한 번 누르면 곧바로 앱 밖(이전 페이지)으로 나간다.
 
-   history.state = { gt:1, d:깊이, scr, mode, key, q, filter, vq, vilArea, vilQ, m, y }
+   칸은 세 층까지만 쌓는다 — 아무리 돌아다녀도 더 쌓지 않는다:
+     0층  메인(허브, #home) — 처음 열 때 replaceState 로 심는 첫 칸
+     1층  하위 화면 하나(#list · #videos · #villages) — 서로 오가거나 칩·필터·검색어를
+          바꾸면 새 칸을 쌓지 않고 이 1층 칸을 replaceState 로 갈아 끼운다
+     2층  1층 화면 위에 뜬 팝업(#vidModal · #instModal) — 닫으면 history.back() 으로
+          이 칸만 없앤다. 메인 위에 뜬 팝업은 1층이다.
+
+   · '← 전체 보기' 는 history.go(-histDepth) 로 실제로 0층까지 되돌아간다
+     → 메인에서 뒤로가기 한 번이면 0층 앞(이전 페이지·앱 밖)으로 나간다
+   · history.state = { gt:1, d:0|1|2, scr, mode, key, q, filter, areaFilter, vq, vilArea, vilQ, m, vm, vmt, y }
      gt  : 이 앱(강진투어)의 히스토리 표시
-     d   : 우리가 쌓은 칸의 깊이 (0 = 처음 허브 화면)
+     d   : 층 (0 = 메인 허브, 1 = 하위 화면/메인 위 팝업, 2 = 하위 화면 위 팝업)
      scr : home | list | videos | villages
-     mode/key/filter/q : 목록 화면(#list)의 상태
+     mode/key/filter/q/areaFilter : 목록 화면(#list)의 상태
      vq  : 강진 소개 영상(#videos) 검색어
      vilArea/vilQ : 마을 네비게이션(#villages) 읍·면과 검색어
      m   : 카톡 설치 안내 팝업(#instModal)이 열려 있는가
+     vm/vmt : 유튜브 영상 팝업(#vidModal)의 영상 id·제목
      y   : 그 칸을 떠날 때의 스크롤 위치
-
-   · 허브 → 카테고리·읍·면·마을·영상으로 가면 칸을 쌓는다 → 뒤로: 허브(직전 화면)
-   · 하위 필터·읍·면 칩을 바꾸면 칸을 쌓는다 → 뒤로: 이전 필터
-   · 검색은 빈 값에서 처음 입력될 때 한 번만 칸을 쌓고, 이어 치는 동안은 지금 칸의
-     검색어만 갈아 끼운다 → 뒤로 한 번이면 검색이 지워지고 직전 화면
-   · 팝업을 열면 칸을 쌓는다 → 뒤로: 창은 그대로, 팝업만 닫힘
    · history 가 막힌 미니앱 웹뷰에서도 페이지는 그대로 돈다 — 모든 호출을 try/catch 로 감싼다
    · popstate 로 화면을 되돌리는 중(histApplying)에는 다시 push 하지 않는다 */
 var histDepth = 0;
 var histStack = [];
 var histCur = null;
 var histApplying = false;
+var histPending = null;   /* 아래 층으로 내려가며 화면만 새것으로 바꿀 때 popstate 뒤에 갈아 끼울 화면 */
 
 function histScroll(){
   try { return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); } catch(e){ return 0; }
@@ -1719,7 +1725,7 @@ function histView(){
   else if (!$("#videos").hidden) v = { scr:"videos", mode:"", key:"", q:"", filter:"전체", areaFilter:"전체", vq:vq, vilArea:"전체", vilQ:"" };
   else v = { scr:"villages", mode:"", key:"", q:"", filter:"전체", areaFilter:"전체", vq:vq, vilArea:vilArea, vilQ:vilQ };
   v.m = histModalOpen() ? 1 : 0;
-  /* 2026-12-19: 유튜브 영상 팝업(#vidModal)이 열려 있으면 그 영상 id·제목을 기록한다 */
+  /* 유튜브 영상 팝업(#vidModal)이 열려 있으면 그 영상 id·제목을 기록한다 */
   v.vm = (vidModal && !vidModal.hidden && vidModalVid) ? vidModalVid : "";
   v.vmt = (vidModal && !vidModal.hidden && vidModalVid) ? (vidModalTitle || "") : "";
   return v;
@@ -1741,6 +1747,12 @@ function histSame(a, b){
          a.vilArea === b.vilArea && a.vilQ === b.vilQ && !!a.m === !!b.m &&
          a.vm === b.vm && a.vmt === b.vmt;
 }
+/* 이 화면이 속할 층: 메인(허브) 0 · 하위 화면 1 · 그 위에 뜬 팝업은 한 층 더 */
+function histFloorOf(v){
+  var base = (v.scr === "home") ? 0 : 1;
+  if (v.m || v.vm) base += 1;
+  return base;
+}
 function histWrite(st){
   try { if (window.history && history.replaceState) history.replaceState(st, ""); } catch(e){}
 }
@@ -1754,6 +1766,7 @@ function histSaveY(y){
 }
 function histPush(v, y, fromY){
   if (histApplying || !histCur) return false;
+  if (histDepth >= 2) return false;     /* 2층 위로는 쌓지 않는다 */
   histSaveY(fromY);
   var st = histMake(histDepth + 1, v || histView(), (typeof y === "number" ? y : histScroll()));
   var pushed = false;
@@ -1767,64 +1780,46 @@ function histReplace(v, y){
   histWrite(st);
   histRemember(st);
 }
-/* 화면이 직전 칸과 똑같아졌으면 그 칸으로 접어 돌아가고(빈 칸을 남기지 않는다),
-   아니면 지금 칸을 고쳐 쓴다 */
-function histBackOrReplace(v){
+/* 지금 화면(v)을 히스토리에 맞춘다.
+   · 같은 층 → replaceState 로 그 칸을 갈아 끼운다 (칸을 더 쌓지 않는다)
+   · 위 층   → pushState 로 한 칸 쌓는다 (0→1, 1→2)
+   · 아래 층 → history.go 로 그 층까지 내려가고, 그 칸이 지금 화면과 다르면 popstate 뒤에 갈아 끼운다 */
+function histFit(v, y, fromY){
+  if (histApplying || !histCur) return;
   v = v || histView();
   if (histSame(v, histCur)) return;
-  var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
-  if (histSame(v, prev)){
-    try { if (window.history && history.back) { history.back(); return; } } catch(e){}
+  var target = histFloorOf(v);
+  if (target > histDepth){
+    if (histPush(v, y, fromY)) return;
+    histReplace(v, y);   /* push 가 막힌 곳: 지금 칸을 고쳐 쓴다 */
+    return;
   }
-  histReplace(v);
-}
-/* 지금 화면과 기록을 맞춘다 — 기록을 쓸 수 없는 환경에서 직접 화면을 옮겼을 때 */
-function histSync(){
-  if (histApplying || !histCur) return;
-  var v = histView();
-  if (!histSame(v, histCur)) histReplace(v, histScroll());
+  if (target === histDepth){ histReplace(v, y); return; }
+  try {
+    if (window.history && history.go){
+      histPending = { v: v, y: (typeof y === "number" ? y : histScroll()) };
+      history.go(target - histDepth);
+      return;
+    }
+  } catch(e){}
+  histPending = null;
+  histReplace(v, y);
 }
 /* 화면 이동(허브 → 목록·영상·마을, 필터·읍·면 칩) 뒤에 부른다.
    fromY: 떠나는 화면을 누르기 직전의 스크롤 자리 */
-function histAfterView(fromY){
-  if (histApplying || !histCur) return;
-  var v = histView();
-  if (histSame(v, histCur)) return;
-  histPush(v, histScroll(), fromY);
-}
-function histHasQuery(st){
-  if (!st) return false;
-  if (st.scr === "list") return !!(st.q && st.q.length);
-  if (st.scr === "villages") return !!(st.vilQ && st.vilQ.length);
-  if (st.scr === "videos") return !!(st.vq && st.vq.length);
-  return false;
-}
-/* 검색창(#qHome·#qList·#qVil·#qVid)의 글이 바뀌었을 때 */
-function histOnQueryChange(fromY){
-  if (histApplying || !histCur) return;
-  var v = histView();
-  if (histSame(v, histCur)) return;
-  var was = histHasQuery(histCur), now = histHasQuery(v);
-  var sameScreen = (histCur.scr === v.scr);
-  if (now && (!was || !sameScreen)) histPush(v, histScroll(), fromY);   /* 검색 시작 — 한 번만 쌓는다 */
-  else if (now) histReplace(v, histScroll());                            /* 이어 치는 동안 — 갈아 끼운다 */
-  else histBackOrReplace(v);                                             /* 검색을 지워 검색 전 화면으로 돌아왔다 */
-}
+function histAfterView(fromY){ histFit(histView(), histScroll(), fromY); }
+/* 검색창(#qHome·#qList·#qVil·#qVid)의 글이 바뀌었을 때 — 치는 동안·지우기 모두 지금 층(1층)을 갈아 끼운다 */
+function histOnQueryChange(fromY){ histFit(histView(), histScroll(), fromY); }
 /* 카톡 설치 안내 팝업을 열었을 때 */
-function histOnModalOpen(){
+function histOnModalOpen(){ histFit(histView(), histScroll(), histScroll()); }
+/* 유튜브 영상 팝업(#vidModal)을 열었을 때 — 한 층 위에 쌓아 뒤로가기 한 번으로 닫히게 한다 */
+function histOnVideoOpen(){ histFit(histView(), histScroll(), histScroll()); }
+/* 기록을 옮길 수 없을 때: 지금 화면을 지금 칸에 맞춘다 */
+function histSyncNow(){
   if (histApplying || !histCur) return;
-  var v = histView();
-  if (histSame(v, histCur)) return;
-  histPush(v, histScroll(), histScroll());
+  if (!histSame(histView(), histCur)) histReplace(histView(), histScroll());
 }
-/* 유튜브 영상 팝업(#vidModal)을 열었을 때 — 뒤로가기 한 번으로 이 팝업만 닫히도록 칸을 쌓는다 */
-function histOnVideoOpen(){
-  if (histApplying || !histCur) return;
-  var v = histView();
-  if (histSame(v, histCur)) return;
-  histPush(v, histScroll(), histScroll());
-}
-/* 팝업의 닫기 단추·배경·Esc·음성 끝 — 쌓아 둔 칸이 있으면 뒤로가기로 닫아 빈 칸을 남기지 않는다 */
+/* 팝업의 닫기 단추·배경·Esc·음성 끝 — 쌓아 둔 팝업 칸이 있으면 history.back() 으로 닫아 빈 칸을 남기지 않는다 */
 function histModalCloseUI(){
   if (!histModalOpen()) return;
   try {
@@ -1835,9 +1830,9 @@ function histModalCloseUI(){
     }
   } catch(e){}
   instModalClose(true);
-  histSync();
+  histSyncNow();
 }
-/* 유튜브 영상 팝업의 ✕ 닫기·배경·Esc — 쌓아 둔 칸이 있으면 뒤로가기로 닫아 빈 칸을 남기지 않는다 */
+/* 유튜브 영상 팝업의 ✕ 닫기·배경·Esc — 쌓아 둔 팝업 칸이 있으면 history.back() 으로 닫아 빈 칸을 남기지 않는다 */
 function histVideoCloseUI(){
   if (!vidModal || vidModal.hidden) return;
   try {
@@ -1848,22 +1843,31 @@ function histVideoCloseUI(){
     }
   } catch(e){}
   vidModalClose(true);
-  histSync();
+  histSyncNow();
 }
-/* 화면 안의 '← 전체 보기' 단추 — 쌓아 둔 칸이 있으면 처음 허브 칸으로 한 번에 돌아간다 */
+/* 쌓은 것을 모두 놓고 지금 화면을 0층으로 다시 심는다 (기록을 옮길 수 없을 때의 대비) */
+function histResetBase(){
+  histDepth = 0; histStack = []; histPending = null;
+  histCur = histMake(0, histView(), 0);
+  histStack[0] = histCur;
+  histWrite(histCur);
+}
+/* 화면 안의 '← 전체 보기' 단추 — 쌓아 둔 칸(0~2층)을 0층(메인)까지 한 번에 되돌린다 */
 function histRootBack(){
   if (histApplying) return;
-  if (histDepth > 0 && histCur && histCur.scr !== "home"){
+  if (histDepth > 0){
     try {
       var st = history.state;
-      if (st && st.gt === 1 && st.d === histDepth){
+      if (st && st.gt === 1 && st.d === histDepth && window.history && history.go){
+        histPending = null;
         history.go(-histDepth);
         return;
       }
     } catch(e){}
   }
   goHome();
-  histSync();
+  histResetBase();
+  histSyncNow();
 }
 /* 뒤로가기로 칸이 바뀌었을 때 — 화면을 그 칸의 상태로 되돌린다 */
 function histApply(st){
@@ -1913,22 +1917,34 @@ function histApply(st){
 }
 function histOnPop(ev){
   var st = ev && ev.state;
-  if (!st || st.gt !== 1) return;
+  if (!st || st.gt !== 1) { histPending = null; return; }
+  var pend = histPending;
+  histPending = null;
   histApplying = true;
   try {
     histDepth = (typeof st.d === "number" && st.d >= 0) ? st.d : 0;
     histRemember(st);
-    histApply(st);
+    if (!pend) histApply(st);
   } catch(e){
   } finally {
     histApplying = false;
   }
+  if (pend){
+    /* 아래 층으로 내려가며 화면을 새것으로 바꾼 경우: 내려온 그 칸을 새 화면으로 갈아 끼운다 */
+    try {
+      var y = (typeof pend.y === "number" && pend.y >= 0) ? pend.y : histScroll();
+      var nst = histMake(histDepth, pend.v, y);
+      histWrite(nst);
+      histRemember(nst);
+      window.scrollTo(0, y);
+    } catch(e){}
+  }
 }
-/* 처음 허브 화면을 0번째 칸으로 적어 둔다 */
+/* 처음 허브 화면을 0번째 칸(0층)으로 적어 둔다 */
 function histInit(){
   try { if (window.history && "scrollRestoration" in history) history.scrollRestoration = "manual"; } catch(e){}
   try { window.addEventListener("popstate", histOnPop); } catch(e){}
-  histDepth = 0; histStack = [];
+  histDepth = 0; histStack = []; histPending = null; histApplying = false;
   histCur = histMake(0, histView(), 0);
   histStack[0] = histCur;
   histWrite(histCur);

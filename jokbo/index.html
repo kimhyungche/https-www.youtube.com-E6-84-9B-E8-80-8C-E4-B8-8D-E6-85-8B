@@ -2157,16 +2157,18 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   /* 탭 클릭: 떠나는 화면(스크롤·검색어)을 지금 히스토리 칸에 새기고 새 칸을 쌓는다 → 뒤로가기 = 이전 탭 */
   function goTab(name){
     if (tabs.indexOf(name) < 0) return;
+    var hadOverlay = !!(curSheet || curImgv || curVid);
     /* 인물 시트·확대 뷰어·영상 팝업이 열린 채 탭 단추를 누르면 먼저 덮은 화면을 닫는다 (v22: 시트 안 「제작자의 IT 발자취 보기」) */
     if (curSheet) hideSheet(true);
     if (curImgv) hideImgvDom();
     if (curVid) hideVideoDom();
-    if (name === curTab) { histSave(); window.scrollTo(0, 0); if (name === 'search') focusSearchSoon(); return; }
+    if (name === curTab && !hadOverlay) { histSave(); window.scrollTo(0, 0); if (name === 'search') focusSearchSoon(); return; }
     histSave();
     curTab = name;
     lineJumped = false; lineJumpLabel = '';
     showTab(name);
-    if (!histPushState(0)) histSave();
+    /* 같은 층(1층) 탭끼리는 지금 칸을 갈아 끼우고, 첫 화면으로 가면 0층까지 되돌아간다 */
+    histFit(null, 0);
   }
   document.addEventListener('click', function(ev){
     var b = (ev.target && ev.target.closest) ? ev.target.closest('[data-tab]') : null;
@@ -2337,9 +2339,9 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     var margin = target.classList.contains('famCard') ? (headH + 10) : (headH ? headH + 2 : 64);
     var dest = Math.max(0, Math.round(targetTop - margin));
     if (tabAt === destTab && Math.abs(dest - from) < 8) dest = from;
-    var pushed = histPushState(dest);
-    if (!pushed) histSave();
-    smoothTo(dest, histDepth);
+    /* 같은 층(1층) 안에서 자리만 옮긴다 — 칸을 더 쌓지 않는다 (팝업 위에서 왔으면 한 층 내려가 갈아 끼운다) */
+    histFit(null, dest, true);
+    if (!histPending) smoothTo(dest, histDepth);
   }
   document.addEventListener('click', function(ev){
     var b = (ev.target && ev.target.closest) ? ev.target.closest('[data-jump]') : null;
@@ -2401,12 +2403,13 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     if (!curSheet) lastFocus = document.activeElement;
     histSave();               /* 지금 화면을 현재 칸에 새기고 */
     renderSheet(id, true);
-    if (!histPushState()) histSave();   /* 새 칸 — 뒤로가기로 이 인물 시트만 닫힌다 */
+    histFit(null, currentScroll());   /* 한 층 위(팝업) — 뒤로가기로 이 인물 시트만 닫힌다 */
   }
   function closeSheet(){
     if (!curSheet) return;
     if (histGoBack()) return; /* 우리가 쌓은 칸이면 back → popstate가 닫는다 */
     hideSheet(false);
+    histSyncNow();
   }
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   document.getElementById('sheetAllView').addEventListener('click', function(){ histRootBack(); });
@@ -2509,12 +2512,13 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     var key = ivKeyOf(el);
     histSave();
     showImgvDom(key);
-    if (!histPushState()) histSave();
+    histFit(null, currentScroll());
   }
   function closeImgv(){
     if (!curImgv) return;
     if (histGoBack()) return;
     hideImgvDom();
+    histSyncNow();
   }
   document.querySelectorAll('[data-open-imgv]').forEach(function(b){ b.addEventListener('click', openImgv); });
   document.getElementById('ivClose').addEventListener('click', closeImgv);
@@ -2522,7 +2526,16 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   document.getElementById('ivMinus').addEventListener('click', function(){ setZoom(zoom - 0.6); });
   document.getElementById('ivFit').addEventListener('click', function(){ setZoom(1); ivScroll.scrollTop = 0; ivScroll.scrollLeft = 0; });
 
-  /* ---------- 뒤로가기 히스토리 (탭 · 검색 · 인물 시트 · 원본 확대 · 빠른 이동) + '← 전체 보기' ---------- */
+  /* ---------- 뒤로가기 히스토리 (탭 · 검색 · 인물 시트 · 원본 확대 · 빠른 이동) + '← 전체 보기' ----------
+     2026-12-26 v33: 메인(첫 화면)에서 뒤로가기 한 번이면 앱을 나간다.
+     칸은 세 층까지만 쌓는다 — 아무리 돌아다녀도 더 쌓지 않는다:
+       0층  메인(첫 화면, tab home) — 처음 열 때 replaceState 로 심는 첫 칸
+       1층  하위 화면 하나(나의 직계·세계도·검색·안내·가족 배열도·제사 지방·IT 발자취) —
+            탭을 바꾸거나 검색어를 치고 지우면 새 칸을 쌓지 않고 이 1층 칸을 갈아 끼운다
+       2층  1층 화면 위에 뜬 팝업(인물 시트·원본 확대·영상 팝업) — 닫으면 history.back() 으로
+            이 칸만 없앤다. 메인 위에 뜬 팝업은 1층이다.
+     · '← 전체 보기' 는 history.go(-histDepth) 로 실제 0층까지 되돌아간다
+     · history.state = { jokbo:1, d:0|1|2, tab, sheet, imgv, ivk, vid, vt, q, y, lj, op } */
   var curTab = 'home';
   var curSheet = null;
   var curImgv = false;
@@ -2534,6 +2547,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   var histStack = [];
   var histCur = null;
   var histApplying = false;
+  var histPending = null;   /* 아래 층으로 내려가며 화면만 새것으로 바꿀 때 popstate 뒤에 갈아 끼울 화면 */
   var partQuiet = false;
   var lineJumped = false;
   var lineJumpLabel = '';
@@ -2562,6 +2576,13 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
            (a.q || '') === (b.q || '') && !!a.lj === !!b.lj &&
            (a.op || []).join(',') === (b.op || []).join(',');
   }
+  /* 이 화면이 속할 층: 메인(첫 화면) 0 · 하위 탭 화면 1 · 그 위에 뜬 팝업은 한 층 더 */
+  function histFloorOf(v){
+    var qv = String(v.q || '').replace(/^\s+|\s+$/g, '');
+    var base = (v.tab === 'home' && !v.lj && !qv.length) ? 0 : 1;
+    if (v.sheet || v.imgv || v.vid) base += 1;
+    return base;
+  }
   function histWrite(st){
     try { if (history.replaceState) history.replaceState(st, ''); } catch (e) {}
   }
@@ -2588,54 +2609,60 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     histRemember(st);
     paintAllView();
   }
-  /* 새 칸을 쌓는다. 피클 미니앱(iframe/webview)에서 막혀도 앱은 그대로 동작한다 */
-  function histPushState(yOverride){
-    if (histApplying) return false;
-    var st = histSnap(histDepth + 1);
-    if (typeof yOverride === 'number') st.y = Math.max(0, Math.round(yOverride));
-    var pushed = false;
-    try { if (history.pushState) { history.pushState(st, ''); pushed = true; } } catch (e) {}
-    if (pushed) { histDepth = st.d; histRemember(st); }
-    return pushed;
-  }
-  /* 화면이 직전 칸과 똑같아졌으면 그 칸으로 접어 돌아가고, 아니면 지금 칸을 고쳐 쓴다 */
-  function histBackOrReplace(){
-    if (histApplying) return;
-    var v = histSnap(histDepth);
-    if (histSame(v, histCur)) { histCur.y = v.y; histWrite(histCur); paintAllView(); return; }
-    var prev = (histDepth > 0) ? histStack[histDepth - 1] : null;
-    if (histSame(v, prev)) {
-      try { if (history.back) { history.back(); return; } } catch (e) {}
+  /* 지금 화면(v)을 히스토리에 맞춘다.
+     · 같은 층 → replaceState 로 그 칸을 갈아 끼운다 (칸을 더 쌓지 않는다)
+     · 위 층   → pushState 로 한 칸 쌓는다 (0→1, 1→2)
+     · 아래 층 → history.go 로 그 층까지 내려가고, 그 칸이 지금 화면과 다르면 popstate 뒤에 갈아 끼운다
+     기록이 막힌 피클 미니앱(iframe/webview)에서도 앱은 그대로 동작한다 */
+  function histFit(v, y, doScroll){
+    if (histApplying || !histCur) { histSave(); return; }
+    if (!v) v = histSnap(histDepth);
+    if (typeof y === 'number') v.y = Math.max(0, Math.round(y));
+    if (histSame(v, histCur)){
+      var cy = histSnap(histDepth);
+      cy.y = v.y;
+      histWrite(cy); histRemember(cy); paintAllView();
+      return;
     }
+    var target = histFloorOf(v);
+    if (target > histDepth){
+      var st = histSnap(histDepth + 1);
+      st.y = v.y;
+      var pushed = false;
+      try { if (history.pushState) { history.pushState(st, ''); pushed = true; } } catch (e) {}
+      if (pushed) { histDepth = st.d; histRemember(st); }
+      else { histWrite(v); histRemember(v); }
+      paintAllView();
+      return;
+    }
+    if (target === histDepth){
+      histWrite(v); histRemember(v); paintAllView();
+      return;
+    }
+    histPending = { y: v.y, scroll: !!doScroll };
+    try { if (history.go) { history.go(target - histDepth); return; } } catch (e) {}
+    histPending = null;
     histWrite(v); histRemember(v); paintAllView();
   }
-  /* 검색어가 바뀌었을 때 — 빈 값 → 입력이면 새 칸을 쌓고, 이어 치는 동안은 지금 칸을 갈아 끼운다 */
-  function histOnQueryChange(){
-    if (histApplying || !histCur) { histSave(); return; }
+  /* 기록을 옮길 수 없을 때: 지금 화면을 지금 칸에 맞춘다 */
+  function histSyncNow(){
+    if (histApplying || !histCur) return;
     var v = histSnap(histDepth);
-    if (histSame(v, histCur)) { histCur.y = v.y; histWrite(histCur); paintAllView(); return; }
-    var was = !!(histCur.q && histCur.q.length);
-    var now = !!(v.q && v.q.length);
-    if (now && !was) {
-      /* 떠나는 칸은 검색 전 상태 그대로 두고(검색어 덮어쓰지 않음) 새 검색 칸을 쌓는다 */
-      histCur.y = currentScroll(); histWrite(histCur);
-      if (!histPushState()) { histWrite(v); histRemember(v); }
-    } else if (now) {
-      histWrite(v); histRemember(v);
-    } else if (was) {
-      histBackOrReplace();   /* 검색어를 지워 검색 전 화면으로 돌아왔다 */
-    } else {
-      histWrite(v); histRemember(v);
-    }
+    if (!histSame(v, histCur)) { histWrite(v); histRemember(v); }
     paintAllView();
   }
-  /* 닫기 버튼: 우리가 쌓은 칸이면 history.back()으로 닫아 빈 칸이 남지 않게 한다 */
+  /* 검색어가 바뀌었을 때 — 이어 치기·지우기 모두 지금 층(1층)을 갈아 끼운다 */
+  function histOnQueryChange(){
+    if (histApplying || !histCur) { histSave(); return; }
+    histFit(null, currentScroll());
+  }
+  /* 닫기 버튼: 팝업 칸이 있으면 history.back()으로 닫아 빈 칸이 남지 않게 한다 */
   function histGoBack(){
     if (histBacking) return true;   /* 이미 back 요청 중 */
     var st = null;
     try { st = history.state; } catch (e) {}
     if (st && st.jokbo === 1 && st.d > 0 && st.d === histDepth) {
-      try { histBacking = true; history.back(); return true; } catch (e) { histBacking = false; }
+      try { histBacking = true; histPending = null; history.back(); return true; } catch (e) { histBacking = false; }
     }
     return false;
   }
@@ -2694,7 +2721,12 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     window.scrollTo(0, 0);
     paintAllView();
   }
-  /* 상단 '← 전체 보기': 쌓아 둔 칸이 있으면 처음 기본 칸으로 한 번에 돌아간다 */
+  function histResetBase(){
+    histDepth = 0; histStack = []; histPending = null;
+    var base = histSnap(0); base.y = 0;
+    histWrite(base); histRemember(base);
+  }
+  /* 상단 '← 전체 보기': 쌓아 둔 칸(0~2층)을 0층(첫 화면)까지 한 번에 되돌린다 */
   function histRootBack(){
     if (histApplying || histRootGoing) return;
     var st = null;
@@ -2702,28 +2734,28 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     if (histDepth > 0 && histCur && st && st.jokbo === 1 && st.d === histDepth) {
       try {
         histRootGoing = true;
+        histPending = null;
         history.go(-histDepth);
         return;
       } catch (e) { histRootGoing = false; }
     }
     resetToBaseView();
-    histDepth = 0; histStack = [];
-    var base = histSnap(0); base.y = 0;
-    histWrite(base); histRemember(base);
-    histRootGoing = false;
+    histResetBase();
     paintAllView();
   }
   window.addEventListener('popstate', function(ev){
     var st = ev && ev.state;
     var rootBack = histRootGoing;
+    var pend = histPending;
+    histPending = null;
     histBacking = false; histRootGoing = false;
     histApplying = true;
     try {
       if (st && st.jokbo === 1) {
         histDepth = (typeof st.d === 'number' && st.d >= 0) ? st.d : 0;
         histRemember(st);
-        histApply(st, rootBack);
-      } else {
+        if (!pend) histApply(st, rootBack);
+      } else if (!pend) {
         /* 우리 칸이 아닌 빈 상태로 돌아오면 창을 빠져나가지 않고 기본 화면으로 복원한다 */
         histDepth = 0; histStack = [];
         resetToBaseView();
@@ -2732,6 +2764,18 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
       }
     } finally {
       histApplying = false;
+    }
+    if (pend){
+      /* 아래 층으로 내려오며 화면을 새것으로 바꾼 경우: 내려온 그 칸을 새 화면으로 갈아 끼운다 */
+      var nst = histSnap(histDepth);
+      if (typeof pend.y === 'number') nst.y = pend.y;
+      histWrite(nst); histRemember(nst);
+      if (pend.scroll && typeof pend.y === 'number'){
+        try { window.scrollTo(0, pend.y); } catch (e) {}
+        setTimeout(function(){ if (!histApplying && histCur && histCur.d === nst.d) histSave(); }, 1100);
+      }
+      paintAllView();
+      return;
     }
     if (rootBack) histSave();   /* 기본 칸은 부를 모두 접은 상태(op:[])로 정리 */
     paintAllView();
@@ -2824,13 +2868,13 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     var y0 = currentScroll();
     histSave();               /* 지금 화면(스크롤 자리)을 현재 칸에 새기고 */
     showVideoDom(vid, title);
-    if (!histPushState(y0)) histSave();   /* 새 칸(vid) — 뒤로가기로 영상 팝업만 닫힌다 */
+    histFit(null, y0);        /* 한 층 위(팝업) — 뒤로가기로 영상 팝업만 닫힌다 */
   }
   function closeVideo(){
     if (!curVid) return;
     if (histGoBack()) return; /* 우리가 쌓은 칸이면 back → popstate 가 닫는다 */
     hideVideoDom();
-    histSave();
+    histSyncNow();
   }
   if (vp.box) {
     document.addEventListener('click', function(ev){
