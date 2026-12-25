@@ -14,8 +14,8 @@
    2026-12-24 v30: v29에서 첫 화면 맨 아래에 더했던 가족 앱 카드(3대 가족사진 · 비공개 피클 앱으로 여는 버튼)를 사용자 요청으로 완전히 덜어 냄 — 「🎬 가족 이야기 영상」 바로 아래 footer.
    2026-12-26 v31: 「🎬 가족 이야기 영상」 고향 갈래에 「내고향 감나무골 악보」(bt_dcMKU0T8 · 2026-12-26) 추가 — 25편 → 26편 · 고향 6편 → 7편.
    2026-12-26 v32: 「내고향 감나무골 악보」를 「🎬 가족 이야기 영상」 맨 첫 자리(idx 0)로 옮김 — 전체 #1 · 고향 #1 (나머지 25편 순서 그대로, 26편).
-   2026-12-26 v33: 메인(첫 화면)에서 뒤로가기 한 번이면 앱 종료 — 히스토리 칸을 0·1·2층 세 층으로만 쌓고(탭·검색은 1층 갈아 끼움 · 시트·확대·영상 팝업은 한 층 위), '← 전체 보기'는 0층까지 go(-층)으로 되돌림. */
-const CACHE = "jokbo-v33";
+   2026-12-26 v34: ↻ 새로고침 단추 추가(캐시 jokbo-* 비우기 · 새 sw.js 확인 · skipWaiting 메시지 · ?v=시각으로 location.replace) · 다시 열었을 때 밀려 있던 앱 히스토리 칸을 0층(맨 첫 칸)까지 되돌려 심기(Navigation API/state.d) · 빈 칸 popstate 가로채기 제거 · 새 워커 활성 시 첫 화면에서 한 번 다시 열기 · 캐시 이름 jokbo-v34. */
+const CACHE = "jokbo-v34";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -31,6 +31,13 @@ self.addEventListener("activate", (event) => {
     await self.clients.claim();
   })());
 });
+/* ↻ 새로고침 단추가 기다리는 새 워커에게 바로 넘어가라고 알려 온다 (강진투어 sw 와 같은 규약) */
+self.addEventListener("message", (event) => {
+  const data = event && event.data;
+  if (data && data.type === "skipWaiting") {
+    try { self.skipWaiting(); } catch (e) {}
+  }
+});
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -38,10 +45,13 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     try {
+      /* 항상 네트워크에서 새로 받는다(HTTP 캐시도 쓰지 않는다) — 화면을 고치면 바로 반영된다 */
       const fresh = await fetch(req, { cache: "no-store" });
       if (fresh && fresh.ok && fresh.type === "basic") {
         const cache = await caches.open(CACHE);
-        cache.put(req, fresh.clone()).catch(() => {});
+        /* ?v= 같은 쿼리는 빼고 같은 파일 하나로 저장한다 */
+        const key = url.origin + url.pathname;
+        cache.put(new Request(key), fresh.clone()).catch(() => {});
       }
       return fresh;
     } catch (err) {
