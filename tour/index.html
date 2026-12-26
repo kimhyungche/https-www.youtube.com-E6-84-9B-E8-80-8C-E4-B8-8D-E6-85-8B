@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#336600">
+<meta name="theme-color" content="#1E56C5">
 <title>강진투어</title>
 <meta name="description" content="전남 강진 11개 읍·면 전체 안내. 관광지 113곳 · 음식점 491곳 · 카페 95곳 · 숙박 216곳 · 관공서 79곳 · 제과·시장 40곳 · 병원·약국 50곳 · 교통·주유 83곳 · 금융 21곳 · 마트 32곳 · 슈퍼·편의점 81곳 · 동네 생활가게 206곳, 모두 1507곳과 마을 293곳을 골라 주소·운영시간·전화와 네이버 지도·카카오맵·로드뷰·홈페이지, 전화·온라인 예약(56곳)으로 바로 넘어갑니다.">
 <meta name="application-name" content="강진투어">
@@ -18,28 +18,28 @@
 <meta property="og:description" content="강진 11개 읍·면 · 관광지·음식점·카페·숙박·생활편의 1507곳 · 김형채의 강진 영상">
 <meta property="og:type" content="website">
 <style>
-/* 2026-12-27 v44: 깊은 숲 그린(#336600) 테마 — 강진 산과 들의 초록 바탕에 금빛(#FFD84D) 강조.
-   바탕 #336600 → #264D00 그라디언트 · 카드 #244700 · 글은 순백(#FFFFFF)·연한 풀빛(#EAF5DC · #CDE0B8).
+/* 2026-12-27 v45: 코발트 블루(#1E56C5) 테마 — 맑고 깊은 푸른 바탕에 금빛(#FFD84D) 강조.
+   바탕 #1E56C5 → #1847AB → #133A8F 그라디언트 · 카드 #143B91 · 글은 순백(#FFFFFF)·연한 하늘빛(#EAF2FF · #C8DBFC).
    방문자 기기 설정과 상관없이 늘 이 어두운 한 벌(라이트/다크 구분 없음). */
 :root{
-  --ground:#336600;          /* 바탕 — 숲 그린 */
-  --ground2:#2A5200;         /* 안쪽 바탕(빈 목록·설치 단계) */
-  --ground-deep:#264D00;     /* 바탕 아래쪽 그라디언트 끝 */
-  --card:#244700;            /* 카드 바탕 — 한 겹 깊은 초록 */
+  --ground:#1E56C5;          /* 바탕 — 코발트 블루 */
+  --ground2:#1845A8;         /* 안쪽 바탕(빈 목록·설치 단계) */
+  --ground-deep:#133A8F;     /* 바탕 아래쪽 그라디언트 끝 */
+  --card:#143B91;            /* 카드 바탕 — 한 겹 깊은 파랑 */
   --fill:rgba(255,255,255,.09);
   --ink:#FFFFFF;             /* 본문 글 — 순백 */
-  --muted:#CDE0B8;           /* 보조 글 */
-  --faint:#B7CF9F;           /* 가장 옅은 글(카드 위 작은 표찰) */
-  --line:#5A8F29;            /* 카드·칩·단추 테두리 */
-  --line-soft:#46731A;       /* 구분선(머리띠·footer) */
-  --accent:#EAF5DC;          /* 강조 글(연한 풀빛 흰색) */
-  --accent-deep:#1F3D00;     /* 깊은 숲(번호 원·키캡 바탕) */
-  --accent-dark:#163300;
+  --muted:#C8DBFC;           /* 보조 글 */
+  --faint:#AFC9F7;           /* 가장 옅은 글(카드 위 작은 표찰) */
+  --line:#4C7EE3;            /* 카드·칩·단추 테두리 */
+  --line-soft:#3164CC;       /* 구분선(머리띠·footer) */
+  --accent:#EAF2FF;          /* 강조 글(연한 하늘빛 흰색) */
+  --accent-deep:#103078;     /* 깊은 파랑(번호 원·키캡 바탕) */
+  --accent-dark:#0C2560;
   --on-accent:#FFFFFF;
   --gold:#FFD84D;            /* 금빛 강조 */
-  --gold-ink:#132600;        /* 금빛 위 글자 — 깊은 숲 먹 */
+  --gold-ink:#0F2147;        /* 금빛 위 글자 — 깊은 파랑 먹 */
   --gold-line:rgba(255,216,77,.45);
-  --att:#EAF5DC;
+  --att:#EAF2FF;
   --food:#F6D1AD;
   --cafe:#FFDF8A;
   --stay:#B8D4FF;
@@ -50,8 +50,8 @@
   --fin:#DDEE8F;
   --mart:#F9BFE2;
   --super:#D2C4FF;
-  --shop:#EAF5DC;
-  --shadow:0 1px 2px rgba(8,25,0,.35), 0 12px 28px -16px rgba(8,25,0,.65);
+  --shop:#EAF2FF;
+  --shadow:0 1px 2px rgba(3,12,45,.35), 0 12px 28px -16px rgba(3,12,45,.65);
 }
 
 *{box-sizing:border-box}
@@ -60,7 +60,7 @@ html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   background-color:var(--ground);
-  background-image:linear-gradient(180deg, #336600 0%, #2E5A00 48%, #264D00 100%);
+  background-image:linear-gradient(180deg, #1E56C5 0%, #1847AB 48%, #133A8F 100%);
   color:var(--ink);
   font-family:Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   font-size:17px;
@@ -84,9 +84,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   margin:12px 0 0;
   border-radius:22px;
   overflow:hidden;
-  background:linear-gradient(168deg, #336600 0%, #2E5A00 48%, #264D00 100%);
+  background:linear-gradient(168deg, #1E56C5 0%, #1847AB 48%, #133A8F 100%);
   color:var(--on-accent);
-  box-shadow:inset 0 0 0 1px rgba(255,216,77,.32), 0 18px 40px -24px rgba(6,20,0,.85);
+  box-shadow:inset 0 0 0 1px rgba(255,216,77,.32), 0 18px 40px -24px rgba(3,12,45,.85);
 }
 .hero::after{
   content:"";
@@ -113,7 +113,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   color:#FFFFFF;
   text-wrap:balance;
 }
-.hero h1 .thin{display:block;font-size:19px;letter-spacing:.04em;font-weight:500;color:#EAF5DC;margin-top:4px}
+.hero h1 .thin{display:block;font-size:19px;letter-spacing:.04em;font-weight:500;color:#EAF2FF;margin-top:4px}
 .heroRule{
   width:48px;height:2px;margin:10px 0 9px;
   background:linear-gradient(90deg,#FFD84D,rgba(255,216,77,.15));
@@ -126,7 +126,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .heroTag{
   margin:0 0 9px;
   font-size:14.5px;line-height:1.45;font-weight:500;letter-spacing:.005em;
-  color:#EAF5DC;text-wrap:balance;
+  color:#EAF2FF;text-wrap:balance;
 }
 .heroStats{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
 .heroStats > li{display:flex;flex:1 1 auto;min-width:0}
@@ -135,15 +135,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:inline-flex;align-items:center;justify-content:center;gap:3px;
   width:100%;min-height:36px;padding:5px 9px;
   border-radius:999px;
-  background:rgba(15,38,0,.55);
+  background:rgba(8,22,70,.55);
   border:1px solid rgba(255,216,77,.45);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 4px 12px -8px rgba(0,0,0,.6);
   font-size:12.5px;line-height:1.15;font-weight:600;letter-spacing:-.01em;
-  color:#EAF5DC;white-space:nowrap;cursor:pointer;
+  color:#EAF2FF;white-space:nowrap;cursor:pointer;
   transition:background .15s ease, border-color .15s ease, transform .1s ease;
 }
 @media (hover:hover){
-  .heroStats .stat:hover{background:rgba(10,28,0,.78);border-color:rgba(255,216,77,.8)}
+  .heroStats .stat:hover{background:rgba(5,14,52,.78);border-color:rgba(255,216,77,.8)}
 }
 .heroStats .stat:active{transform:scale(.97);background:rgba(255,216,77,.22);border-color:#FFD84D}
 .heroStats .sIc{font-size:13px;line-height:1}
@@ -156,34 +156,34 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-radius:15px;
   padding:0 14px;
   min-height:56px;
-  box-shadow:inset 0 0 0 1px rgba(19,38,0,.12);
+  box-shadow:inset 0 0 0 1px rgba(10,25,70,.12);
 }
-.searchBox .ic{font-size:20px;color:#2F5C00;line-height:1}
+.searchBox .ic{font-size:20px;color:#1847AB;line-height:1}
 .searchBox input{
   flex:1;min-width:0;height:54px;
   border:0;background:none;outline:none;
-  font-size:16.5px;color:#132600;
+  font-size:16.5px;color:#0F2147;
 }
-.searchBox input::placeholder{color:#5E6E50}
+.searchBox input::placeholder{color:#566A8F}
 /* ───────── 🎤 음성 검색 단추 (검색창 오른쪽 · × 지우기 단추와 나란히) ───────── */
 .micBtn{
   flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   min-width:44px;min-height:44px;padding:0 9px;margin-left:2px;
   border-radius:12px;
-  background:rgba(51,102,0,.10);
-  color:#2F5C00;
+  background:rgba(30,86,197,.10);
+  color:#1847AB;
   font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;
   transition:background .15s ease, color .15s ease, transform .1s ease;
 }
 .micBtn:active{transform:scale(.96)}
 .micBtn .micIc{font-size:19px;line-height:1}
 .micBtn .micTxt{display:none}
-.micBtn.listening{background:#FFD84D;color:#132600;animation:micPulse 1.2s ease-in-out infinite}
+.micBtn.listening{background:#FFD84D;color:#0F2147;animation:micPulse 1.2s ease-in-out infinite}
 .micBtn.listening .micIc{display:none}
 .micBtn.listening .micTxt{display:inline}
 .barSearch .micBtn{background:rgba(255,216,77,.14);color:#FFD84D}
-.barSearch .micBtn.listening{background:#FFD84D;color:#132600}
+.barSearch .micBtn.listening{background:#FFD84D;color:#0F2147}
 
 @keyframes micPulse{
   0%,100%{box-shadow:0 0 0 0 rgba(255,216,77,.55)}
@@ -232,12 +232,12 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 .guideBtn:active{transform:scale(.98)}
 .guideBtn .gIc{font-size:17px;line-height:1}
-.guideBtn .gDur{font-size:13px;font-weight:500;color:#EAF5DC;letter-spacing:.02em}
-.guideBtn[aria-pressed="true"]{background:#FFD84D;border-color:#FFD84D;color:#132600}
-.guideBtn[aria-pressed="true"] .gDur{color:#3C5200}
+.guideBtn .gDur{font-size:13px;font-weight:500;color:#EAF2FF;letter-spacing:.02em}
+.guideBtn[aria-pressed="true"]{background:#FFD84D;border-color:#FFD84D;color:#0F2147}
+.guideBtn[aria-pressed="true"] .gDur{color:#0F2147}
 .guideBtn[aria-pressed="true"] .gIc{animation:guidePulse 1.5s ease-in-out infinite}
 @keyframes guidePulse{0%,100%{opacity:1}50%{opacity:.45}}
-.guideNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#EAF5DC;text-align:right}
+.guideNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#EAF2FF;text-align:right}
 
 /* ───────── ↻ 새로고침 단추 (히어로 안 · 음성 안내 옆) ─────────
    홈 화면에 앱으로 설치해 열면 브라우저 새로고침 단추가 없으므로, 앱 안에서 바로 최신 정보를 다시 받는다. */
@@ -259,7 +259,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .refreshBtn[aria-busy="true"]{background:rgba(255,216,77,.24);border-color:#FFD84D}
 .refreshBtn[aria-busy="true"] .rIc{animation:refreshSpin .9s linear infinite}
 @keyframes refreshSpin{to{transform:rotate(360deg)}}
-.refreshNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#EAF5DC;text-align:right}
+.refreshNote{margin:9px 0 0;font-size:13.5px;line-height:1.5;color:#EAF2FF;text-align:right}
 
 /* ───────── 섹션 ───────── */
 .sec{margin-top:30px}
@@ -317,7 +317,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-radius:14px;
   background:var(--card);
   border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(6,20,0,.35);
+  box-shadow:0 1px 2px rgba(3,12,45,.35);
   text-align:left;
   transition:transform .12s ease;
 }
@@ -342,7 +342,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-radius:16px;
   background:var(--card);
   border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(6,20,0,.35);
+  box-shadow:0 1px 2px rgba(3,12,45,.35);
   text-align:left;
   transition:background .12s ease, transform .12s ease;
 }
@@ -357,9 +357,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:flex;align-items:center;gap:11px;
   width:100%;min-height:62px;margin-top:10px;padding:8px 14px;
   border-radius:16px;
-  background:linear-gradient(158deg,#1F3D00 0%,#2B5600 62%,#214300 100%);
+  background:linear-gradient(158deg,#103078 0%,#1845A8 62%,#143B91 100%);
   color:#FFFFFF;
-  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 14px 28px -20px rgba(6,20,0,.95);
+  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 14px 28px -20px rgba(3,12,45,.95);
   text-align:left;
   transition:transform .12s ease;
 }
@@ -374,7 +374,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .shopBar .sbTxt{flex:1;min-width:0}
 .shopBar .sbNm{display:block;font-size:15.5px;font-weight:700;line-height:1.35}
 .shopBar .sbNm b{font-weight:800;color:#FFD84D}
-.shopBar .sbSub{display:block;font-size:12.5px;color:#EAF5DC;margin-top:2px}
+.shopBar .sbSub{display:block;font-size:12.5px;color:#EAF2FF;margin-top:2px}
 .shopBar .sbGo{font-size:19px;color:#FFD84D}
 
 /* ───────── 마을 네비게이션 메뉴 (허브) ───────── */
@@ -384,9 +384,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:flex;align-items:center;gap:11px;
   width:100%;min-height:60px;padding:8px 14px;
   border-radius:16px;
-  background:linear-gradient(158deg,#1F3D00 0%,#2B5600 62%,#214300 100%);
+  background:linear-gradient(158deg,#103078 0%,#1845A8 62%,#143B91 100%);
   color:#FFFFFF;
-  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 14px 28px -20px rgba(6,20,0,.95);
+  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 14px 28px -20px rgba(3,12,45,.95);
   text-align:left;
   transition:transform .12s ease;
 }
@@ -397,7 +397,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 .vilMenu .vTxt{flex:1;min-width:0}
 .vilMenu .vNm{display:block;font-size:15.5px;font-weight:700;line-height:1.35}
-.vilMenu .vSub{display:block;font-size:12.5px;color:#EAF5DC;margin-top:2px}
+.vilMenu .vSub{display:block;font-size:12.5px;color:#EAF2FF;margin-top:2px}
 .vilMenu .vGo{font-size:19px;color:#FFD84D}
 
 /* ───────── 마을 네비게이션 화면 ───────── */
@@ -443,7 +443,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 
 /* ───────── 유튜브 ───────── */
 .vidList{display:grid;gap:9px}
-.vidList .vid{box-shadow:0 1px 2px rgba(6,20,0,.35)}
+.vidList .vid{box-shadow:0 1px 2px rgba(3,12,45,.35)}
 .vid{
   display:flex;align-items:center;gap:12px;
   min-height:58px;padding:9px 12px 9px 9px;
@@ -457,7 +457,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   width:104px;height:58.5px; /* 16:9 — 유튜브 mqdefault(320×180) */
   border-radius:10px;object-fit:cover;
   background:rgba(255,255,255,.09);
-  box-shadow:0 1px 2px rgba(6,20,0,.4);
+  box-shadow:0 1px 2px rgba(3,12,45,.4);
 }
 .vid .txt{flex:1;min-width:0;display:block}
 .vid .vt{display:block;font-size:16.5px;font-weight:600;line-height:1.35}
@@ -467,9 +467,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:flex;align-items:center;justify-content:center;gap:9px;
   min-height:56px;margin-top:12px;
   border-radius:16px;
-  background:linear-gradient(158deg,#1F3D00,#2B5600);
+  background:linear-gradient(158deg,#103078,#1845A8);
   color:#FFFFFF;font-size:16px;font-weight:600;
-  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 12px 26px -18px rgba(6,20,0,.9);
+  box-shadow:inset 0 0 0 1px rgba(255,216,77,.35), 0 12px 26px -18px rgba(3,12,45,.9);
 }
 .channel .yt{font-size:15px;color:#FFD84D}
 
@@ -498,7 +498,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-radius:12px;background:var(--card);border:1px solid var(--line);
 }
 .barSearch input{border:0;background:none;outline:none;flex:1;min-width:0;font-size:15.5px;color:var(--ink)}
-.barSearch input::placeholder{color:#A6BE92}
+.barSearch input::placeholder{color:#A9C3F5}
 .barSearch .ic{color:var(--muted);font-size:16px}
 .listHead{padding:18px 0 4px}
 .listHead h2{font-size:24px;line-height:1.25;letter-spacing:-.01em}
@@ -545,7 +545,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   font-size:12.5px;font-weight:700;letter-spacing:.01em;
   background:var(--fill);color:var(--muted);
 }
-.tag.att{color:var(--att);background:rgba(234,245,220,.14)}
+.tag.att{color:var(--att);background:rgba(234,242,255,.14)}
 .tag.food{color:var(--food);background:rgba(246,209,173,.14)}
 .tag.cafe{color:var(--cafe);background:rgba(255,223,138,.14)}
 .tag.stay{color:var(--stay);background:rgba(184,212,255,.14)}
@@ -556,7 +556,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .tag.fin{color:var(--fin);background:rgba(221,238,143,.14)}
 .tag.mart{color:var(--mart);background:rgba(249,191,226,.14)}
 .tag.super{color:var(--super);background:rgba(210,196,255,.14)}
-.tag.shop{color:var(--shop);background:rgba(234,245,220,.14)}
+.tag.shop{color:var(--shop);background:rgba(234,242,255,.14)}
 .tag.addr{color:var(--gold);background:rgba(255,216,77,.14)}
 
 /* ───────── 입력한 주소 길찾기 카드 ───────── */
@@ -582,7 +582,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .btn.mapN{background:rgba(3,199,90,.20);color:#9BF0BD}
 .btn.mapK{background:rgba(254,229,0,.20);color:#FFE56B}
 .btn.road{background:rgba(255,216,77,.16);color:#FFD84D}
-.btn.tel{background:rgba(234,245,220,.14);color:var(--accent)}
+.btn.tel{background:rgba(234,242,255,.14);color:var(--accent)}
 .btn.tel.resv{background:rgba(255,216,77,.14);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,216,77,.4)}
 .btn.res{background:rgba(255,216,77,.18);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,216,77,.6);font-weight:800}
 .btn.web{background:rgba(184,212,255,.12);color:var(--stay)}
@@ -600,10 +600,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .instBar{
   position:sticky;top:0;z-index:60;
   padding:calc(9px + env(safe-area-inset-top)) 0 9px;
-  background:linear-gradient(150deg,#1F3D00,#2B5600);
+  background:linear-gradient(150deg,#103078,#1845A8);
   color:#FFFFFF;
   border-bottom:1px solid rgba(255,216,77,.45);
-  box-shadow:0 10px 22px -16px rgba(6,20,0,.95);
+  box-shadow:0 10px 22px -16px rgba(3,12,45,.95);
 }
 .instIn{display:flex;align-items:flex-start;gap:6px;max-width:1080px;margin:0 auto;padding:0 8px 0 14px}
 .instCol{flex:1;min-width:0}
@@ -616,7 +616,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   display:block;width:100%;margin-top:10px;
   min-height:46px;padding:0 16px;
   border:0;border-radius:12px;
-  background:#FFD84D;color:#132600;
+  background:#FFD84D;color:#0F2147;
   font:inherit;font-size:15.5px;font-weight:800;letter-spacing:-.01em;
   cursor:pointer;
 }
@@ -637,7 +637,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   cursor:pointer;white-space:nowrap;
 }
 .instVoice:active{transform:translateY(1px)}
-.instVoice[aria-pressed="true"]{background:#FFD84D;border-color:#FFD84D;color:#132600}
+.instVoice[aria-pressed="true"]{background:#FFD84D;border-color:#FFD84D;color:#0F2147}
 .instVoice.instCall{animation:instCallBar 1.3s ease-in-out infinite}
 @keyframes instCallBar{
   0%,100%{box-shadow:0 0 0 0 rgba(255,216,77,.65)}
@@ -649,7 +649,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   position:fixed;inset:0;z-index:200;
   display:flex;align-items:center;justify-content:center;
   padding:18px 14px calc(18px + env(safe-area-inset-bottom));
-  background:rgba(6,18,0,.68);
+  background:rgba(3,10,35,.68);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
 }
 .instCard{
@@ -693,17 +693,17 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   border-radius:16px;
   background:linear-gradient(150deg,#FFD84D,#F0C63A);
   color:var(--gold-ink);font:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;
-  box-shadow:0 10px 22px -14px rgba(6,20,0,.9);
+  box-shadow:0 10px 22px -14px rgba(3,12,45,.9);
   cursor:pointer;transition:transform .12s ease;
 }
 .instBig:active{transform:scale(.985)}
 .instBig .bIc{font-size:20px;line-height:1}
-.instBig[aria-pressed="true"]{background:linear-gradient(150deg,#1F3D00,#2B5600);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,216,77,.45)}
+.instBig[aria-pressed="true"]{background:linear-gradient(150deg,#103078,#1845A8);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,216,77,.45)}
 .instBig[aria-pressed="true"] .bIc{animation:guidePulse 1.5s ease-in-out infinite}
 .instBig.instCall{animation:instCallBig 1.3s ease-in-out infinite}
 @keyframes instCallBig{
-  0%,100%{box-shadow:0 0 0 0 rgba(255,216,77,.6),0 10px 22px -14px rgba(6,20,0,.9)}
-  50%{box-shadow:0 0 0 12px rgba(255,216,77,0),0 10px 22px -14px rgba(6,20,0,.9)}
+  0%,100%{box-shadow:0 0 0 0 rgba(255,216,77,.6),0 10px 22px -14px rgba(3,12,45,.9)}
+  50%{box-shadow:0 0 0 12px rgba(255,216,77,0),0 10px 22px -14px rgba(3,12,45,.9)}
 }
 .instNote{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);text-align:center}
 .instClose{
@@ -719,7 +719,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   position:fixed;inset:0;z-index:210;
   display:flex;align-items:center;justify-content:center;
   padding:16px 12px calc(16px + env(safe-area-inset-bottom));
-  background:rgba(6,18,0,.8);
+  background:rgba(3,10,35,.8);
   -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
 .vidCard{
@@ -821,13 +821,13 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
             <svg viewBox="0 0 100 100" role="img" aria-label="강진군 청자·물결·대지 심볼">
               <defs>
                 <linearGradient id="gjJar" x1=".15" y1="0" x2=".9" y2="1">
-                  <stop offset="0" stop-color="#E6F5C4"/><stop offset=".5" stop-color="#8FC13F"/><stop offset="1" stop-color="#3F6E0E"/>
+                  <stop offset="0" stop-color="#E9F6FA"/><stop offset=".5" stop-color="#9BCDE4"/><stop offset="1" stop-color="#2E6DA6"/>
                 </linearGradient>
                 <linearGradient id="gjGold" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#D9A62B"/>
                 </linearGradient>
               </defs>
-              <circle cx="50" cy="50" r="46.5" fill="#163300" fill-opacity=".42" stroke="url(#gjGold)" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="46.5" fill="#0C2560" fill-opacity=".42" stroke="url(#gjGold)" stroke-width="1.5"/>
               <circle cx="50" cy="50" r="41" fill="none" stroke="#FFD84D" stroke-opacity=".3" stroke-width=".8"/>
               <path d="M19 72 Q50 84 81 72" fill="none" stroke="url(#gjGold)" stroke-width="5.5" stroke-linecap="round"/>
               <path d="M43 25 L57 25 L57 30 C57 34 62 37 65 43 C68 49 69 54 69 59 C69 69 60 76 50 76 C40 76 31 69 31 59 C31 54 32 49 35 43 C38 37 43 34 43 30 Z" fill="url(#gjJar)" stroke="#FFFFFF" stroke-opacity=".35" stroke-width=".8"/>

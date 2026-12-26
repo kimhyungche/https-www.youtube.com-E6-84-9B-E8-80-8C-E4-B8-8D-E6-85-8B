@@ -8,8 +8,8 @@
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#336600",
- "theme_color": "#336600",
+ "background_color": "#1E56C5",
+ "theme_color": "#1E56C5",
  "icons": [
   {
    "src": "tour-icon-192.png",
