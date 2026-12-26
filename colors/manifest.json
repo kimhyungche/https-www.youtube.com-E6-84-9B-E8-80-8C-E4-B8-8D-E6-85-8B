@@ -4,9 +4,11 @@
   "description": "216가지 웹 안전색 + 40가지 자주 쓰는 색 — 256색을 이름이나 #HEX로 찾고 누르면 코드가 바로 복사되는 색상표",
   "lang": "ko",
   "dir": "ltr",
+  "id": "/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/colors/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#181C24",
   "theme_color": "#181C24",
   "icons": [
@@ -14,13 +16,25 @@
       "src": "colors-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "colors-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "colors-icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "colors-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

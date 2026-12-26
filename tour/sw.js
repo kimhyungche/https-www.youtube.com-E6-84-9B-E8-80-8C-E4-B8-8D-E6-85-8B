@@ -23,8 +23,9 @@
   2026-12-26 v28: 삭제된 옛 「내고향 감나무골 악보」 영상을 새로 올린 검은 악보 영상(19XPsUFZ59A)으로 바꿔 62편 그대로 썸네일·링크를 새것으로 갈아 끼우면서 캐시를 올린다.
   2026-12-26 v29: histBoot 추가 — 다시 열었을 때(새로고침·탭 복원·↻) 밀려 있던 히스토리 칸을 0층까지 되돌려 심고, ?v=를 지워도 history.state 를 보존하면서 캐시를 올린다.
   2026-12-27 v31: 테마를 깊은 숲 그린(#336600)으로 바꾸고(바탕 #336600→#264D00·카드 #244700·금빛 #FFD84D) theme-color·manifest 색을 맞추면서 캐시를 올린다.
-  2026-12-27 v32: 테마를 코발트 블루(#1E56C5)로 바꾸고(바탕 #1E56C5→#1847AB→#133A8F·카드 #143B91·금빛 #FFD84D) theme-color·manifest 색을 맞추면서 캐시를 올린다. */
-const CACHE = "gangjin-tour-v32";
+  2026-12-27 v32: 테마를 코발트 블루(#1E56C5)로 바꾸고(바탕 #1E56C5→#1847AB→#133A8F·카드 #143B91·금빛 #FFD84D) theme-color·manifest 색을 맞추면서 캐시를 올린다.
+  2026-12-27 v33: manifest 에 앱마다 겹치지 않는 절대경로 id(…/tour/)를 넣고, 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나누며, 설명의 곳 수를 1,507곳으로 맞추면서 캐시를 올린다. */
+const CACHE = "gangjin-tour-v33";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
