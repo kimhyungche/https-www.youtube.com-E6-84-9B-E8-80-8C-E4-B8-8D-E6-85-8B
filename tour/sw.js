@@ -22,7 +22,7 @@
   2026-12-26 v26: 강진 소개 영상에 빠진 2편(내고향 감나무골 악보·80세 작곡가의 강진의 크리스마스 쇼츠)을 더해 60→62편이 되면서 캐시를 올린다.
   2026-12-26 v28: 삭제된 옛 「내고향 감나무골 악보」 영상을 새로 올린 검은 악보 영상(19XPsUFZ59A)으로 바꿔 62편 그대로 썸네일·링크를 새것으로 갈아 끼우면서 캐시를 올린다.
   2026-12-26 v29: histBoot 추가 — 다시 열었을 때(새로고침·탭 복원·↻) 밀려 있던 히스토리 칸을 0층까지 되돌려 심고, ?v=를 지워도 history.state 를 보존하면서 캐시를 올린다. */
-const CACHE = "gangjin-tour-v29";
+const CACHE = "gangjin-tour-v30";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {
