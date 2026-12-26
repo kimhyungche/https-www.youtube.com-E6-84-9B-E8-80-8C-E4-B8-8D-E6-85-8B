@@ -2253,7 +2253,10 @@
     startNews();
   }
 
-  /* ── 뒤로가기 히스토리 (2026-12-26: 메인에서 뒤로가기 한 번이면 앱 종료) ─────────────────────
+  /* ── 뒤로가기 히스토리 (2026-12-26: 메인에서 뒤로가기 한 번이면 앱 종료 · histBoot 추가) ─────────────────────
+     2026-12-26 (2차): histBoot() — 다시 열었을 때(새로고침·탭 복원) 밀려 있던 우리 앱 칸이 뒤에 남아 있으면
+     Navigation API(또는 history.state.d)로 그 첫 칸까지 되돌아가 거기에 0층을 다시 심는다.
+     빈 상태 popstate 는 더 이상 가로채지 않는다 — 브라우저가 그대로 나가게 둔다.
      안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가되,
      메인(전체 목록 · 검색 닫힘)에서는 뒤로가기를 한 번 누르면 곧바로 앱 밖으로 나간다.
 
@@ -2282,6 +2285,7 @@
   var histRootGoing = false; /* '← 전체 보기'로 0층까지 한 번에 돌아가는 중 */
   var histDrawerY = null;    /* 서랍을 펼치기 직전의 스크롤 자리 */
   var histPending = null;    /* 아래 층으로 내려가며 화면만 새것으로 바꿀 때 popstate 뒤에 갈아 끼울 값 */
+  var histSweeping = false;  /* 2026-12-26: 시작할 때 — 다시 열린 탭에 밀려 있던 지난 칸을 0층까지 되돌리는 중 */
 
   function histScroll(){
     return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0));
@@ -2410,24 +2414,87 @@
     histFit(histView(), histScroll(), histScroll());
   }
 
+  /* 쌓은 것을 모두 놓고 지금 화면을 0층으로 다시 심는다 */
+  function histResetBase(){
+    histDepth = 0; histStack = []; histPending = null;
+    histCur = histMake(0, histView(), 0);
+    histStack[0] = histCur;
+    histWrite(histCur);
+  }
+  /* 같은 앱 주소인가 — 경로(pathname)만 본다 (?v= 값은 무시) */
+  function histSamePageUrl(u){
+    if (!u) return false;
+    try {
+      var a = new URL(u, location.href);
+      return a.origin === location.origin && a.pathname === location.pathname;
+    } catch(e){ return false; }
+  }
+  /* 처음 열 때(새로고침·탭 복원 포함) 0층을 이 탭 히스토리의 '우리 앱 첫 칸'에 심는다. (2026-12-26 · 족보 v34·강진투어 v43과 같은 방식)
+     지난번에 쌓아 둔 우리 앱 칸이 뒤에 남아 있으면(층 위에서 다시 열렸다면) 먼저 그 첫 칸까지 되돌아간 뒤
+     거기에 0층을 다시 심는다 — 그래야 다시 열어도 '메인에서 뒤로가기 한 번 = 앱 밖'. */
+  function histBoot(){
+    histDepth = 0; histStack = []; histPending = null; histApplying = false; histRootGoing = false;
+    var back = 0, entKey = '', navOk = false;
+    /* ① Navigation API(크롬 102+): 이 탭에서 우리 앱 주소가 이어지는 구간의 첫 칸 찾기 */
+    try {
+      if (window.navigation && typeof navigation.entries === "function" && navigation.currentEntry &&
+          typeof navigation.currentEntry.index === "number") {
+        navOk = true;
+        var ents = navigation.entries() || [];
+        var ci = navigation.currentEntry.index;
+        if (ci > 0) {
+          var bi = ci;
+          while (bi > 0 && histSamePageUrl(ents[bi - 1] && ents[bi - 1].url)) bi--;
+          if (bi < ci) { back = ci - bi; entKey = (ents[bi] && ents[bi].key) || ''; }
+        }
+      }
+    } catch(e){ back = 0; entKey = ''; }
+    /* ② Navigation API 가 없는 브라우저에서만 — 히스토리 상태의 층(d)으로 */
+    if (!back && !navOk) {
+      try {
+        var st0 = history.state;
+        if (st0 && st0.yt === 1 && typeof st0.d === "number" && st0.d > 0) back = st0.d;
+      } catch(e){}
+    }
+    if (back > 0) {
+      histSweeping = true;
+      try {
+        if (entKey && window.navigation && navigation.traverseTo) {
+          var pr = navigation.traverseTo(entKey);
+          if (pr && pr.catch) pr.catch(function(){});
+        } else history.go(-back);
+      } catch(e){ histSweeping = false; }
+      if (histSweeping) {
+        /* 기록을 옮기지 못하는 웹뷰 등 — 잠시 뒤에도 그대로면 지금 칸을 0층으로 심는다 */
+        setTimeout(function(){ if (histSweeping) { histSweeping = false; histResetBase(); } }, 900);
+        return;
+      }
+    }
+    histResetBase();
+  }
+  /* 기록을 옮길 수 없을 때: 화면을 직접 기본(전체 목록)으로 되돌린다 */
+  function histRootDirect(){
+    if (histSwOpen() && typeof setSearchOpen === "function"){ try{ setSearchOpen(false, true); }catch(e){} }
+    var drw = histDrawerEl(); if (drw) drw.open = false;
+    resetSearch();
+    try { window.scrollTo(0, 0); } catch(e){}
+    histResetBase();
+    histRootGoing = false;
+  }
   /* 상단 '← 전체 보기' — 쌓아 둔 칸(0~2층)을 0층(전체 목록)까지 한 번에 되돌린다 */
   function histRootBack(){
     if (histApplying || histRootGoing) return;
     var st = null;
     try { st = history.state; } catch(e){}
     if (histDepth > 0 && st && st.yt === 1 && st.d === histDepth){
-      try { histRootGoing = true; histPending = null; history.go(-histDepth); return; } catch(e){ histRootGoing = false; }
+      try {
+        histRootGoing = true; histPending = null; history.go(-histDepth);
+        /* 기록을 옮길 수 없는 웹뷰 — popstate 가 오지 않으면 화면을 직접 되돌린다 */
+        setTimeout(function(){ if (histRootGoing){ histRootGoing = false; histRootDirect(); } }, 600);
+        return;
+      } catch(e){ histRootGoing = false; }
     }
-    /* 기록을 옮길 수 없으면 화면을 직접 기본으로 되돌린다 */
-    if (histSwOpen() && typeof setSearchOpen === "function"){ try{ setSearchOpen(false, true); }catch(e){} }
-    var drw = histDrawerEl(); if (drw) drw.open = false;
-    resetSearch();
-    try { window.scrollTo(0, 0); } catch(e){}
-    histDepth = 0; histStack = []; histPending = null;
-    histCur = histMake(0, histView(), 0);
-    histStack[0] = histCur;
-    histWrite(histCur);
-    histRootGoing = false;
+    histRootDirect();
   }
 
   /* 뒤로가기로 칸이 바뀌었을 때 — 화면을 그 칸의 상태로 되돌린다 */
@@ -2475,24 +2542,19 @@
   }
 
   function histOnPop(ev){
+    if (histSweeping) {
+      /* 시작할 때 밀려 있던 칸을 첫 칸으로 되돌아온 것 — 첫 화면 그대로 두고 이 칸에 0층을 다시 심는다 */
+      histSweeping = false; histPending = null;
+      histResetBase();
+      return;
+    }
     var st = ev && ev.state;
     var pend = histPending;
     histPending = null;
     histRootGoing = false;
     if (!st || st.yt !== 1){
-      if (pend) return;
-      /* 우리 칸이 아닌 빈 상태로 돌아오면 창을 빠져나가지 않고 기본 화면으로 복원한다 */
-      histApplying = true;
-      try {
-        if (histSwOpen() && typeof setSearchOpen === "function"){ try{ setSearchOpen(false, true); }catch(e){} }
-        var drw = histDrawerEl(); if (drw) drw.open = false;
-        resetSearch();
-        histDepth = 0; histStack = [];
-        histCur = histMake(0, histView(), 0);
-        histStack[0] = histCur;
-        histWrite(histCur);
-        try { window.scrollTo(0, 0); } catch(e){}
-      } finally { histApplying = false; }
+      /* 우리 칸이 아닌 빈 상태로 돌아온 것이면 가로채지 않는다 — 브라우저가 그대로 나가게 둔다 (2026-12-26: 족보 v34·강진투어와 같게) */
+      histPending = null;
       return;
     }
     histApplying = true;
@@ -2524,12 +2586,8 @@
       if (sum) sum.addEventListener("click", function(){ histDrawerY = histScroll(); });
     }
     window.addEventListener("popstate", histOnPop);
-    histDepth = 0;
-    histStack = [];
-    histPending = null; histApplying = false;
-    histCur = histMake(0, histView(), 0);
-    histStack[0] = histCur;
-    histWrite(histCur);
+    /* 처음 열 때(새로고침·탭 복원 포함): 밀려 있던 지난 칸이 있으면 첫 칸까지 되돌아가 0층을 심는다 */
+    histBoot();
   }
 
   /* ── 인앱 유튜브 영상 팝업 플레이어 ─────────────────────────
@@ -2731,8 +2789,11 @@
   }
 
   function pushSupported(){
-    return ("serviceWorker" in navigator) && ("PushManager" in window) &&
-           ("Notification" in window) && (location.protocol === "https:");
+    /* 샌드박스 iframe(미니앱 웹뷰 등)에서는 navigator.serviceWorker 접근이 SecurityError 를 던진다 */
+    try {
+      return (!!navigator.serviceWorker) && ("PushManager" in window) &&
+             ("Notification" in window) && (location.protocol === "https:");
+    } catch(e){ return false; }
   }
   function pushIsIOS(){
     return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
@@ -2782,15 +2843,17 @@
       });
       return;
     }
-    navigator.serviceWorker.register("sw.js", {scope: "./", updateViaCache: "none"}).then(function(reg){
-      pushReg = reg;
-      try { reg.update(); } catch(e){}
-      return reg.pushManager.getSubscription();
-    }).then(function(sub){
-      pushSub = sub || null;
-      var granted = (Notification.permission === "granted");
-      paintPush(sub && granted ? "on" : "off");
-    }).catch(function(){ paintPush("off"); });
+    try {
+      navigator.serviceWorker.register("sw.js", {scope: "./", updateViaCache: "none"}).then(function(reg){
+        pushReg = reg;
+        try { reg.update(); } catch(e){}
+        return reg.pushManager.getSubscription();
+      }).then(function(sub){
+        pushSub = sub || null;
+        var granted = (Notification.permission === "granted");
+        paintPush(sub && granted ? "on" : "off");
+      }).catch(function(){ paintPush("off"); });
+    } catch(e){ paintPush("off"); }
 
     pushBtn.addEventListener("click", pushToggle);
     /* 앱을 열 때(로드·포커스·화면 복귀) 아이콘 숫자 배지와 남은 알림을 지운다 */

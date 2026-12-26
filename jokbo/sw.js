@@ -15,8 +15,9 @@
    2026-12-26 v31: 「🎬 가족 이야기 영상」 고향 갈래에 「내고향 감나무골 악보」(2026-12-26) 추가 — 25편 → 26편 · 고향 6편 → 7편.
    2026-12-26 v32: 「내고향 감나무골 악보」를 「🎬 가족 이야기 영상」 맨 첫 자리(idx 0)로 옮김 — 전체 #1 · 고향 #1 (나머지 25편 순서 그대로, 26편).
    2026-12-26 v34: ↻ 새로고침 단추 추가(캐시 jokbo-* 비우기 · 새 sw.js 확인 · skipWaiting 메시지 · ?v=시각으로 location.replace) · 다시 열었을 때 밀려 있던 앱 히스토리 칸을 0층(맨 첫 칸)까지 되돌려 심기(Navigation API/state.d) · 빈 칸 popstate 가로채기 제거 · 새 워커 활성 시 첫 화면에서 한 번 다시 열기 · 캐시 이름 jokbo-v34.
-   2026-12-26 v35: 「🎬 가족 이야기 영상」 맨 첫 자리(idx 0 · 고향 갈래)의 삭제된 옛 「내고향 감나무골 악보」를 새로 올린 검은 악보 영상(19XPsUFZ59A)으로 교체 — 26편 · 고향 7편 그대로 · 캐시 이름 jokbo-v35. */
-const CACHE = "jokbo-v35";
+   2026-12-26 v35: 「🎬 가족 이야기 영상」 맨 첫 자리(idx 0 · 고향 갈래)의 삭제된 옛 「내고향 감나무골 악보」를 새로 올린 검은 악보 영상(19XPsUFZ59A)으로 교체 — 26편 · 고향 7편 그대로 · 캐시 이름 jokbo-v35.
+   2026-12-26 v36: histBoot 보강 — Navigation API 가 있을 때는 state.d 로 되돌리지 않고(이중 되돌림 방지) traverseTo 거부를 잡아 두며, 강진투어·유튜브에도 같은 histBoot 를 이식 · 캐시 이름 jokbo-v36. */
+const CACHE = "jokbo-v36";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
