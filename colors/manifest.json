@@ -1,0 +1,26 @@
+{
+  "name": "256색 색상표",
+  "short_name": "256색상표",
+  "description": "216가지 웹 안전색 + 40가지 자주 쓰는 색 — 256색을 이름이나 #HEX로 찾고 누르면 코드가 바로 복사되는 색상표",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#181C24",
+  "theme_color": "#181C24",
+  "icons": [
+    {
+      "src": "colors-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "colors-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
