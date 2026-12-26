@@ -1,8 +1,9 @@
-/* 256색 색상표 — 캐시 우선(cache-first) 서비스 워커. colors-256-v1
+/* 256색 색상표 — 캐시 우선(cache-first) 서비스 워커. colors-256-v2
    화면·매니페스트·아이콘을 처음 한 번 받아 두고, 그다음부터는 캐시에서 바로 보여 준다.
    (인터넷이 끊겨도 홈 화면 앱이 그대로 열린다.)
-   화면을 고쳐 새로 낼 때는 아래 CACHE 이름의 v1 을 v2, v3 … 로 올린다. */
-const CACHE = "colors-256-v1";
+   화면을 고쳐 새로 낼 때는 아래 CACHE 이름의 v2 를 v3, v4 … 로 올린다.
+   2026-12-27 v2: manifest 에 절대경로 id(…/colors/)를 넣고 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나눠 캐시를 올린다. */
+const CACHE = "colors-256-v2";
 const CORE = [
   "./",
   "./index.html",
