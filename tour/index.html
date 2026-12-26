@@ -1682,7 +1682,10 @@ function goHome(){
   window.scrollTo(0, 0);
 }
 
-/* ── 뒤로가기 히스토리 (2026-12-26 v41: 메인에서 뒤로가기 한 번이면 앱 종료) ──
+/* ── 뒤로가기 히스토리 (2026-12-26 v41: 메인에서 뒤로가기 한 번이면 앱 종료 · v43: histBoot 추가) ──
+   2026-12-26 v43: histBoot() — 다시 열었을 때(새로고침·탭 복원·↻) 밀려 있던 우리 앱 칸이 뒤에 남아 있으면
+   Navigation API(또는 history.state.d)로 그 첫 칸까지 되돌아가 거기에 0층을 다시 심는다.
+   (?v=·popup= 쿼리를 지워도 history.state 는 그대로 둔다 — histBoot 이 다시 열린 층을 읽을 수 있게.)
    ─────────────────────────────────────────────────────────────
    안드로이드 뒤로가기·브라우저 뒤로가기로 창이 닫히지 않고 직전 화면으로 돌아가되,
    메인(허브) 화면에서는 뒤로가기를 한 번 누르면 곧바로 앱 밖(이전 페이지)으로 나간다.
@@ -1713,6 +1716,8 @@ var histStack = [];
 var histCur = null;
 var histApplying = false;
 var histPending = null;   /* 아래 층으로 내려가며 화면만 새것으로 바꿀 때 popstate 뒤에 갈아 끼울 화면 */
+var histSweeping = false; /* 2026-12-26 v43: 시작할 때 — 다시 열린 탭에 밀려 있던 지난 칸을 0층까지 되돌리는 중 */
+var histRootGoing = false; /* '← 전체 보기'로 0층까지 한 번에 되돌아가는 중 */
 
 function histScroll(){
   try { return Math.max(0, Math.round(window.scrollY || window.pageYOffset || 0)); } catch(e){ return 0; }
@@ -1852,18 +1857,74 @@ function histResetBase(){
   histStack[0] = histCur;
   histWrite(histCur);
 }
+/* 같은 앱 주소인가 — 경로(pathname)만 본다 (?v= 값은 무시) */
+function histSamePageUrl(u){
+  if (!u) return false;
+  try {
+    var a = new URL(u, location.href);
+    return a.origin === location.origin && a.pathname === location.pathname;
+  } catch(e){ return false; }
+}
+/* 처음 열 때(새로고침·탭 복원 포함) 0층을 이 탭 히스토리의 '우리 앱 첫 칸'에 심는다. (2026-12-26 v43 · 족보 v34와 같은 방식)
+   지난번에 쌓아 둔 우리 앱 칸이 뒤에 남아 있으면(층 위에서 다시 열렸다면) 먼저 그 첫 칸까지 되돌아간 뒤
+   거기에 0층을 다시 심는다 — 그래야 다시 열어도 '메인에서 뒤로가기 한 번 = 앱 밖'. */
+function histBoot(){
+  histDepth = 0; histStack = []; histPending = null; histApplying = false;
+  var back = 0, entKey = '', navOk = false;
+  /* ① Navigation API(크롬 102+): 이 탭에서 우리 앱 주소가 이어지는 구간의 첫 칸 찾기 */
+  try {
+    if (window.navigation && typeof navigation.entries === "function" && navigation.currentEntry &&
+        typeof navigation.currentEntry.index === "number") {
+      navOk = true;
+      var ents = navigation.entries() || [];
+      var ci = navigation.currentEntry.index;
+      if (ci > 0) {
+        var bi = ci;
+        while (bi > 0 && histSamePageUrl(ents[bi - 1] && ents[bi - 1].url)) bi--;
+        if (bi < ci) { back = ci - bi; entKey = (ents[bi] && ents[bi].key) || ''; }
+      }
+    }
+  } catch(e){ back = 0; entKey = ''; }
+  /* ② Navigation API 가 없는 브라우저에서만 — 히스토리 상태의 층(d)으로 (층 위에서 다시 열렸으면 그만큼 되돌린다) */
+  if (!back && !navOk) {
+    try {
+      var st0 = history.state;
+      if (st0 && st0.gt === 1 && typeof st0.d === "number" && st0.d > 0) back = st0.d;
+    } catch(e){}
+  }
+  if (back > 0) {
+    histSweeping = true;
+    try {
+      if (entKey && window.navigation && navigation.traverseTo) {
+        var pr = navigation.traverseTo(entKey);
+        if (pr && pr.catch) pr.catch(function(){});
+      } else history.go(-back);
+    } catch(e){ histSweeping = false; }
+    if (histSweeping) {
+      /* 기록을 옮기지 못하는 웹뷰 등 — 잠시 뒤에도 그대로면 지금 칸을 0층으로 심는다 */
+      setTimeout(function(){ if (histSweeping) { histSweeping = false; histResetBase(); } }, 900);
+      return;
+    }
+  }
+  histResetBase();
+}
 /* 화면 안의 '← 전체 보기' 단추 — 쌓아 둔 칸(0~2층)을 0층(메인)까지 한 번에 되돌린다 */
 function histRootBack(){
-  if (histApplying) return;
+  if (histApplying || histRootGoing) return;
   if (histDepth > 0){
     try {
       var st = history.state;
       if (st && st.gt === 1 && st.d === histDepth && window.history && history.go){
+        histRootGoing = true;
         histPending = null;
         history.go(-histDepth);
+        /* 기록을 옮길 수 없는 웹뷰(피클 미니앱 등) — popstate 가 오지 않으면 화면을 직접 되돌린다 */
+        setTimeout(function(){
+          if (histRootGoing){ histRootGoing = false; goHome(); histResetBase(); histSyncNow(); }
+        }, 600);
         return;
       }
-    } catch(e){}
+    } catch(e){ histRootGoing = false; }
   }
   goHome();
   histResetBase();
@@ -1916,6 +1977,13 @@ function histApply(st){
   } catch(e){}
 }
 function histOnPop(ev){
+  if (histSweeping) {
+    /* 시작할 때 밀려 있던 칸을 첫 칸으로 되돌아온 것 — 첫 화면 그대로 두고 이 칸에 0층을 다시 심는다 */
+    histSweeping = false; histPending = null;
+    histResetBase();
+    return;
+  }
+  histRootGoing = false;
   var st = ev && ev.state;
   if (!st || st.gt !== 1) { histPending = null; return; }
   var pend = histPending;
@@ -1940,14 +2008,11 @@ function histOnPop(ev){
     } catch(e){}
   }
 }
-/* 처음 허브 화면을 0번째 칸(0층)으로 적어 둔다 */
+/* 처음 허브 화면을 0번째 칸(0층)으로 적어 둔다 (v43: 다시 열렸으면 밀린 칸부터 histBoot 가 0층으로 정리한다) */
 function histInit(){
   try { if (window.history && "scrollRestoration" in history) history.scrollRestoration = "manual"; } catch(e){}
   try { window.addEventListener("popstate", histOnPop); } catch(e){}
-  histDepth = 0; histStack = []; histPending = null; histApplying = false;
-  histCur = histMake(0, histView(), 0);
-  histStack[0] = histCur;
-  histWrite(histCur);
+  histBoot();
 }
 
 /* ── 사건 연결 ── */
@@ -2313,7 +2378,8 @@ function instStripQuery(){
     const clean = pn + (parts.length ? "?" + parts.join("&") : "") +
                   String((typeof location !== "undefined" && location.hash) || "");
     if (typeof history !== "undefined" && history && typeof history.replaceState === "function"){
-      history.replaceState(null, "", clean);
+      /* v43: state 를 지우지 않는다 — histBoot 이 다시 열린 층(history.state.d)을 읽을 수 있게 그대로 둔다 */
+      history.replaceState(history.state || null, "", clean);
     }
   } catch(e){}
 }
@@ -2747,7 +2813,8 @@ function stripRefreshQuery(){
     const clean = pn + (parts.length ? "?" + parts.join("&") : "") +
                   String((typeof location !== "undefined" && location.hash) || "");
     if (typeof history !== "undefined" && history && typeof history.replaceState === "function"){
-      history.replaceState(null, "", clean);
+      /* v43: state 를 지우지 않는다 — histBoot 이 다시 열린 층(history.state.d)을 읽을 수 있게 그대로 둔다 */
+      history.replaceState(history.state || null, "", clean);
     }
   } catch(e){}
 }

@@ -2753,21 +2753,23 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
      되돌아간 뒤 거기에 0층을 다시 심는다 — 그래야 메인에서 뒤로가기 한 번에 앱 밖으로 나간다. */
   function histBoot(){
     histDepth = 0; histStack = []; histCur = null; histPending = null; histApplying = false;
-    var back = 0, entKey = '';
+    var back = 0, entKey = '', navOk = false;
     /* ① Navigation API(크롬 102+): 이 탭에서 우리 앱 주소가 이어지는 구간의 첫 칸 찾기 */
     try {
-      if (window.navigation && typeof navigation.entries === 'function' && navigation.currentEntry) {
+      if (window.navigation && typeof navigation.entries === 'function' && navigation.currentEntry &&
+          typeof navigation.currentEntry.index === 'number') {
+        navOk = true;
         var ents = navigation.entries() || [];
         var ci = navigation.currentEntry.index;
-        if (typeof ci === 'number' && ci > 0) {
+        if (ci > 0) {
           var bi = ci;
           while (bi > 0 && histSamePageUrl(ents[bi - 1] && ents[bi - 1].url)) bi--;
           if (bi < ci) { back = ci - bi; entKey = (ents[bi] && ents[bi].key) || ''; }
         }
       }
     } catch (e) { back = 0; entKey = ''; }
-    /* ② Navigation API 가 없으면 히스토리 상태의 층(d)으로 — 층 위에서 다시 열렸으면 그만큼 되돌린다 */
-    if (!back) {
+    /* ② Navigation API 가 없는 브라우저에서만 히스토리 상태의 층(d)으로 — 층 위에서 다시 열렸으면 그만큼 되돌린다 */
+    if (!back && !navOk) {
       try {
         var st0 = history.state;
         if (st0 && st0.jokbo === 1 && typeof st0.d === 'number' && st0.d > 0) back = st0.d;
@@ -2776,8 +2778,10 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     if (back > 0) {
       histSweeping = true;
       try {
-        if (entKey && window.navigation && navigation.traverseTo) navigation.traverseTo(entKey);
-        else history.go(-back);
+        if (entKey && window.navigation && navigation.traverseTo) {
+          var pr = navigation.traverseTo(entKey);
+          if (pr && pr.catch) pr.catch(function(){});
+        } else history.go(-back);
       } catch (e) { histSweeping = false; }
       if (histSweeping) {
         /* 기록을 옮기지 못하는 웹뷰 등 — 잠시 뒤에도 그대로면 지금 칸을 0층으로 심는다 */
@@ -3097,10 +3101,13 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
         } catch (e) {}
         window.addEventListener('load', function(){
           /* GitHub Pages·브라우저 캐시가 sw.js를 오래 쥐지 않도록 updateViaCache:none으로 등록하고,
-             등록 직후 한 번 더 업데이트를 확인한다. */
-          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-            .then(function(reg){ try { if (reg && reg.update) reg.update().catch(function(){}); } catch (e) {} })
-            .catch(function(){});
+             등록 직후 한 번 더 업데이트를 확인한다.
+             v36: 샌드박스 웹뷰(피클 미니앱 iframe 등)에서는 navigator.serviceWorker 접근이 SecurityError 를 던지므로 try 로 감싼다. */
+          try {
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+              .then(function(reg){ try { if (reg && reg.update) reg.update().catch(function(){}); } catch (e) {} })
+              .catch(function(){});
+          } catch (e) {}
         });
       }
     }
