@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#16120e">
+<meta name="theme-color" content="#163E96">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="김형채 유튜브">
@@ -29,48 +29,28 @@
 <meta name="twitter:image" content="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/logo.jpg">
 <style>
   :root{
-    --paper:#f5eddd;
-    --paper-2:#fbf6ea;
-    --paper-veil:rgba(245,237,221,.93);
-    --card:#fffdf6;
-    --ink:#241f1a;
-    --ink-soft:#544a3c;
-    --muted:#83755e;
-    --line:#ddcfb3;
-    --line-soft:#e9dfc9;
-    --brass:#96662a;
-    --brass-2:#c8a468;
-    --brass-ink:#fffaf0;
-    --mark:rgba(200,164,104,.42);
-    /* 새 영상 띠가 반짝일 때의 빛 — 2026-12-16에 한 단계 밝게 키웠다 */
-    --pulse-face:#e9c489;        /* '새 영상' 배지 바탕 */
-    --pulse-face-ink:#2a1c08;    /* 그 위 글자 */
-    --pulse-btn:#f7ecd2;         /* '소식 듣기' 단추 바탕 */
-    --pulse-ring:rgba(200,164,104,.58);
-    --pulse-halo:rgba(200,164,104,.40);
-    --shadow:0 1px 0 rgba(90,70,40,.05), 0 14px 30px -24px rgba(70,48,16,.6);
+    /* 2026-12-27: 사파이어 블루(#163E96) — 초록·갈색 기가 섞이지 않은 또렷한 청색 테마 (한 벌만 둔다) */
+    --paper:#163E96;
+    --paper-2:#103078;
+    --paper-veil:rgba(22,62,150,.94);
+    --card:#102D70;
+    --ink:#FFFFFF;
+    --ink-soft:#E4EEFF;
+    --muted:#C0D4FA;
+    --line:#3D68C4;
+    --line-soft:#254DA3;
+    --brass:#FFD84D;
+    --brass-2:#E0B43B;
+    --brass-ink:#10204A;
+    --mark:rgba(96,146,255,.46);
+    /* 새 영상 띠가 반짝일 때의 빛 — 금빛(#FFD84D) 계열 */
+    --pulse-face:#FFE680;        /* '새 영상' 배지 바탕 */
+    --pulse-face-ink:#10204A;    /* 그 위 글자 */
+    --pulse-btn:#1A47A4;         /* '소식 듣기' 단추 바탕 */
+    --pulse-ring:rgba(255,216,77,.58);
+    --pulse-halo:rgba(255,216,77,.36);
+    --shadow:0 1px 0 rgba(255,255,255,.06), 0 14px 30px -24px rgba(4,20,64,.85);
   }
-:root{
-  --paper:#16120e;
-  --paper-2:#1d1712;
-  --paper-veil:rgba(22,18,14,.93);
-  --card:#231d16;
-  --ink:#f1e8d7;
-  --ink-soft:#d3c6ae;
-  --muted:#a6957a;
-  --line:#3a2f24;
-  --line-soft:#2a221a;
-  --brass:#dcb176;
-  --brass-2:#8c6a3c;
-  --brass-ink:#231a10;
-  --mark:rgba(220,177,118,.3);
-  --pulse-face:#f6dfb4;
-  --pulse-face-ink:#241a0d;
-  --pulse-btn:#33291c;
-  --pulse-ring:rgba(240,203,146,.52);
-  --pulse-halo:rgba(240,203,146,.34);
-  --shadow:0 14px 30px -24px rgba(0,0,0,.9);
-}
 
 
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
@@ -80,9 +60,9 @@
     color:var(--ink);
     background-color:var(--paper);
     background-image:
-      radial-gradient(120% 60% at 18% -10%, rgba(198,164,110,.14), transparent 62%),
-      radial-gradient(90% 50% at 100% 0%, rgba(150,102,42,.07), transparent 60%),
-      repeating-linear-gradient(0deg, rgba(130,102,64,.028) 0 1px, transparent 1px 3px);
+      radial-gradient(120% 60% at 18% -10%, rgba(96,146,255,.30), transparent 62%),
+      radial-gradient(90% 50% at 100% 0%, rgba(16,48,120,.42), transparent 60%),
+      linear-gradient(180deg, #163E96 0%, #133686 45%, #103078 100%);
     font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size:17px;
     line-height:1.5;
@@ -118,7 +98,7 @@
   .hero-logo{
     width:78px; height:78px; border-radius:50%; object-fit:cover; flex:none;
     border:2px solid var(--brass-2);
-    box-shadow:0 4px 12px -6px rgba(0,0,0,.45);
+    box-shadow:0 4px 12px -6px rgba(4,20,64,.55);
   }
   .hero-titles{min-width:0;}
   h1{
@@ -151,7 +131,7 @@
     font-size:14.5px;
     font-weight:700;
     letter-spacing:.01em;
-    box-shadow:0 6px 16px -12px rgba(70,44,10,.9);
+    box-shadow:0 6px 16px -12px rgba(4,20,64,.9);
   }
   .channel-btn:active{transform:translateY(1px);}
   .channel-btn svg{width:15px; height:15px; fill:currentColor;}
@@ -167,7 +147,7 @@
     border:1px solid var(--brass-2);
     border-radius:16px;
     background:
-      radial-gradient(130% 120% at 0% 0%, rgba(200,164,104,.20), transparent 62%),
+      radial-gradient(130% 120% at 0% 0%, rgba(120,165,255,.24), transparent 62%),
       linear-gradient(168deg, var(--card), var(--paper-2));
     box-shadow:var(--shadow);
     overflow:hidden;
@@ -239,7 +219,7 @@
       background-color:var(--brass);
       color:var(--brass-ink);
       border-color:var(--brass-2);
-      box-shadow:0 0 0 0 rgba(200,164,104,0);
+      box-shadow:0 0 0 0 rgba(255,216,77,0);
       transform:scale(1);
     }
     50%{
@@ -255,7 +235,7 @@
       background-color:var(--paper-2);
       color:var(--brass);
       border-color:var(--brass-2);
-      box-shadow:0 0 0 0 rgba(200,164,104,0);
+      box-shadow:0 0 0 0 rgba(255,216,77,0);
     }
     50%{
       background-color:var(--pulse-btn);
@@ -352,7 +332,7 @@
     background:var(--card); color:var(--ink);
     font-family:inherit; font-size:15px; font-weight:700; line-height:1.2;
     white-space:nowrap; cursor:pointer;
-    box-shadow:0 1px 0 rgba(90,70,40,.05);
+    box-shadow:0 1px 0 rgba(4,20,64,.25);
   }
   .allview:active{ transform:translateY(1px); background:var(--paper-2); }
   .allstate{
@@ -433,7 +413,7 @@
     border-radius:10px;
     overflow:hidden;
     border:1px solid var(--line);
-    background:#1e1913;
+    background:#0B2058;
     display:block;
   }
   .thumb-box img{
@@ -447,7 +427,7 @@
     margin-top:4px;
     font-size:12.5px;
   }
-  .row:active{background:rgba(150,102,42,.07);}
+  .row:active{background:rgba(120,165,255,.18);}
   .spine{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
     width:54px; height:66px;
@@ -534,10 +514,10 @@
   }
   .vol .vc{font-size:10px; line-height:1.2; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap;}
   .vol[aria-current="page"]{
-    background:linear-gradient(180deg, var(--brass), #7f5620);
+    background:linear-gradient(180deg, var(--brass), var(--brass-2));
     border-color:var(--brass);
     color:var(--brass-ink);
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.18), 0 8px 16px -14px rgba(70,44,10,.9);
+    box-shadow:inset 0 -3px 0 rgba(80,55,0,.22), 0 8px 16px -14px rgba(4,20,64,.9);
   }
   .vol[aria-current="page"] .vc{color:var(--brass-ink); opacity:.82;}
   .vol:active{transform:translateY(1px);}
@@ -684,13 +664,13 @@
     padding-top:calc(12px + env(safe-area-inset-top));
     padding-bottom:calc(12px + env(safe-area-inset-bottom));
   }
-  .vplayer-bg{ position:absolute; inset:0; background:rgba(16,11,5,.74); }
+  .vplayer-bg{ position:absolute; inset:0; background:rgba(4,14,44,.78); }
   .vplayer-card{
     position:relative; width:100%; max-width:680px; max-height:100%;
     display:flex; flex-direction:column;
     background:var(--card); color:var(--ink);
     border:1px solid var(--brass-2); border-radius:18px;
-    box-shadow:0 24px 60px -18px rgba(0,0,0,.7);
+    box-shadow:0 24px 60px -18px rgba(4,14,44,.7);
   }
   .vplayer-head{
     display:flex; align-items:flex-start; gap:10px;
@@ -789,7 +769,7 @@
     background:var(--paper-2); color:var(--brass);
     font-family:inherit; font-size:14.5px; font-weight:700; letter-spacing:.01em;
     cursor:pointer; user-select:none;
-    box-shadow:0 1px 0 rgba(90,70,40,.05);
+    box-shadow:0 1px 0 rgba(4,20,64,.25);
   }
   .push-btn:active{transform:translateY(1px);}
   .push-btn[disabled]{opacity:.65; cursor:default;}
