@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#181C24">
+<title>🎨 256색 색상표</title>
+<meta name="description" content="216가지 웹 안전색 + 40가지 자주 쓰는 색, 모두 256색. 색 이름이나 #HEX로 찾고 누르면 코드가 바로 복사됩니다.">
+<meta name="application-name" content="256색 색상표">
+<meta name="apple-mobile-web-app-title" content="256색상표">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="colors-icon-192.png">
+<link rel="apple-touch-icon" href="colors-icon-192.png">
+<style>
+:root{
+  --bg:#181C24;          /* 어느 색을 놓아도 색이 그대로 보이는 중성 짙은 회청색 바탕 */
+  --fill:#232936;        /* 검색창·칩·버튼 */
+  --text:#F3F5F8;
+  --quiet:#BCC6D5;
+  --faint:#9AA5B8;
+  --key:#F3F5F8;         /* 선택된 칩·주요 동작 */
+  --on-key:#14181F;
+  --pad:14px;
+  --sans:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono","Barlow Condensed",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.45;
+  font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;}
+[hidden]{display:none!important}
+svg.glyph{display:block;width:20px;height:20px;flex:0 0 auto;color:inherit}
+@media (min-width:720px){:root{--pad:24px}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--pad) calc(36px + env(safe-area-inset-bottom));}
+
+/* 머리말 */
+.head{padding:calc(18px + env(safe-area-inset-top)) 2px 10px;}
+.title{margin:0;font-size:clamp(26px,7.4vw,33px);font-weight:800;line-height:1.18;letter-spacing:-.02em;
+  color:#F5F7FA;text-wrap:balance;}
+.lead{margin:7px 0 0;font-size:15px;font-weight:600;line-height:1.5;color:var(--quiet);}
+.lead b{font-weight:800;color:var(--text)}
+
+/* 머리 위로 붙어 있는 미리보기·검색·분류 칸 */
+#dockSentinel{height:1px;margin-bottom:-1px}
+.dock{position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 0 6px;}
+.dock.stuck{padding-top:calc(8px + env(safe-area-inset-top));margin-bottom:calc(-1 * env(safe-area-inset-top));}
+
+/* 선택한 색 미리보기 판 */
+.preview{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;
+  min-height:112px;padding:11px 16px 12px;border-radius:20px;text-align:left;
+  background:#163E96;color:#FFFFFF;position:relative;overflow:hidden;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(255,255,255,.10);
+  transition:transform .12s ease-out,background-color .16s ease-out,color .16s ease-out;cursor:pointer;}
+.preview:active{transform:scale(.985)}
+.preview:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+.p-left{display:flex;flex-direction:column;min-width:0}
+.p-name{font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-hex{font-family:var(--mono);font-size:clamp(27px,8.2vw,37px);font-weight:700;line-height:1.1;letter-spacing:-.01em;
+  -webkit-user-select:text;user-select:text;cursor:text}
+.p-rgb{font-family:var(--mono);font-size:14px;font-weight:600;line-height:1.35;white-space:nowrap}
+.p-samples{display:flex;flex-direction:column;gap:5px;text-align:left}
+.samp{display:flex;flex-direction:column;line-height:1.12}
+.samp-tag{font-size:11.5px;font-weight:700;line-height:1.2}
+.samp-txt{font-size:clamp(19px,5.4vw,22px);font-weight:800;line-height:1.15;letter-spacing:.01em;white-space:nowrap}
+.samp-white{color:#FFFFFF}
+.samp-yellow{color:#FFD84D}
+
+/* 검색 */
+.search{display:flex;gap:8px;align-items:center;margin-top:10px}
+.search-box{position:relative;flex:1 1 auto;min-width:0}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--quiet);pointer-events:none}
+#q{display:block;width:100%;height:50px;padding:0 14px 0 44px;border:0;border-radius:14px;background:var(--fill);color:var(--text);
+  font:inherit;font-size:17px;font-weight:600;letter-spacing:-.01em;outline:none;appearance:none;-webkit-appearance:none;caret-color:#FFD84D;}
+#q::placeholder{color:var(--faint);font-weight:500}
+#q:focus{box-shadow:0 0 0 2px var(--key)}
+.clear{flex:0 0 auto;height:50px;padding:0 16px;border-radius:14px;background:var(--fill);color:#E7ECF3;font-size:15px;font-weight:700;
+  transition:transform .12s ease-out}
+.clear:active{transform:scale(.96)}
+
+/* 분류 칩 */
+.chips{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;margin:10px calc(var(--pad) * -1) 0;
+  padding:2px var(--pad) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:46px;padding:0 17px;border-radius:999px;background:var(--fill);color:#DDE3ED;
+  font-size:16px;font-weight:700;white-space:nowrap;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out;}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.chip:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+
+/* 결과 줄 */
+.status{margin:10px 2px 12px;font-size:14px;font-weight:600;color:var(--quiet);line-height:1.45;min-height:20px}
+
+/* 색 타일 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:10px;row-gap:14px}
+@media (max-width:349px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}}
+.tile{display:flex;flex-direction:column;min-width:0;text-align:left;border-radius:14px;}
+.tile:focus-visible{outline:2.5px solid var(--key);outline-offset:3px}
+.swatch{position:relative;display:flex;align-items:center;justify-content:center;height:92px;border-radius:14px;
+  background:var(--sw);color:var(--fg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);overflow:hidden;
+  transition:transform .12s ease-out;}
+.tile:active .swatch{transform:scale(.96)}
+.hex{font-family:var(--mono);font-size:21px;font-weight:700;line-height:1;letter-spacing:.005em;
+  -webkit-user-select:text;user-select:text}
+.check{position:absolute;top:7px;right:7px;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--fg);color:var(--sw);opacity:0;transform:scale(.5);
+  transition:transform .14s ease-out,opacity .14s ease-out;}
+.check::before{content:"";display:block;width:6px;height:11px;border:solid currentColor;border-width:0 2.6px 2.6px 0;
+  transform:rotate(42deg) translate(-1px,-1px);}
+.tile.is-sel .check{opacity:1;transform:scale(1)}
+.tile.is-sel .swatch{outline:2.5px solid #F4EFE2;outline-offset:2px}
+.tile-label{display:flex;align-items:center;height:21px;margin-top:7px;padding:0 2px;font-size:15px;font-weight:700;line-height:1.2;
+  color:#E7ECF3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tile-label.rgb{font-family:var(--mono);font-size:12.5px;font-weight:600;color:#AAB5C6;letter-spacing:0}
+@media (max-width:349px){
+  .tile-label{font-size:13.5px}
+  .tile-label.rgb{font-size:11.5px}
+  .hex{font-size:19px}
+}
+
+/* 결과 없음 */
+.empty{grid-column:1 / -1;padding:46px 12px 60px;text-align:center}
+.empty-big{margin:0;font-size:21px;font-weight:800;color:var(--text)}
+.empty-sub{margin:8px 0 20px;font-size:15px;font-weight:600;color:var(--quiet)}
+.btn-reset{height:52px;padding:0 24px;border-radius:999px;background:var(--key);color:var(--on-key);font-size:16.5px;font-weight:800;
+  transition:transform .12s ease-out}
+.btn-reset:active{transform:scale(.96)}
+
+.foot{margin:26px 2px 0;text-align:center;color:var(--faint);font-size:13px;font-weight:600;line-height:1.55}
+
+/* 복사 알림 */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:11px;
+  max-width:calc(100vw - 24px);padding:13px 22px 13px 16px;border-radius:999px;background:#0B0E14;color:#FFFFFF;
+  font-size:clamp(19px,5.2vw,23px);font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;
+  box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18);
+  transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .18s ease-out,opacity .16s ease-out,visibility 0s linear .18s;}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;
+  transition:transform .18s ease-out,opacity .16s ease-out,visibility 0s}
+.toast-dot{width:24px;height:24px;border-radius:50%;flex:0 0 auto;background:#163E96;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1 class="title">🎨 256색 색상표</h1>
+    <p class="lead">216가지 웹 안전색 + 40가지 자주 쓰는 색. 색을 한 번 누르면 <b>#코드</b>가 바로 복사됩니다.</p>
+  </header>
+
+  <div id="dockSentinel" aria-hidden="true"></div>
+  <div class="dock" id="dock">
+    <div class="preview" id="preview" role="button" tabindex="0" aria-label="선택한 색 복사">
+      <span class="p-left">
+        <span class="p-name" id="pName">사파이어 블루</span>
+        <span class="p-hex" id="pHex">#163E96</span>
+        <span class="p-rgb" id="pRgb">RGB(22, 62, 150)</span>
+      </span>
+      <span class="p-samples" aria-hidden="true">
+        <span class="samp"><span class="samp-tag">흰 글자</span><span class="samp-txt samp-white">가나다 ♩</span></span>
+        <span class="samp"><span class="samp-tag">노란 글자</span><span class="samp-txt samp-yellow">가나다 ♩</span></span>
+      </span>
+    </div>
+
+    <div class="search" role="search">
+      <div class="search-box">
+        <svg class="glyph search-ico" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="색 이름·#HEX 검색" aria-label="색 이름 또는 #HEX 검색">
+      </div>
+      <button class="clear" id="clear" type="button" hidden>지우기</button>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="색 분류"></div>
+  </div>
+
+  <p class="status" id="status">전체 256가지 · 색을 누르면 바로 복사</p>
+  <div class="grid" id="grid" role="group" aria-label="색상 타일"></div>
+  <p class="foot">216가지 웹 안전색과 40가지 자주 쓰는 색, 모두 256가지.<br>복사한 코드는 원하는 곳에 길게 눌러 ‘붙여넣기’ 하면 됩니다.<br>혹시 복사가 안 되면 코드를 길게 눌러 직접 선택할 수 있어요.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-dot" id="toastDot" aria-hidden="true"></span><span id="toastText"></span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 256색 자료: 216 웹 안전색 + 40 자주 쓰는 색 ─────────────────────── */
+  var LS_KEY = 'color256_last';
+  var STEPS = ['00', '33', '66', '99', 'CC', 'FF'];
+  var BONUS = [
+    // 우리 대표 색 (시그니처 11색)
+    ['#163E96', '사파이어 블루'],
+    ['#1E56C5', '코발트 블루'],
+    ['#102A6B', '로열 딥 블루'],
+    ['#0D1B2A', '딥 네이비'],
+    ['#121518', '블랙 악보'],
+    ['#17463C', '강진 청자 녹색'],
+    ['#0F2F28', '포레스트'],
+    ['#C8A45D', '앤틱 골드'],
+    ['#FFD84D', '강조 노랑'],
+    ['#F4EFE2', '크림 한지'],
+    ['#D93A2B', '포인트 레드'],
+    // 고운 회색 단계 10색
+    ['#0B0B0B', '먹색'],
+    ['#1C1C1C', '차콜 그레이'],
+    ['#262626', '다크 그레이'],
+    ['#404040', '미드 그레이'],
+    ['#6E6E6E', '스모크 그레이'],
+    ['#8A8A8A', '실버 그레이'],
+    ['#A8A8A8', '라이트 그레이'],
+    ['#D9D9D9', '페일 그레이'],
+    ['#E8E8E8', '안개 그레이'],
+    ['#F7F7F7', '스노우 화이트'],
+    // 한국 UI에서 자주 쓰는 색 19색
+    ['#3182F6', '토스 블루'],
+    ['#FEE500', '카카오 옐로'],
+    ['#03C75A', '네이버 그린'],
+    ['#FF6B6B', '코랄 레드'],
+    ['#4E5968', '슬레이트 그레이'],
+    ['#8B95A1', '쿨 그레이'],
+    ['#F2F4F6', '쿨 라이트 그레이'],
+    ['#7C3AED', '바이올렛'],
+    ['#EC4899', '핫 핑크'],
+    ['#10B981', '에메랄드'],
+    ['#F59E0B', '앰버'],
+    ['#EF4444', '브라이트 레드'],
+    ['#3B82F6', '스카이 블루'],
+    ['#1F2937', '차콜 네이비'],
+    ['#2563EB', '로열 블루'],
+    ['#0EA5E9', '오션 블루'],
+    ['#14B8A6', '틸 그린'],
+    ['#F97316', '오렌지'],
+    ['#A855F7', '퍼플']
+  ];
+
+  var CAT_NAME = {blue:'파랑', green:'녹색', red:'빨강·분홍', warm:'노랑·주황', purple:'보라', gray:'회색·흑백'};
+  var CHIPS = [
+    {id:'all',    label:'전체 (256)'},
+    {id:'fav',    label:'자주 쓰는 색'},
+    {id:'blue',   label:'파랑'},
+    {id:'green',  label:'녹색'},
+    {id:'red',    label:'빨강·분홍'},
+    {id:'warm',   label:'노랑·주황'},
+    {id:'purple', label:'보라'},
+    {id:'gray',   label:'회색·흑백'}
+  ];
+
+  function parseHex(hex){
+    var n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function toHsl(r, g, b){
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    var l = (max + min) / 510;
+    if (d === 0) return [0, 0, l];
+    var s = d / (255 - Math.abs(max + min - 255));
+    var h;
+    if (max === r) h = ((g - b) / d) % 6;
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+    if (h < 0) h += 360;
+    return [h, s, l];
+  }
+  function relLum(r, g, b){
+    function ch(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+  }
+  function catOf(h, s, d){
+    if (s < 0.16 || d <= 12) return 'gray';
+    if (h >= 318 || h < 20) return 'red';
+    if (h < 65) return 'warm';
+    if (h < 180) return 'green';
+    if (h < 250) return 'blue';
+    return 'purple';
+  }
+  function makeColor(hex, name, isBonus){
+    var rgb = parseHex(hex), hsl = toHsl(rgb[0], rgb[1], rgb[2]);
+    var chroma = Math.max(rgb[0], rgb[1], rgb[2]) - Math.min(rgb[0], rgb[1], rgb[2]);
+    return {
+      hex: hex, name: name || '', isBonus: !!isBonus,
+      r: rgb[0], g: rgb[1], b: rgb[2], h: hsl[0], s: hsl[1], l: hsl[2],
+      cat: catOf(hsl[0], hsl[1], chroma),
+      fg: relLum(rgb[0], rgb[1], rgb[2]) > 0.179 ? '#000000' : '#FFFFFF'
+    };
+  }
+
+  var bonusColors = BONUS.map(function(b){ return makeColor(b[0].toUpperCase(), b[1], true); });
+  var webColors = [];
+  for (var ri = 0; ri < 6; ri++)
+    for (var gi = 0; gi < 6; gi++)
+      for (var bi = 0; bi < 6; bi++)
+        webColors.push(makeColor('#' + STEPS[ri] + STEPS[gi] + STEPS[bi], '', false));
+  // 웹 안전색은 무지개 순서(빨강→주황→노랑→초록→파랑→보라), 회색은 마지막에 밝은 순으로
+  webColors.sort(function(a, b){
+    var ag = a.cat === 'gray', bg = b.cat === 'gray';
+    if (ag !== bg) return ag ? 1 : -1;
+    if (ag) return (a.l - b.l) || (a.r - b.r);
+    return (a.h - b.h) || (a.l - b.l) || (a.s - b.s);
+  });
+  var ALL = bonusColors.concat(webColors);
+  var BY_HEX = new Map(ALL.map(function(c){ return [c.hex, c]; }));
+
+  /* ── 화면 요소 ─────────────────────────────────────────────────────── */
+  var grid = document.getElementById('grid');
+  var statusEl = document.getElementById('status');
+  var chipsEl = document.getElementById('chips');
+  var qInput = document.getElementById('q');
+  var clearBtn = document.getElementById('clear');
+  var preview = document.getElementById('preview');
+  var pName = document.getElementById('pName');
+  var pHex = document.getElementById('pHex');
+  var pRgb = document.getElementById('pRgb');
+  var toast = document.getElementById('toast');
+  var toastDot = document.getElementById('toastDot');
+  var toastText = document.getElementById('toastText');
+  var dock = document.getElementById('dock');
+  var sentinel = document.getElementById('dockSentinel');
+
+  var state = {chip:'all', query:'', selected:'#163E96'};
+  try {
+    var saved = localStorage.getItem(LS_KEY);
+    if (saved && BY_HEX.has(saved)) state.selected = saved;
+  } catch (e) {}
+
+  /* ── 분류 칩 ───────────────────────────────────────────────────────── */
+  function buildChips(){
+    chipsEl.innerHTML = CHIPS.map(function(ch){
+      return '<button class="chip" type="button" data-chip="' + ch.id + '" aria-pressed="' + (state.chip === ch.id) + '">' + ch.label + '</button>';
+    }).join('');
+  }
+  function syncChips(){
+    var btns = chipsEl.querySelectorAll('.chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-chip') === state.chip));
+    }
+  }
+
+  /* ── 거르기: 칩 또는 검색 ──────────────────────────────────────────── */
+  function filterList(){
+    var raw = state.query.trim();
+    if (raw) {
+      var lower = raw.toLowerCase().replace(/\s+/g, '');
+      var hexq = lower.replace(/^#/, '');
+      if (!hexq) return ALL.slice();
+      var hexish = /^[0-9a-f]+$/.test(hexq);
+      return ALL.filter(function(c){
+        var nameHit = c.name && c.name.toLowerCase().replace(/\s+/g, '').indexOf(lower) !== -1;
+        var hexHit = hexish && c.hex.slice(1).toLowerCase().indexOf(hexq) !== -1;
+        return nameHit || hexHit;
+      });
+    }
+    if (state.chip === 'all') return ALL;
+    if (state.chip === 'fav') return bonusColors;
+    return ALL.filter(function(c){ return c.cat === state.chip; });
+  }
+
+  function tileHTML(c){
+    var isSel = c.hex === state.selected;
+    var label = c.name
+      ? '<span class="tile-label">' + c.name + '</span>'
+      : '<span class="tile-label rgb">RGB ' + c.r + ', ' + c.g + ', ' + c.b + '</span>';
+    var aria = c.name ? (c.hex + ' ' + c.name + ' — 누르면 복사') : (c.hex + ' — 누르면 복사');
+    return '<button class="tile' + (isSel ? ' is-sel' : '') + '" type="button" data-hex="' + c.hex + '"' +
+      ' aria-label="' + aria + '" aria-pressed="' + isSel + '" style="--sw:' + c.hex + ';--fg:' + c.fg + '">' +
+      '<span class="swatch"><span class="hex">' + c.hex + '</span><span class="check" aria-hidden="true"></span></span>' +
+      label + '</button>';
+  }
+
+  function render(){
+    var list = filterList();
+    if (list.length) {
+      grid.innerHTML = list.map(tileHTML).join('');
+    } else {
+      grid.innerHTML = '<div class="empty">' +
+        '<p class="empty-big">찾는 색이 없어요</p>' +
+        '<p class="empty-sub">이름(사파이어, 골드)이나 #HEX(FFD84D)를 다시 확인해 보세요.</p>' +
+        '<button class="btn-reset" type="button" id="resetBtn">전체 256색 보기</button>' +
+        '</div>';
+    }
+    var raw = state.query.trim();
+    if (raw) {
+      statusEl.textContent = list.length
+        ? '‘' + raw + '’ 검색 결과 ' + list.length + '가지 · 누르면 바로 복사'
+        : '‘' + raw + '’ 검색 결과가 없습니다';
+    } else if (state.chip === 'all') {
+      statusEl.textContent = '전체 ' + list.length + '가지 · 색을 누르면 바로 복사';
+    } else if (state.chip === 'fav') {
+      statusEl.textContent = '자주 쓰는 색 ' + list.length + '가지 · 누르면 바로 복사';
+    } else {
+      statusEl.textContent = CAT_NAME[state.chip] + ' ' + list.length + '가지 · 누르면 바로 복사';
+    }
+  }
+
+  /* ── 고른 색 표시 ──────────────────────────────────────────────────── */
+  function paintPreview(c){
+    preview.style.background = c.hex;
+    preview.style.color = c.fg;
+    pName.textContent = c.name || ('웹 안전색 · ' + CAT_NAME[c.cat]);
+    pHex.textContent = c.hex;
+    pRgb.textContent = 'RGB(' + c.r + ', ' + c.g + ', ' + c.b + ')';
+    preview.setAttribute('aria-label', (c.name ? c.hex + ' ' + c.name : c.hex) + ' — 눌러서 다시 복사');
+  }
+
+  function select(hex, persist){
+    var c = BY_HEX.get(hex);
+    if (!c) return null;
+    var prev = state.selected;
+    state.selected = hex;
+    paintPreview(c);
+    if (prev !== hex) {
+      var oldEl = grid.querySelector('.tile.is-sel');
+      if (oldEl) { oldEl.classList.remove('is-sel'); oldEl.setAttribute('aria-pressed', 'false'); }
+      var newEl = grid.querySelector('.tile[data-hex="' + hex + '"]');
+      if (newEl) { newEl.classList.add('is-sel'); newEl.setAttribute('aria-pressed', 'true'); }
+    }
+    if (persist) { try { localStorage.setItem(LS_KEY, hex); } catch (e) {} }
+    return c;
+  }
+
+  /* ── 클립보드 복사: Clipboard API → textarea + execCommand 대체 ───── */
+  function legacyCopy(text){
+    var ok = false, ta = null;
+    var prevFocus = document.activeElement;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.setAttribute('aria-hidden', 'true');
+      ta.tabIndex = -1;
+      ta.style.cssText = 'position:fixed;top:0;left:-9999px;width:1px;height:1px;padding:0;border:0;margin:0;opacity:0;font-size:16px;';
+      document.body.appendChild(ta);
+      ta.focus({preventScroll:true});
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    try { if (prevFocus && prevFocus.focus) prevFocus.focus({preventScroll:true}); } catch (e) {}
+    return ok;
+  }
+
+  function copyText(text){
+    // 화면(Android 웹뷰)에는 Clipboard API가 없는 경우가 많아
+    // 누른 그 순간(사용자 동작 안)에 textarea + execCommand('copy')로 바로 복사한다.
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function selectPreviewHex(){
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(pHex);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  var copySeq = 0, toastTimer = 0;
+  function showToast(hex, ok){
+    clearTimeout(toastTimer);
+    toastDot.style.background = hex;
+    toastText.textContent = ok ? ('복사됨! ' + hex) : ('복사 실패 · ' + hex);
+    toast.classList.remove('show');
+    void toast.offsetWidth; /* 이어서 눌러도 알림이 다시 떠오르게 */
+    toast.classList.add('show');
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  function choose(hex){
+    if (!select(hex, true)) return;
+    var seq = ++copySeq;
+    copyText(hex).then(function(ok){
+      if (seq !== copySeq) return;
+      if (!ok) selectPreviewHex(); /* 안 되면 코드를 골라 놓아 길게 눌러 복사할 수 있게 */
+      showToast(hex, ok);
+    });
+  }
+
+  /* ── 누르기 ────────────────────────────────────────────────────────── */
+  grid.addEventListener('click', function(e){
+    var reset = e.target.closest('#resetBtn');
+    if (reset) {
+      state.query = ''; qInput.value = ''; clearBtn.hidden = true;
+      state.chip = 'all'; syncChips(); render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var tile = e.target.closest('.tile');
+    if (tile) choose(tile.getAttribute('data-hex'));
+  });
+
+  preview.addEventListener('click', function(){
+    // 코드를 길게 눌러 선택하는 중이면 복사하지 않고 선택을 살려 둔다
+    var sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).replace(/\s+/g, '') === state.selected) return;
+    choose(state.selected);
+  });
+  preview.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); choose(state.selected); }
+  });
+
+  chipsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    var id = btn.getAttribute('data-chip');
+    if (state.chip === id && !state.query.trim()) return;
+    state.chip = id;
+    if (state.query.trim() !== '') { state.query = ''; qInput.value = ''; clearBtn.hidden = true; }
+    syncChips(); render();
+    window.scrollTo(0, 0);
+  });
+
+  qInput.addEventListener('input', function(){
+    state.query = qInput.value;
+    clearBtn.hidden = state.query === '';
+    if (state.query.trim() !== '' && state.chip !== 'all') { state.chip = 'all'; syncChips(); }
+    render();
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+  });
+  clearBtn.addEventListener('click', function(){
+    state.query = ''; qInput.value = ''; clearBtn.hidden = true;
+    render();
+    qInput.focus();
+  });
+
+  /* ── 붙어 있는 동안 안전 여백(노치) 확보 ───────────────────────────── */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      var e = entries[0];
+      dock.classList.toggle('stuck', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }, {threshold: 0}).observe(sentinel);
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────────────────── */
+  buildChips();
+  paintPreview(BY_HEX.get(state.selected));
+  render();
+
+  /* ── 홈 화면 앱(PWA): 서비스 워커 등록 ───────────────────────────────
+     https:// 에서만 등록한다. 샌드박스 웹뷰(피클 미니앱 iframe 등)에서는
+     navigator.serviceWorker 접근이 SecurityError 를 던질 수 있어 try 로 감싼다. */
+  try {
+    if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) {
+      window.addEventListener('load', function(){
+        try {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+            .then(function(reg){ try { if (reg && reg.update) reg.update().catch(function(){}); } catch (e) {} })
+            .catch(function(){});
+        } catch (e) {}
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
