@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light">
+<meta name="darkreader-lock">
 <title>김형채 유튜브 채널 (총 586편)</title>
 <meta name="description" content="2018년부터 쌓아 온 586편의 영상·자작곡·이야기 모음 (@愛而不態)">
 <link rel="canonical" href="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#163E96">
+<meta name="theme-color" content="#2563EB">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="김형채 유튜브">
@@ -29,27 +31,31 @@
 <meta name="twitter:image" content="https://kimhyungche.github.io/https-www.youtube.com-E6-84-9B-E8-80-8C-E4-B8-8D-E6-85-8B/logo.jpg">
 <style>
   :root{
-    /* 2026-12-27: 사파이어 블루(#163E96) — 초록·갈색 기가 섞이지 않은 또렷한 청색 테마 (한 벌만 둔다) */
-    --paper:#163E96;
-    --paper-2:#103078;
-    --paper-veil:rgba(22,62,150,.94);
-    --card:#102D70;
+    /* 2026-12-27: 클래식 블루(#2563EB) — 두계공파 족보 v37 과 같은 팔레트 (한 벌만 둔다)
+       삼성 인터넷·크롬의 강제 다크가 금빛 단추를 갈색으로 바꾸고 #2563EB 를 밤빛 남색으로
+       눌러 버리지 못하도록 '밝은 화면만' 이라고 못 박는다. */
+    color-scheme:only light;
+    --paper:#2563EB;             /* 클래식 블루 — 맨 위 밝은 띠·강조 */
+    --paper-2:#1D4ED8;           /* 본 바탕 — 족보 v37 body 와 같은 값 */
+    --paper-veil:rgba(29,78,216,.94);
+    --card:#1A44B8;              /* 카드 */
+    --card-2:#1E40AF;            /* 카드 그라데이션 끝 */
     --ink:#FFFFFF;
-    --ink-soft:#E4EEFF;
-    --muted:#C0D4FA;
-    --line:#3D68C4;
-    --line-soft:#254DA3;
+    --ink-soft:#EAF2FF;
+    --muted:#C9DCFF;
+    --line:#5A8BF4;
+    --line-soft:#3B71EB;
     --brass:#FFD84D;
-    --brass-2:#E0B43B;
-    --brass-ink:#10204A;
-    --mark:rgba(96,146,255,.46);
+    --brass-2:#FFD84D;
+    --brass-ink:#0F2147;
+    --mark:rgba(12,32,90,.52);
     /* 새 영상 띠가 반짝일 때의 빛 — 금빛(#FFD84D) 계열 */
     --pulse-face:#FFE680;        /* '새 영상' 배지 바탕 */
-    --pulse-face-ink:#10204A;    /* 그 위 글자 */
-    --pulse-btn:#1A47A4;         /* '소식 듣기' 단추 바탕 */
+    --pulse-face-ink:#0F2147;    /* 그 위 글자 */
+    --pulse-btn:#1E40AF;         /* '소식 듣기' 단추 바탕 */
     --pulse-ring:rgba(255,216,77,.58);
     --pulse-halo:rgba(255,216,77,.36);
-    --shadow:0 1px 0 rgba(255,255,255,.06), 0 14px 30px -24px rgba(4,20,64,.85);
+    --shadow:0 1px 0 rgba(255,255,255,.10), 0 14px 30px -24px rgba(4,20,64,.85);
   }
 
 
@@ -58,11 +64,12 @@
   body{
     margin:0;
     color:var(--ink);
-    background-color:var(--paper);
+    background-color:var(--paper-2);
     background-image:
-      radial-gradient(120% 60% at 18% -10%, rgba(96,146,255,.30), transparent 62%),
-      radial-gradient(90% 50% at 100% 0%, rgba(16,48,120,.42), transparent 60%),
-      linear-gradient(180deg, #163E96 0%, #133686 45%, #103078 100%);
+      radial-gradient(560px 420px at 18% -120px, rgba(147,197,253,.34), transparent 70%),
+      radial-gradient(520px 380px at 100% -80px, rgba(37,99,235,.55), transparent 70%),
+      linear-gradient(180deg, #2563EB 0%, #1D4ED8 360px);
+    background-repeat:no-repeat;
     font-family:Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     font-size:17px;
     line-height:1.5;
@@ -82,7 +89,7 @@
     position:relative;
     border:1px solid var(--brass-2);
     border-radius:18px;
-    background:linear-gradient(175deg, var(--card), var(--paper-2) 70%);
+    background:linear-gradient(175deg, var(--card), var(--card-2) 70%);
     padding:16px 16px 14px;
     box-shadow:var(--shadow);
   }
@@ -147,8 +154,8 @@
     border:1px solid var(--brass-2);
     border-radius:16px;
     background:
-      radial-gradient(130% 120% at 0% 0%, rgba(120,165,255,.24), transparent 62%),
-      linear-gradient(168deg, var(--card), var(--paper-2));
+      radial-gradient(130% 120% at 0% 0%, rgba(147,197,253,.26), transparent 62%),
+      linear-gradient(168deg, var(--card), var(--card-2));
     box-shadow:var(--shadow);
     overflow:hidden;
     max-height:320px;
@@ -413,7 +420,7 @@
     border-radius:10px;
     overflow:hidden;
     border:1px solid var(--line);
-    background:#0B2058;
+    background:#143A9E;
     display:block;
   }
   .thumb-box img{
@@ -427,14 +434,14 @@
     margin-top:4px;
     font-size:12.5px;
   }
-  .row:active{background:rgba(120,165,255,.18);}
+  .row:active{background:rgba(147,197,253,.20);}
   .spine{
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
     width:54px; height:66px;
     border-radius:9px;
     border:1px solid var(--brass-2);
-    background:linear-gradient(155deg, var(--card), var(--paper-2));
-    box-shadow:inset 0 0 0 3px var(--paper-2), inset 0 0 0 4px var(--line-soft);
+    background:linear-gradient(155deg, var(--card), var(--card-2));
+    box-shadow:inset 0 0 0 3px var(--card-2), inset 0 0 0 4px var(--line-soft);
     overflow:hidden;
   }
   .spine .g{
@@ -480,7 +487,7 @@
     padding-bottom:1px;
   }
   .go{color:var(--brass-2); font-size:17px; line-height:1;}
-  .row.old .go{color:var(--line); font-size:15px;}
+  .row.old .go{color:var(--muted); font-size:15px;}
   mark{background:var(--mark); color:inherit; border-radius:3px; padding:0 1px;}
   .note{
     margin:10px 2px 0;
@@ -502,7 +509,7 @@
     min-width:0; padding:7px 2px 6px;
     border:1px solid var(--line);
     border-radius:10px 10px 4px 4px;
-    background:linear-gradient(180deg, var(--card), var(--paper-2));
+    background:linear-gradient(180deg, var(--card), var(--card-2));
     color:var(--ink-soft);
     text-decoration:none;
     box-shadow:inset 0 -3px 0 var(--line-soft);
@@ -625,7 +632,7 @@
     .list{grid-template-columns:1fr 1fr; column-gap:34px;}
     .row{padding:15px 2px;}
     .t{font-size:19px;}
-    .tools{background:var(--paper);}
+    .tools{background:var(--paper-2);}
   }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
@@ -775,7 +782,7 @@
   .push-btn[disabled]{opacity:.65; cursor:default;}
   .push-btn.on{background:var(--brass); border-color:var(--brass); color:var(--brass-ink);}
   .push-btn .bell{font-size:15px; line-height:1;}
-  .push-btn.soft .bell{opacity:.75;}
+  .push-btn.soft .bell{opacity:1;}
   .push-note{
     flex:1 1 100%; margin:0;
     font-size:13px; line-height:1.45; color:var(--ink-soft);
