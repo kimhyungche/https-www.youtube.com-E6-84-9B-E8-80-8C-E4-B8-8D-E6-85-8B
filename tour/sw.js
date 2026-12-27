@@ -24,8 +24,9 @@
   2026-12-26 v29: histBoot 추가 — 다시 열었을 때(새로고침·탭 복원·↻) 밀려 있던 히스토리 칸을 0층까지 되돌려 심고, ?v=를 지워도 history.state 를 보존하면서 캐시를 올린다.
   2026-12-27 v31: 테마를 깊은 숲 그린(#336600)으로 바꾸고(바탕 #336600→#264D00·카드 #244700·금빛 #FFD84D) theme-color·manifest 색을 맞추면서 캐시를 올린다.
   2026-12-27 v32: 테마를 코발트 블루(#1E56C5)로 바꾸고(바탕 #1E56C5→#1847AB→#133A8F·카드 #143B91·금빛 #FFD84D) theme-color·manifest 색을 맞추면서 캐시를 올린다.
-  2026-12-27 v33: manifest 에 앱마다 겹치지 않는 절대경로 id(…/tour/)를 넣고, 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나누며, 설명의 곳 수를 1,507곳으로 맞추면서 캐시를 올린다. */
-const CACHE = "gangjin-tour-v33";
+  2026-12-27 v33: manifest 에 앱마다 겹치지 않는 절대경로 id(…/tour/)를 넣고, 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나누며, 설명의 곳 수를 1,507곳으로 맞추면서 캐시를 올린다.
+  2026-12-27 v34: 교통·주유 화면 맨 위에 택시콜·버스예약·열차예매 바로가기와 안내 카드(장소 1,507곳 목록·곳 수는 그대로)를 더하면서 캐시를 올린다. */
+const CACHE = "gangjin-tour-v34";
 const CORE = ["./index.html", "./manifest.json", "./tour-icon-192.png", "./tour-icon.png"];
 
 self.addEventListener("install", (event) => {

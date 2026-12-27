@@ -596,6 +596,58 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 }
 .empty b{color:var(--ink)}
 
+/* ───────── 2026-12-27 v47: 교통·주유 맨 위 '택시콜 · 버스예약 · 열차예매' 바로가기 ─────────
+   전화·온라인 예매는 장소 1,507곳(교통·주유 83곳) 목록과 따로 둔 안내 카드다(곳 수에 넣지 않는다).
+   기존 카드(.card)와 코발트 블루 팔레트(--card·--line·--gold·.btn)를 그대로 쓴다. */
+.tqBtnRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 16px}
+.tqJump{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:80px;padding:9px 4px 8px;border-radius:15px;
+  background:var(--card);border:1px solid rgba(255,216,77,.55);box-shadow:var(--shadow);
+  color:var(--ink);text-align:center;
+  transition:transform .12s ease;
+}
+.tqJump:active{transform:scale(.97)}
+.tqJump .tqIc{font-size:23px;line-height:1.15}
+.tqJump .tqNm{font-family:Hahmlet, Pretendard, serif;font-size:16.5px;font-weight:700;line-height:1.25;color:var(--gold);letter-spacing:-.01em}
+.tqJump .tqSub{font-size:11.5px;line-height:1.35;color:var(--muted);letter-spacing:-.02em}
+.tqGroup{margin:0 0 20px;scroll-margin-top:14px}
+.tqHead{
+  display:flex;align-items:baseline;gap:7px;margin:0 0 10px;padding-bottom:7px;
+  border-bottom:1px solid var(--line-soft);
+  font-family:Hahmlet, Pretendard, serif;font-size:19px;font-weight:600;
+}
+.tqHead .tqHIc{font-family:Pretendard, system-ui, sans-serif;font-size:18px}
+.tqHead .tqHSub{font-family:Pretendard, system-ui, sans-serif;font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:-.01em}
+.tqCards{margin-top:0}
+.tqCard .acts.a2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tqCard .acts.a1{grid-template-columns:minmax(0,1fr)}
+.tqCard .dl dt{flex:0 0 72px}
+.tqCard .dl dd{overflow-wrap:anywhere}
+#cards > .resHead{grid-column:1 / -1}
+.tqMore{margin:2px 0 0;border-radius:14px;background:var(--ground2);border:1px solid var(--line)}
+.tqMore summary{
+  display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;
+  cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:var(--ink);
+}
+.tqMore summary::-webkit-details-marker{display:none}
+.tqMore summary::after{content:"▾";margin-left:2px;color:var(--gold);font-size:15px}
+.tqMore[open] summary::after{content:"▴";margin-left:auto}
+.tqMore .tqMoreN{margin-left:auto;font-size:12.5px;font-weight:500;color:var(--muted)}
+.tqMore[open] .tqMoreN{display:none}
+.tqAreas{padding:2px 12px 14px;border-top:1px solid var(--line-soft)}
+.tqArea h4{margin:12px 0 5px;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:.01em}
+.tqTels{display:grid;gap:6px}
+.tqTel{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:0 12px;border-radius:11px;
+  background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:14.5px;
+}
+.tqTel:active{transform:scale(.99)}
+.tqTel b{font-weight:600}
+.tqTel span{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tqNote{margin:9px 2px 0;font-size:13.5px;line-height:1.55;color:var(--muted)}
+
 /* ───────── 앱 설치 안내 띠 (PWA) ───────── */
 .instBar{
   position:sticky;top:0;z-index:60;
@@ -1008,6 +1060,8 @@ footer .footCredit{display:inline-block;margin-top:6px;color:var(--muted);letter
       <p id="listSub"></p>
     </div>
     <p class="hint" id="listHint" hidden></p>
+    <!-- 2026-12-27 v47: 교통·주유 맨 위 택시콜·버스예약·열차예매(장소 1,507곳 목록과 따로 둔 안내 카드) -->
+    <div id="transitQuick" hidden></div>
     <div class="chips" id="chips"></div>
     <div class="chips" id="areaChips" role="group" aria-label="11개 읍·면별로 보기" hidden></div>
     <h3 class="resHead" id="placeHead" hidden></h3>
@@ -1498,6 +1552,146 @@ function cardHTML(p){
     + '</article>';
 }
 
+/* ── 2026-12-27 v47: 교통·주유 맨 위 '택시콜 · 버스예약 · 열차예매' ──
+   전화번호·주소·예매 주소는 2026-12-27에 공식 안내에서 확인한 값만 넣었다.
+     · 강진군문화관광재단 「강진모빌리티」 택시(gctf/sub02_06.do) · 고속/시외버스(sub02_05.do) · 기차(sub02_02.do)
+     · 전남광역이동지원센터(1899-1110) 시군별 이동지원센터 정보 · 시군 운행지역 및 시간(2026-12-01)
+     · 강진군 생활복지·교통 지원 안내(100원 마을택시, 안전재난교통과 교통행정팀 061-430-3945)
+     · 코레일(목포보성선 2025-09-27 개통)·SRT·버스타고·티머니 시외버스·코버스 공식 예매 사이트
+   장소 1,507곳(교통·주유 83곳) 목록에는 넣지 않고, 교통·주유 화면 맨 위와 통합 검색에만 보여 준다. */
+const TRANSIT = [
+  { id:"tq-taxi", ic:"🚕", nm:"택시콜", sub:"전화 호출", hsub:"전화 한 통으로 바로",
+    keys:"택시콜 택시 콜택시 호출 개인택시 관광택시 교통약자 장애인콜택시 특장차 마을택시",
+    cards:[
+      { name:"강진콜택시 (강진읍)", tag:"택시콜", tag2:"강진읍",
+        sum:"강진읍·강진군에서 일반 택시를 부를 때 거는 번호입니다. 강진군문화관광재단이 안내하는 권역별 택시업체 번호입니다.",
+        rows:[["위치","강진읍 영랑로 49(강진콜택시) · 강진읍 덕남로 194-1(콜택시)"],
+              ["안내","개인택시 강진군지부 061-434-6161 · 콜택시 061-434-2740"]],
+        acts:[{label:"📞 434-6161", href:"tel:0614346161"},{label:"📞 434-2740", href:"tel:0614342740"}] },
+      { name:"강진 관광택시", tag:"택시콜", tag2:"관광",
+        sum:"강진 주요 관광지를 원하는 코스로 도는 사전 예약제 관광택시입니다. 1대 4명까지, 최소 2시간 전에 예약해야 하고 현장 접수는 되지 않습니다.",
+        rows:[["요금","2시간 50,000원 · 3시간 70,000원 · 5시간 100,000원 · 8시간 150,000원 · 10시간 180,000원(30분 초과 1만 원)"],
+              ["예약","061-430-3313(강진군문화관광재단 안내) · 전국 대표번호 1544-2834(강진군 2025년 5월 보도자료)"],
+              ["참고","관광지 입장료·체험료는 별도입니다."]],
+        acts:[{label:"📞 430-3313", href:"tel:0614303313"},{label:"📞 1544-2834", href:"tel:15442834"}] },
+      { name:"강진군 교통약자 이동지원센터", tag:"택시콜", tag2:"교통약자",
+        sum:"휠체어를 쓰는 분, 65세 이상 어르신, 임산부 등 교통약자를 위한 특별교통수단(장애인 콜택시)입니다. 휠체어가 타는 특장차 8대가 24시간 운행합니다(2026-12-01 기준).",
+        rows:[["위치","강진읍 시장길 17-14"],
+              ["전화","061-434-6933 · 전남광역이동지원센터 1899-1110"],
+              ["참고","강진군 안전재난교통과 061-430-3944 · 관외 운행 불가, 주말·공휴일은 사전 예약(전남광역이동지원센터 안내)"]],
+        acts:[{label:"📞 434-6933", href:"tel:0614346933"},{label:"📞 1899-1110", href:"tel:18991110"}] },
+      { name:"강진군 100원 마을택시 (주민 제도)", tag:"택시콜", tag2:"주민",
+        sum:"버스 승강장이 마을회관에서 400m 넘게 떨어진 10개 읍·면 53개 마을 주민(65세 이상 등)을 위한 제도입니다. 주소지 읍·면사무소에서 100원 택시 카드를 먼저 신청합니다.",
+        rows:[["문의","강진군 안전재난교통과 교통행정팀 061-430-3945"],
+              ["참고","바로 부르는 콜택시가 아닙니다. 대상 마을·이용 방법은 신청 전에 확인하세요."]],
+        acts:[{label:"📞 430-3945", href:"tel:0614303945"}] }
+    ] },
+  { id:"tq-bus", ic:"🚌", nm:"버스예약", sub:"온라인 예매", hsub:"강진 출발 시외·고속버스",
+    keys:"버스예약 버스 시외버스 고속버스 터미널 강진버스여객터미널 버스타고 티머니 코버스",
+    cards:[
+      { name:"강진버스여객터미널", tag:"버스예약", tag2:"강진읍",
+        sum:"강진군 종합버스터미널입니다. 서울(센트럴시티) 고속버스와 광주·목포·부산서부·순천·완도·해남·장흥 방면 시외버스가 다닙니다.",
+        rows:[["주소","강진읍 영랑로 35"],
+              ["전화","061-432-9666(터미널) · 061-434-3873(금호고속 강진)"],
+              ["참고","고속버스는 코버스, 시외버스는 버스타고·티머니 시외버스에서 예매합니다."]],
+        acts:[{label:"📞 432-9666", href:"tel:0614329666"},{label:"📞 434-3873", href:"tel:0614343873"}] },
+      { name:"버스 온라인 예매 (버스타고 · 티머니 시외 · 코버스)", tag:"버스예약", tag2:"온라인",
+        sum:"강진 출발 버스 승차권을 공식 사이트에서 조회하고 예매할 수 있습니다. 출발지는 ‘강진’(전남)을 고르세요.",
+        rows:[["버스타고","강진 출발 시외버스 통합예매 — 광주·목포·부산서부 등 (bustago.or.kr)"],
+              ["티머니 시외","강진(전남) 출발 시외버스 예매 (txbus.t-money.co.kr)"],
+              ["코버스","강진 → 서울 센트럴시티 고속버스 예매 (kobus.co.kr) · 고객센터 1644-9030"]],
+        acts:[{label:"🎫 버스타고", href:"https://www.bustago.or.kr"},
+              {label:"🎫 티머니 시외", href:"https://txbus.t-money.co.kr"},
+              {label:"🎫 코버스", href:"https://www.kobus.co.kr"}] }
+    ] },
+  { id:"tq-rail", ic:"🚆", nm:"열차예매", sub:"코레일·SRT", hsub:"강진역 · 코레일 · SRT",
+    keys:"열차예매 열차 기차 철도 강진역 코레일 레츠코레일 KTX SRT 목포보성선 새마을 무궁화",
+    cards:[
+      { name:"강진역 (목포보성선)", tag:"열차예매", tag2:"강진읍",
+        sum:"2025년 9월 27일 개통한 목포보성선의 철도역입니다. 새마을호·무궁화호·남도해양관광열차(S-train)가 목포·순천·부산(부전) 방면으로 다닙니다. KTX·SRT는 강진역에 서지 않아 광주송정·나주·목포역에서 타야 합니다.",
+        rows:[["주소","강진읍 금릉1길 88"],
+              ["시각","상행(순천·부전) 첫차 08:45 · 막차 18:07 / 하행(목포) 첫차 09:12 · 막차 19:10(강진군문화관광재단 안내)"],
+              ["예매","코레일 홈페이지·코레일톡 앱"]],
+        acts:[{label:"🎫 코레일 예매", href:"https://www.korail.com"},
+              {label:"🎫 SRT 예매", href:"https://etk.srail.kr"},
+              {label:"🌐 기차 안내", href:"https://www.gangjin.or.kr/gctf/sub02_02.do", kind:"web"}] },
+      { name:"코레일 · SRT 공식 예매", tag:"열차예매", tag2:"온라인",
+        sum:"열차 승차권은 코레일(레츠코레일)과 SRT 공식 사이트·앱에서 예매합니다. KTX·SRT를 타려면 광주송정역·나주역·목포역으로 가야 합니다.",
+        rows:[["코레일","https://www.korail.com — 새마을호·무궁화호·KTX·S-train (레츠코레일)"],
+              ["SRT","https://etk.srail.kr — 수서고속철도, 광주송정·나주·목포역"],
+              ["고객센터","1588-7788 · SRT 대표 1800-1472"]],
+        acts:[{label:"🎫 코레일 예매", href:"https://www.korail.com"},
+              {label:"🎫 SRT 예매", href:"https://etk.srail.kr"}] }
+    ] }
+];
+/* 강진군문화관광재단 「강진모빌리티 > 택시」 권역별 택시업체 정보(2026-12-27 확인) — 11개 읍·면 29개 */
+const TAXI_BY_AREA = [
+  ["강진읍", [["개인택시 강진군지부","061-434-6161"],["신진택시","061-433-9100"],["광신운수","061-434-3141"],["콜택시","061-434-2740"],["강진택시","061-432-2277"]]],
+  ["군동면", [["(유)군동택시","061-433-4803"],["군동면개인택시","061-432-4936"],["군동개인택시","061-434-4004"]]],
+  ["칠량면", [["(유)칠량제일택시","061-432-7060"],["칠량개인택시","061-433-2266"]]],
+  ["대구면", [["대구개인택시","061-432-9233"],["대구개인택시","061-433-6363"],["칠량제일택시","061-434-0058"],["대구청자택시","061-433-4477"]]],
+  ["마량면", [["마량택시","061-432-2345"]]],
+  ["도암면", [["강진개인택시","061-432-0066"],["도암택시","061-432-0132"],["도암개인택시","061-432-6060"],["도암면개인택시","061-432-6123"],["강진도암개인택시","061-432-9449"]]],
+  ["신전면", [["신전택시","061-432-4333"],["신전개인택시","061-432-4545"],["신전면개인택시","061-434-3939"]]],
+  ["성전면", [["성전택시","061-432-5858"]]],
+  ["작천면", [["작천택시","061-432-6688"],["작천개인택시","061-433-6300"]]],
+  ["병영면", [["(유)병영택시","061-432-8881"],["병영개인택시","061-434-1777"]]],
+  ["옴천면", [["옴천개인택시","061-433-7867"]]]
+];
+function transitTelHref(n){ return "tel:" + String(n || "").replace(/[^0-9+]/g, ""); }
+function transitCardHTML(c){
+  const rows = (c.rows || []).filter(r => r && r[1]).map(r => '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join("");
+  const acts = (c.acts || []).map(a => {
+    const href = a.href || "";
+    const isTel = href.indexOf("tel:") === 0;
+    const cls = isTel ? "btn tel" : (a.kind === "web" ? "btn web" : "btn res");
+    return '<a class="' + cls + '" href="' + esc(href) + '"' + (isTel ? '' : ' target="_blank" rel="noopener"') + '>' + esc(a.label) + '</a>';
+  }).join("");
+  const n = (c.acts || []).length;
+  return '<article class="card tqCard">'
+    + '<div class="tags"><span class="tag trn">' + esc(c.tag || "택시콜") + '</span>'
+    + (c.tag2 ? '<span class="tag">' + esc(c.tag2) + '</span>' : '') + '</div>'
+    + '<h3>' + esc(c.name) + '</h3>'
+    + '<p class="sum">' + esc(c.sum) + '</p>'
+    + (rows ? '<dl class="dl">' + rows + '</dl>' : '')
+    + '<div class="acts' + (n === 2 ? ' a2' : (n === 1 ? ' a1' : '')) + '">' + acts + '</div>'
+    + '</article>';
+}
+function taxiAreasHTML(){
+  const n = TAXI_BY_AREA.reduce((a, x) => a + x[1].length, 0);
+  return '<details class="tqMore"><summary>11개 읍·면 택시 번호 전체 보기<span class="tqMoreN">' + n + '개 업체</span></summary><div class="tqAreas">'
+    + TAXI_BY_AREA.map(a => '<section class="tqArea"><h4>' + esc(a[0]) + '</h4><div class="tqTels">'
+        + a[1].map(t => '<a class="tqTel" href="' + esc(transitTelHref(t[1])) + '"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></a>').join("")
+        + '</div></section>').join("")
+    + '<p class="tqNote">강진군문화관광재단 「강진모빌리티 &gt; 택시」 권역별 택시업체 정보(2026-12-27 확인). 번호를 누르면 바로 전화가 걸립니다.</p>'
+    + '</div></details>';
+}
+function transitQuickHTML(){
+  return '<div class="tqBtnRow" role="group" aria-label="택시콜·버스예약·열차예매로 바로 가기">'
+    + TRANSIT.map(g => '<button class="tqJump" type="button" data-tqjump="' + g.id + '"><span class="tqIc" aria-hidden="true">' + g.ic + '</span><span class="tqNm">' + esc(g.nm) + '</span><span class="tqSub">' + esc(g.sub) + '</span></button>').join("")
+    + '</div>'
+    + TRANSIT.map(g => '<section class="tqGroup" id="' + g.id + '" aria-label="' + esc(g.nm) + '">'
+        + '<h3 class="tqHead"><span class="tqHIc" aria-hidden="true">' + g.ic + '</span><span>' + esc(g.nm) + '</span><span class="tqHSub">' + esc(g.hsub) + '</span></h3>'
+        + '<div class="cards tqCards">' + g.cards.map(transitCardHTML).join("") + '</div>'
+        + (g.id === "tq-taxi" ? taxiAreasHTML() : '')
+        + '</section>').join("");
+}
+function transitHay(c){
+  return [c.name, c.tag, c.tag2, (c.rows || []).map(r => r.join(" ")).join(" "), (c.acts || []).map(a => a.label).join(" ")]
+    .filter(Boolean).join(" ").toLowerCase();
+}
+function transitMatch(qRaw){
+  const q = normKey(qRaw), sq = squashKey(qRaw);
+  if (!q) return [];
+  const out = [];
+  TRANSIT.forEach(g => {
+    const gs = (g.nm + " " + g.sub + " " + g.hsub + " " + g.keys).toLowerCase();
+    const gHit = textHit(gs, q, sq);
+    g.cards.forEach(c => { if (gHit || textHit(transitHay(c), q, sq)) out.push(c); });
+  });
+  return out;
+}
+
 function showList(){
   pauseGuide();
   $("#home").hidden = true;
@@ -1533,7 +1727,7 @@ function showList(){
     else if (state.key === "슈퍼·편의점") hintTxt = "동네 슈퍼·상회·상점·식품 매장과 편의점(CU·GS25·세븐일레븐·이마트24)을 모았습니다. 영업시간은 가게마다 다르니 방문 전 확인하세요.";
     else if (state.key === "관공서") hintTxt = "홈페이지가 확인된 기관은 카드의 ‘홈페이지’ 버튼으로 바로 열립니다. 운영시간은 기관 사정에 따라 다를 수 있습니다.";
     else if (state.key === "제과·시장") hintTxt = "5일장은 강진읍 매월 4·9일, 병영·마량 매월 3·8일입니다(장날은 사정에 따라 변동). 기존 카페·음식점에 있는 베이커리 항목은 그대로 두었습니다.";
-    else if (state.key === "교통·주유") hintTxt = "주유소·전기차 충전소는 2026년 12월 공개 정보 기준입니다. 주차장 요금·운영시간은 현장 안내가 우선입니다.";
+    else if (state.key === "교통·주유") hintTxt = "맨 위 택시콜·버스예약·열차예매에서 전화 호출과 공식 예매 사이트로 바로 이어집니다. 주유소·전기차 충전소는 2026년 12월 공개 정보 기준이며, 주차장 요금·운영시간은 현장 안내가 우선입니다.";
   }
   if (!isSearch && state.mode === "shop"){
     hintTxt = "미용실·이발소, 세탁소·빨래방, 철물·건재·공구·농자재 가게, 휴대폰 판매·개통 매장을 모았습니다. 공개 자료와 지도에서 확인한 곳이며 영업시간은 가게마다 다르니 방문 전 전화로 확인하세요.";
@@ -1548,18 +1742,36 @@ function showList(){
   vilRes.innerHTML = "";
   const cards = $("#cards");
 
+  /* 2026-12-27 v47: 교통·주유 화면 맨 위에 택시콜·버스예약·열차예매 바로가기 (검색이나 읍·면 거르기 중에는 숨긴다) */
+  const tqBox = $("#transitQuick");
+  const showTQ = !isSearch && state.mode === "cat" && state.key === "교통·주유" && state.areaFilter === "전체" && !q;
+  if (tqBox){
+    tqBox.hidden = !showTQ;
+    if (showTQ && !tqBox.dataset.built){ tqBox.innerHTML = transitQuickHTML(); tqBox.dataset.built = "1"; }
+  }
+
   /* 첫 화면에서 찾은 통합 검색: 장소 카드 + 마을 카드(네이버·카카오)를 함께 보여 준다.
      검색어가 주소 모양이거나(영랑로 10, 강진읍 평동리 123) 장소·마을에서 아무것도 못 찾으면
      맨 위에 📍 입력한 주소 길찾기 카드(네이버 지도·카카오맵)를 함께 보여 준다. */
   if (isSearch){
-    const nothing = !items.length && !vItems.length;
+    const tHits = transitMatch(state.q);
+    const nothing = !items.length && !vItems.length && !tHits.length;
     const addr = isAddrLike(state.q) || nothing;
     $("#listSub").textContent = "장소 " + items.length + "곳 · 마을 " + vItems.length + "곳"
+      + (tHits.length ? " · 택시·버스·열차 " + tHits.length + "개" : "")
       + (addr ? " · 주소 길찾기" : "");
     let out = addr ? addrCardHTML(state.q, nothing) : "";
+    if (tHits.length){
+      out += '<h3 class="resHead"><span>🚕 택시콜·버스예약·열차예매</span><span class="rc">' + tHits.length + '개</span></h3>'
+        + '<div class="cards tqCards">' + tHits.map(transitCardHTML).join("") + '</div>';
+    }
     if (items.length){
-      placeHead.hidden = false;
-      placeHead.innerHTML = '<span>📍 장소</span><span class="rc">' + items.length + '곳</span>';
+      if (tHits.length){
+        out += '<h3 class="resHead"><span>📍 장소</span><span class="rc">' + items.length + '곳</span></h3>';
+      } else {
+        placeHead.hidden = false;
+        placeHead.innerHTML = '<span>📍 장소</span><span class="rc">' + items.length + '곳</span>';
+      }
       out += items.map(cardHTML).join("");
     }
     cards.innerHTML = out;
@@ -1585,9 +1797,12 @@ function showList(){
   if (state.mode === "area"){
     sub = items.length + "곳" + qNote + " · " + catCounts;
   } else if (state.mode === "cat"){
+    const tqN = (state.key === "교통·주유" && q) ? transitMatch(state.q).length : 0;
     sub = items.length + "곳" + qNote + (state.areaFilter !== "전체"
       ? " · " + state.areaFilter
       : " · " + AREAS.filter(a => items.some(p => p.area === a)).length + "개 읍·면");
+    if (tqN) sub = (items.length ? items.length + "곳 + " : "") + "택시·버스·열차 " + tqN + "개" + qNote
+      + (state.areaFilter !== "전체" ? " · " + state.areaFilter : "");
   } else if (state.mode === "shop"){
     const sc = SHOP_SUBS.slice(1).map(s => s + " " + catBase.filter(p => p.sub === s).length).join(" · ");
     sub = items.length + "곳" + qNote + (state.areaFilter !== "전체"
@@ -1605,12 +1820,22 @@ function showList(){
   }
   $("#listSub").textContent = sub;
 
-  if (!items.length){
+  /* 2026-12-27 v47: 교통·주유 안에서 '이 안에서 찾기'로 찾으면 택시·버스·열차 안내 카드도 함께 보여 준다 */
+  const inCatTQ = (!isSearch && state.mode === "cat" && state.key === "교통·주유" && q) ? transitMatch(state.q) : [];
+  if (inCatTQ.length){
+    placeHead.hidden = false;
+    placeHead.innerHTML = '<span>🚕 택시콜·버스예약·열차예매</span><span class="rc">' + inCatTQ.length + '개'
+      + (items.length ? ' · 교통·주유 장소 ' + items.length + '곳' : '') + '</span>';
+  } else if (showTQ && items.length){
+    placeHead.hidden = false;
+    placeHead.innerHTML = '<span>📍 교통·주유 장소</span><span class="rc">' + items.length + '곳</span>';
+  }
+  if (!items.length && !inCatTQ.length){
     cards.innerHTML = '<div class="empty">' + (state.mode === "fav"
       ? '아직 담은 곳이 없습니다.<br>장소 카드의 <b>☆ 담기</b>를 누르면 내 코스에 모입니다.'
       : '조건에 맞는 곳이 없습니다.<br>다른 읍·면이나 분류를 골라 보세요.') + '</div>';
   } else {
-    cards.innerHTML = items.map(cardHTML).join("");
+    cards.innerHTML = inCatTQ.map(transitCardHTML).join("") + items.map(cardHTML).join("");
   }
   window.scrollTo(0, 0);
 }
@@ -2041,6 +2266,17 @@ document.addEventListener("click", e => {
     t.textContent = on ? "★ 담음" : "☆ 담기";
     $("#favCntHome").textContent = favCount();
     if (state.mode === "fav" && !on) showList();
+  }
+});
+
+/* 2026-12-27 v47: 교통·주유 맨 위 세 단추 — 해당 묶음(택시콜/버스예약/열차예매)으로 부드럽게 내려간다 */
+document.addEventListener("click", e => {
+  const j = (e.target && e.target.closest) ? e.target.closest("[data-tqjump]") : null;
+  if (!j) return;
+  const el = document.getElementById(j.dataset.tqjump);
+  if (el && el.scrollIntoView){
+    try { el.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    catch(err){ el.scrollIntoView(); }
   }
 });
 
