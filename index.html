@@ -662,8 +662,9 @@
 
   /* ── 인앱 유튜브 영상 팝업 플레이어 ─────────────────────────────
      GitHub Pages 웹사이트·홈 화면 PWA에서 영상 줄을 누르면 m.youtube.com 으로 나가지 않고
-     이 모달에서 바로 재생한다. 피클 미니앱(pickle://)·파일 뷰어에서는 가로채지 않고
-     원래 <a href> 직링크로 연다(아래 스크립트의 playerAllowed 참고). */
+     이 모달에서 바로 재생한다. 피클 미니앱(pickle://)·파일 뷰어·다른 화면 안 미리보기에서는
+     가로채지 않고 원래 <a href> 직링크로 연다(아래 스크립트의 playerAllowed 참고).
+     피클 인앱 브라우저로 연 github.io 맨 화면에서도 이 모달로 재생한다(2026-12-30 v49). */
   html.vp-open, html.vp-open body{ overflow:hidden; }
   .vplayer{
     position:fixed; inset:0; z-index:200;
@@ -767,14 +768,16 @@
     .vplayer-full, .vplayer-close, .vplayer-open{ flex:1 1 0; min-height:36px; padding:0 8px; font-size:13px; border-radius:9px; }
   }
 
-  /* ── 새 영상 히어로 액자 (2026-12-30 · v3) ─────────────────────────
+  /* ── 새 영상 히어로 액자 (2026-12-30 · v49) ────────────────────────
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
      새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v3)에 적는다 — 네 번째 방문부터는 자동으로
+     localStorage(khc_seen_hero_count_v5)에 적는다 — 네 번째 방문부터는 자동으로
      숨겨져 총 영상 목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을
      누르면 곧바로 3번 완료로 적고 스마트 팝업(vplayer)으로 재생한다.
      16:9 일반 영상은 풀폭 와이드 액자, 9:16 쇼츠(.is-short)는 가운데 세로 액자.
-     테두리: 바깥 금빛 그라디언트 + 딥블루 매트 + 안쪽 금빛 헤어라인 + 모서리 다이아몬드. */
+     테두리: 바깥 금빛 그라디언트 + 딥블루 매트 + 안쪽 금빛 헤어라인 + 모서리 다이아몬드.
+     v49: 인사 문구(.nh-lead)를 액자 위로 올려 첫눈에 보이게 하고, ▶ 원형을 오른쪽
+     아래로 옮겨 썸네일 가운데 글자를 가리지 않게 했다. */
   .newvid-hero{
     position:relative;
     margin-top:14px;
@@ -788,7 +791,7 @@
   }
   .nh-top{
     display:flex; align-items:center; gap:8px;
-    margin:0 2px 10px;
+    margin:0 2px 8px;
   }
   .nh-badge{
     display:inline-flex; align-items:center; gap:5px;
@@ -884,20 +887,20 @@
     box-shadow:inset 0 0 0 1px rgba(255,225,110,.62), inset 0 0 26px rgba(0,0,0,.34);
     pointer-events:none;
   }
-  /* 가운데 재생 유리 원형 */
+  /* 오른쪽 아래 재생 유리 원형 — 썸네일 가운데 글자(악보 등)를 가리지 않는다 (v49) */
   .nh-play{
-    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-    width:58px; height:58px; border-radius:50%;
+    position:absolute; left:auto; top:auto; right:10px; bottom:10px; transform:none;
+    width:44px; height:44px; border-radius:50%;
     display:flex; align-items:center; justify-content:center;
     background:rgba(15,33,71,.56);
     border:1.5px solid rgba(255,255,255,.9);
     -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
-    box-shadow:0 10px 24px -8px rgba(0,0,0,.85), 0 0 0 4px rgba(255,216,77,.20);
+    box-shadow:0 8px 18px -8px rgba(0,0,0,.85), 0 0 0 3px rgba(255,216,77,.20);
     z-index:2; pointer-events:none;
   }
-  .nh-play svg{ width:24px; height:24px; margin-left:3px; fill:#FFFFFF; filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
-  .newvid-hero.is-short .nh-play{ width:66px; height:66px; }
-  .newvid-hero.is-short .nh-play svg{ width:28px; height:28px; }
+  .nh-play svg{ width:20px; height:20px; margin-left:2px; fill:#FFFFFF; filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+  .newvid-hero.is-short .nh-play{ right:8px; bottom:8px; width:40px; height:40px; }
+  .newvid-hero.is-short .nh-play svg{ width:18px; height:18px; margin-left:2px; }
   /* 네 모서리 금빛 다이아몬드 */
   .nh-corner{
     position:absolute; width:9px; height:9px; z-index:4;
@@ -912,7 +915,7 @@
   .nh-corner.br{ bottom:-4px; right:-4px; }
 
   .nh-lead{
-    margin:11px 2px 0;
+    margin:0 2px 10px;
     font-family:Hahmlet, "Nanum Myeongjo", serif;
     font-size:17px; line-height:1.5; font-weight:700; color:var(--ink);
     word-break:keep-all; overflow-wrap:anywhere;
@@ -1043,7 +1046,7 @@
     </div>
   </header>
 
-<!-- 새 영상 히어로 액자 (2026-12-30 · v3) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
+<!-- 새 영상 히어로 액자 (2026-12-30 · v49) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
      맨 위에서 세 번 방문까지 크게 보여 드린다(1/3 · 2/3 · 3/3). 노출 직후 횟수를 저장하고
      네 번째 방문부터는 자동으로 숨겨져 총 영상 목록 맨 위에 조용히 안착한다.
      썸네일(또는 ▶ 바로 보기)을 누르면 스마트 팝업(vplayer)으로 재생한다.
@@ -1054,6 +1057,7 @@
     <span class="nh-count" id="nhCount" aria-label="1번째 안내 (모두 3번)">1 / 3</span>
     <button class="nh-fold" id="nhFold" type="button" aria-label="새 영상 액자 접기">✕ 접기</button>
   </div>
+  <p class="nh-lead" id="nhLead"><span id="nhWhen">오늘</span> <span class="nh-name" id="nhName"></span> 영상을 올리셨습니다.</p>
   <a class="nh-frame" id="nhFrame" rel="noopener" aria-label="새 영상 썸네일 — 눌러서 바로 보기">
     <span class="nh-matte">
       <span class="nh-thumb" id="nhThumb">
@@ -1066,7 +1070,6 @@
     <i class="nh-corner bl" aria-hidden="true"></i>
     <i class="nh-corner br" aria-hidden="true"></i>
   </a>
-  <p class="nh-lead" id="nhLead"><span id="nhWhen">오늘</span> <span class="nh-name" id="nhName"></span> 영상을 올리셨습니다.</p>
   <a class="nh-watch" id="nhWatch" rel="noopener">▶ 바로 보기</a>
 </section>
 
@@ -2830,8 +2833,9 @@
      모달을 열 때 히스토리 칸을 하나 쌓고(pv) 뒤로가기·✕ 닫기·배경·Esc 로 팝업만 닫히며
      보던 목록·검색·스크롤 자리에 그대로 머문다.
 
-     피클 미니앱(WebView, pickle://)·파일 뷰어·다른 화면 안의 미리보기에서는 가로채지
-     않는다 — HTML 의 <a href> 직링크 구조와 미니앱 링크 한도(99개)는 그대로다. */
+     피클 미니앱(WebView, pickle://)·파일 뷰어·다른 화면 안의 미리보기(iframe)에서는 가로채지
+     않는다 — HTML 의 <a href> 직링크 구조와 미니앱 링크 한도(99개)는 그대로다.
+     피클 인앱 브라우저(UA 에 'pickle')로 연 github.io 맨 화면에서도 팝업으로 재생한다(v49). */
   var vp = {
     box: document.getElementById("vplayer"),
     bg: document.getElementById("vplayerBg"),
@@ -2886,12 +2890,13 @@
     try { if (!vpFsEl()) vpUnlockOrient(); } catch(e){}
   }
 
-  /* 웹사이트(https/http)의 맨 화면일 때만 팝업으로 가로챈다 — 피클 미니앱·미리보기 제외 */
+  /* 웹사이트(https/http·허용 호스트)의 맨 화면일 때만 팝업으로 가로챈다
+     — 피클 미니앱(WebView, pickle://)·파일 뷰어·다른 화면 안 미리보기는 제외.
+     2026-12-30 v49: UA 에 'pickle' 이 있어도 github.io 맨 화면이면 팝업으로 재생한다. */
   function playerAllowed(){
     try {
       if (!(location.protocol === "http:" || location.protocol === "https:")) return false;
       if (window.top !== window.self) return false;
-      if (/pickle/i.test(String(navigator.userAgent || ""))) return false;
       var h = String(location.hostname || "");
       if (h && !/(^|\.)github\.io$/i.test(h) && h !== "localhost" && h !== "127.0.0.1") return false;
       return true;
@@ -3021,14 +3026,14 @@
     });
   }
 
-  /* ── 새 영상 히어로 액자 (2026-12-30 · v3) ─────────────────────
+  /* ── 새 영상 히어로 액자 (2026-12-30 · v49) ─────────────────────
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
      새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v3)에 적는다 — 1번째 진입에 보이고 1,
+     localStorage(khc_seen_hero_count_v5)에 적는다 — 1번째 진입에 보이고 1,
      2번째에 보이고 2, 3번째에 보이고 3, 네 번째부터는 자동으로 숨겨져 총 영상
      목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을 누르면 곧바로 3번
      완료로 적고 스마트 팝업(vplayer, 16:9/9:16 자동 구분)으로 재생한다 —
-     playerAllowed() 가 거짓인 피클 미니앱에서는 watchUrl(vid) 직링크로 나간다.
+     playerAllowed() 가 거짓인 피클 미니앱(WebView)·미리보기에서는 watchUrl(vid) 직링크로 나간다.
      저장 모양: {"vid":"영상 id","count":0~3} — try/catch 로 감싸 막힌
      기기(사생활 보호 모드 등)에서도 오류 없이 조용히 넘어간다. */
   var hero = {
@@ -3042,7 +3047,7 @@
     name: document.getElementById("nhName"),
     watch: document.getElementById("nhWatch")
   };
-  var HERO_KEY = "khc_seen_hero_count_v4";
+  var HERO_KEY = "khc_seen_hero_count_v5";
   var HERO_MAX = 3;
   var heroVid = "";
   var heroTitle = "";
