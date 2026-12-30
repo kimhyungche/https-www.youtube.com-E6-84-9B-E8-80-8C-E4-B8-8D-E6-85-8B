@@ -767,102 +767,176 @@
     .vplayer-full, .vplayer-close, .vplayer-open{ flex:1 1 0; min-height:36px; padding:0 8px; font-size:13px; border-radius:9px; }
   }
 
-  /* ── 새 영상 자동 안내 창 (2026-12-30) ────────────────────────────
-     앱에 들어올 때 가장 최근 영상을 상냥하게 알려 드린다. 새 영상마다 세 번
-     방문까지(1/3 · 2/3 · 3/3) 보이고, '닫기'·배경·Esc·뒤로가기로 확인하면
-     횟수를 올려 localStorage(khc_seen_vid_count_v2)에 적는다. '바로 보기'를
-     누르면 이미 본 것이므로 곧바로 3번 완료로 적는다. 확실히 확인하기 전에는
-     뒤에 깔린 vplayer(z-index 200)보다 아래 층(180)에 둔다. */
-  html.nv-open, html.nv-open body{ overflow:hidden; }
-  .newvid{
-    position:fixed; inset:0; z-index:180;
-    display:flex; align-items:center; justify-content:center;
-    padding:18px;
-    padding-top:calc(18px + env(safe-area-inset-top));
-    padding-bottom:calc(18px + env(safe-area-inset-bottom));
+  /* ── 새 영상 히어로 액자 (2026-12-30 · v3) ─────────────────────────
+     앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
+     새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
+     localStorage(khc_seen_hero_count_v3)에 적는다 — 네 번째 방문부터는 자동으로
+     숨겨져 총 영상 목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을
+     누르면 곧바로 3번 완료로 적고 스마트 팝업(vplayer)으로 재생한다.
+     16:9 일반 영상은 풀폭 와이드 액자, 9:16 쇼츠(.is-short)는 가운데 세로 액자.
+     테두리: 바깥 금빛 그라디언트 + 딥블루 매트 + 안쪽 금빛 헤어라인 + 모서리 다이아몬드. */
+  .newvid-hero{
+    position:relative;
+    margin-top:14px;
+    padding:11px 12px 13px;
+    border-radius:20px;
+    background:
+      radial-gradient(130% 100% at 50% -10%, rgba(37,99,235,.38), transparent 62%),
+      linear-gradient(180deg, #0E1F45 0%, #12295A 100%);
+    border:1px solid rgba(255,216,77,.42);
+    box-shadow:0 20px 44px -26px rgba(4,14,44,.95), inset 0 1px 0 rgba(255,255,255,.08);
   }
-  .newvid-bg{
-    position:absolute; inset:0; background:rgba(4,14,44,.74);
-    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  .nh-top{
+    display:flex; align-items:center; gap:8px;
+    margin:0 2px 10px;
   }
-  .newvid-card{
-    position:relative; width:100%; max-width:360px; max-height:100%;
-    overflow:auto;
-    display:flex; flex-direction:column; align-items:stretch;
-    padding:20px 18px 16px;
-    background:linear-gradient(178deg, var(--card), var(--card-2) 78%);
-    color:var(--ink);
-    border:1px solid var(--brass-2); border-radius:20px;
-    box-shadow:0 24px 60px -18px rgba(4,14,44,.78);
-    text-align:center;
-    animation:newvidIn .22s ease-out;
-  }
-  @keyframes newvidIn{
-    from{ opacity:0; transform:translateY(10px) scale(.985); }
-    to{ opacity:1; transform:none; }
-  }
-  @media (prefers-reduced-motion:reduce){ .newvid-card{ animation:none; } }
-  .newvid-top{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    margin:0 0 12px;
-  }
-  .newvid-kicker{
+  .nh-badge{
     display:inline-flex; align-items:center; gap:5px;
     padding:5px 12px; border-radius:999px;
-    background:var(--brass); color:var(--brass-ink);
+    background:linear-gradient(135deg, #FFF3B0 0%, #FFD84D 55%, #F0B90B 100%);
+    color:#0F2147;
     font-size:13px; font-weight:800; letter-spacing:.02em; line-height:1.3;
+    box-shadow:0 4px 12px -6px rgba(255,216,77,.85);
   }
-  .newvid-count{
+  .nh-count{
     display:inline-flex; align-items:center; justify-content:center;
-    min-height:26px; padding:2px 9px; border-radius:999px;
-    border:1px solid var(--line); background:var(--paper-2); color:var(--muted);
-    font-size:12px; font-weight:700; letter-spacing:.04em; line-height:1.2;
+    min-height:26px; padding:2px 10px; border-radius:999px;
+    border:1px solid rgba(255,216,77,.55); background:rgba(15,33,71,.6);
+    color:#FFE680;
+    font-size:12px; font-weight:800; letter-spacing:.06em; line-height:1.2;
     white-space:nowrap;
   }
-  .newvid-lead{
-    margin:0;
+  .nh-fold{
+    margin-left:auto;
+    display:inline-flex; align-items:center; gap:3px;
+    min-height:38px; padding:0 12px; border-radius:999px;
+    border:1px solid rgba(201,220,255,.38); background:rgba(15,33,71,.5);
+    color:var(--ink-soft);
+    font-family:inherit; font-size:12.5px; font-weight:700; line-height:1;
+    cursor:pointer; -webkit-appearance:none; appearance:none; white-space:nowrap;
+  }
+  .nh-fold:active{ transform:translateY(1px); }
+
+  /* 액자 — 16:9 와이드 (기본) · 9:16 세로 (.is-short) */
+  .nh-frame{
+    position:relative; display:block;
+    width:100%; aspect-ratio:16/9;
+    padding:5px; border-radius:20px;
+    background:linear-gradient(135deg,#FFF8D2 0%,#FFE06A 13%,#C9981A 32%,#FFF1AC 47%,#FFD84D 60%,#B8860B 80%,#FFE680 100%);
+    box-shadow:
+      0 0 0 1px rgba(8,20,52,.92),
+      0 0 0 3px rgba(255,216,77,.18),
+      0 18px 34px -14px rgba(0,0,0,.78),
+      0 0 24px -4px rgba(255,216,77,.34);
+    text-decoration:none; cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    animation:nhGlow 5.2s ease-in-out infinite;
+  }
+  @keyframes nhGlow{
+    0%, 100%{
+      box-shadow:0 0 0 1px rgba(8,20,52,.92), 0 0 0 3px rgba(255,216,77,.16),
+        0 18px 34px -14px rgba(0,0,0,.78), 0 0 22px -4px rgba(255,216,77,.30);
+    }
+    50%{
+      box-shadow:0 0 0 1px rgba(8,20,52,.92), 0 0 0 3px rgba(255,216,77,.28),
+        0 18px 34px -14px rgba(0,0,0,.78), 0 0 30px -1px rgba(255,216,77,.52);
+    }
+  }
+  .newvid-hero.is-short .nh-frame{
+    width:min(76%, 280px); aspect-ratio:9/16;
+    margin:0 auto;
+  }
+  /* 은은한 반짝임 — 액자 안을 가로질러 지나가는 한 줄기 빛 */
+  .nh-frame::after{
+    content:""; position:absolute; inset:5px; border-radius:15px;
+    pointer-events:none; z-index:3;
+    background:linear-gradient(108deg, rgba(255,255,255,0) 36%, rgba(255,255,255,.18) 45%,
+      rgba(255,255,255,.46) 50%, rgba(255,255,255,.18) 55%, rgba(255,255,255,0) 64%);
+    background-size:300% 100%; background-repeat:no-repeat;
+    background-position:130% 0; opacity:0;
+    animation:nhSheen 7.2s ease-in-out infinite;
+  }
+  @keyframes nhSheen{
+    0%, 66%{ background-position:130% 0; opacity:0; }
+    70%{ opacity:.9; }
+    84%{ opacity:0; }
+    100%{ background-position:-30% 0; opacity:0; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .nh-frame{ animation:none; }
+    .nh-frame::after{ animation:none; opacity:0; }
+  }
+  /* 얇은 딥블루 매트 */
+  .nh-matte{
+    position:absolute; inset:5px; display:block;
+    padding:3px; border-radius:14px;
+    background:linear-gradient(160deg,#0A1A3E 0%,#16336E 52%,#0A1A3E 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,216,77,.34);
+  }
+  .nh-thumb{
+    position:relative; display:block; width:100%; height:100%;
+    border-radius:11px; overflow:hidden; background:#0F2147;
+  }
+  .nh-thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
+  /* 안쪽 금빛 헤어라인 */
+  .nh-thumb::after{
+    content:""; position:absolute; inset:0; border-radius:11px;
+    box-shadow:inset 0 0 0 1px rgba(255,225,110,.62), inset 0 0 26px rgba(0,0,0,.34);
+    pointer-events:none;
+  }
+  /* 가운데 재생 유리 원형 */
+  .nh-play{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(15,33,71,.56);
+    border:1.5px solid rgba(255,255,255,.9);
+    -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.85), 0 0 0 4px rgba(255,216,77,.20);
+    z-index:2; pointer-events:none;
+  }
+  .nh-play svg{ width:24px; height:24px; margin-left:3px; fill:#FFFFFF; filter:drop-shadow(0 1px 2px rgba(0,0,0,.55)); }
+  .newvid-hero.is-short .nh-play{ width:66px; height:66px; }
+  .newvid-hero.is-short .nh-play svg{ width:28px; height:28px; }
+  /* 네 모서리 금빛 다이아몬드 */
+  .nh-corner{
+    position:absolute; width:9px; height:9px; z-index:4;
+    background:linear-gradient(135deg,#FFF8D2 0%,#FFD84D 55%,#B8860B 100%);
+    transform:rotate(45deg);
+    box-shadow:0 0 0 2px #0A1A3E, 0 0 10px rgba(255,216,77,.9);
+    pointer-events:none;
+  }
+  .nh-corner.tl{ top:-4px; left:-4px; }
+  .nh-corner.tr{ top:-4px; right:-4px; }
+  .nh-corner.bl{ bottom:-4px; left:-4px; }
+  .nh-corner.br{ bottom:-4px; right:-4px; }
+
+  .nh-lead{
+    margin:11px 2px 0;
     font-family:Hahmlet, "Nanum Myeongjo", serif;
-    font-size:19px; line-height:1.5; font-weight:700; color:var(--ink);
+    font-size:17px; line-height:1.5; font-weight:700; color:var(--ink);
     word-break:keep-all; overflow-wrap:anywhere;
   }
-  .newvid-name{
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-    margin:5px 0 3px;
-    color:var(--brass); font-size:20px; line-height:1.4;
-    text-wrap:balance;
+  .newvid-hero.is-short .nh-lead{ text-align:center; }
+  .nh-name{ color:var(--brass); font-size:18px; }
+  .nh-watch{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top:10px; min-height:48px; padding:0 16px;
+    border:1px solid #FFF3B0; border-radius:13px;
+    background:linear-gradient(135deg,#FFF3B0 0%,#FFD84D 55%,#F0B90B 100%);
+    color:#0F2147;
+    font-family:inherit; font-size:16px; font-weight:800; letter-spacing:.01em; line-height:1.2;
+    text-decoration:none; white-space:nowrap;
+    box-shadow:0 12px 24px -16px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.55);
   }
-  .newvid-thumb{
-    margin:14px 0 0; aspect-ratio:16/9; border-radius:12px; overflow:hidden;
-    border:1px solid var(--line); background:#0F2147;
+  .nh-watch:active{ transform:translateY(1px); }
+  /* 넓은 화면(데스크톱 보기 전용 링크 등): 액자가 너무 커지지 않게 가운데 720px 까지만 */
+  @media (min-width:760px){
+    .newvid-hero{ max-width:720px; margin-left:auto; margin-right:auto; }
   }
-  .newvid-thumb img{ display:block; width:100%; height:100%; object-fit:cover; }
-  .newvid-help{
-    margin:12px 2px 0;
-    font-size:13px; line-height:1.5; color:var(--muted);
-    word-break:keep-all;
-  }
-  .newvid-foot{ display:flex; gap:8px; margin-top:16px; }
-  .newvid-close, .newvid-watch{
-    flex:1 1 0; min-height:50px; padding:0 12px;
-    display:inline-flex; align-items:center; justify-content:center;
-    border-radius:13px;
-    font-family:inherit; font-size:16px; font-weight:700; line-height:1.2;
-    cursor:pointer; text-decoration:none; white-space:nowrap;
-    -webkit-appearance:none; appearance:none;
-  }
-  .newvid-close{
-    border:1px solid var(--line); background:var(--paper-2); color:var(--ink);
-  }
-  .newvid-watch{
-    flex:1.45 1 0;
-    border:1px solid var(--brass); background:var(--brass); color:var(--brass-ink);
-    box-shadow:0 8px 20px -14px rgba(4,14,44,.95);
-  }
-  .newvid-close:active, .newvid-watch:active{ transform:translateY(1px); }
   @media (max-width:360px){
-    .newvid-lead{ font-size:17.5px; }
-    .newvid-name{ font-size:18.5px; }
-    .newvid-foot{ gap:6px; }
+    .nh-lead{ font-size:16px; }
+    .nh-name{ font-size:17px; }
   }
 
   /* ── GitHub Pages: 접힌 검색창과 '🔍 제목 검색' 토글 막대 ── */
@@ -968,6 +1042,33 @@
       <p class="push-note" id="pushNote" hidden></p>
     </div>
   </header>
+
+<!-- 새 영상 히어로 액자 (2026-12-30 · v3) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
+     맨 위에서 세 번 방문까지 크게 보여 드린다(1/3 · 2/3 · 3/3). 노출 직후 횟수를 저장하고
+     네 번째 방문부터는 자동으로 숨겨져 총 영상 목록 맨 위에 조용히 안착한다.
+     썸네일(또는 ▶ 바로 보기)을 누르면 스마트 팝업(vplayer)으로 재생한다.
+     앵커 두 곳의 주소는 열 때 스크립트가 최신 영상 주소로 채운다(정적 href 없음). -->
+<section class="newvid-hero" id="newvidHero" hidden aria-labelledby="nhLead">
+  <div class="nh-top">
+    <span class="nh-badge"><span aria-hidden="true">✨</span> 새 영상</span>
+    <span class="nh-count" id="nhCount" aria-label="1번째 안내 (모두 3번)">1 / 3</span>
+    <button class="nh-fold" id="nhFold" type="button" aria-label="새 영상 액자 접기">✕ 접기</button>
+  </div>
+  <a class="nh-frame" id="nhFrame" rel="noopener" aria-label="새 영상 썸네일 — 눌러서 바로 보기">
+    <span class="nh-matte">
+      <span class="nh-thumb" id="nhThumb">
+        <img id="nhImg" alt="새 영상 썸네일">
+        <span class="nh-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      </span>
+    </span>
+    <i class="nh-corner tl" aria-hidden="true"></i>
+    <i class="nh-corner tr" aria-hidden="true"></i>
+    <i class="nh-corner bl" aria-hidden="true"></i>
+    <i class="nh-corner br" aria-hidden="true"></i>
+  </a>
+  <p class="nh-lead" id="nhLead"><span id="nhWhen">오늘</span> <span class="nh-name" id="nhName"></span> 영상을 올리셨습니다.</p>
+  <a class="nh-watch" id="nhWatch" rel="noopener">▶ 바로 보기</a>
+</section>
 
   <section class="news" id="news" data-vid="USyfH6hMdX0" data-d="2026-12-30" hidden aria-labelledby="newsBadge">
     <div class="news-head">
@@ -1639,26 +1740,6 @@
       <button class="vplayer-full" id="vplayerFull" type="button">⛶ 크게 보기</button>
       <button class="vplayer-close" id="vplayerClose" type="button">✕ 닫기</button>
       <a class="vplayer-open" id="vplayerOpen" rel="noopener">유튜브에서 직접 열기 ↗</a>
-    </div>
-  </div>
-</div>
-
-<!-- 새 영상 자동 안내 — 앱에 들어올 때 가장 최근 영상을 새 영상마다 세 번까지 알려 드린다.
-     '바로 보기'를 누르거나 세 번 확인하면 다음 새 영상이 올라올 때까지 다시 뜨지 않는다.
-     ▶ 바로 보기 링크의 주소는 열 때 스크립트가 가장 최근 영상 주소로 채운다(정적 href 없음). -->
-<div class="newvid" id="newvid" hidden>
-  <div class="newvid-bg" id="newvidBg" aria-hidden="true"></div>
-  <div class="newvid-card" role="dialog" aria-modal="true" aria-labelledby="newvidLead">
-    <div class="newvid-top">
-      <span class="newvid-kicker"><span aria-hidden="true">✨</span> 새 영상 소식</span>
-      <span class="newvid-count" id="newvidCount">1 / 3</span>
-    </div>
-    <p class="newvid-lead" id="newvidLead"><span id="newvidWhen">오늘</span> <span class="newvid-name" id="newvidName"></span> 영상을 올리셨습니다.</p>
-    <div class="newvid-thumb" id="newvidThumb" hidden><img id="newvidImg" alt="새 영상 미리보기"></div>
-    <p class="newvid-help">새 영상은 3번 방문까지 안내해 드리며, '바로 보기'를 누르시거나 3번 확인하시면 다음 새 영상이 올라올 때까지 뜨지 않아요.</p>
-    <div class="newvid-foot">
-      <button class="newvid-close" id="newvidClose" type="button">닫기</button>
-      <a class="newvid-watch" id="newvidWatch" role="button" rel="noopener">▶ 바로 보기</a>
     </div>
   </div>
 </div>
@@ -2421,14 +2502,13 @@
             닫으면 history.back() 으로 이 칸만 없앤다. 메인 위에 뜬 서랍·팝업은 1층이다.
 
      · '← 전체 보기' 는 history.go(-histDepth) 로 실제 0층까지 되돌아간다
-     · history.state = { yt:1, d:0|1|2, chip, q, sw, dr, pv, pt, nv, y }
+     · history.state = { yt:1, d:0|1|2, chip, q, sw, dr, pv, pt, y }
        d    : 층 (0 = 메인, 1 = 하위 화면/메인 위 서랍·팝업, 2 = 하위 화면 위 서랍·팝업)
        chip : 고른 카테고리
        q    : 검색어
        sw   : 접힌 검색 상자(GitHub Pages 의 #searchWrap)가 펼쳐져 있는가
        dr   : 카테고리 서랍(details.cat-drawer)이 열려 있는가
        pv/pt: 영상 팝업의 영상 id·제목
-       nv   : 새 영상 자동 안내 창에 띄운 영상 id (있으면 안내 창이 열려 있음)
        y    : 그 칸을 떠날 때의 스크롤 위치 — 뒤로 왔을 때 그 자리로 되돌린다
      · history 가 막힌 미니앱 웹뷰에서도 페이지는 그대로 돈다 — 모든 호출을 try/catch 로 감싼다
      · popstate 로 화면을 되돌리는 중(histApplying)에는 다시 push 하지 않는다 */
@@ -2452,25 +2532,24 @@
     return false;
   }
   function histView(){
-    return { chip: chip, q: query, sw: histSwOpen(), dr: histDrawerOpen(), pv: playerId, pt: playerTitle, nv: newvidId };
+    return { chip: chip, q: query, sw: histSwOpen(), dr: histDrawerOpen(), pv: playerId, pt: playerTitle };
   }
   function histSame(a, b){
     return !!a && !!b && a.chip === b.chip && a.q === b.q &&
            !!a.sw === !!b.sw && !!a.dr === !!b.dr &&
-           (a.pv || "") === (b.pv || "") && (a.nv || "") === (b.nv || "");
+           (a.pv || "") === (b.pv || "");
   }
   function histMake(depth, v, y){
     var pv = v.pv || "";
     return {yt:1, d:depth, chip:v.chip, q:v.q, sw:!!v.sw, dr:!!v.dr,
             pv:pv, pt:(pv ? (v.pt || (pv === playerId ? playerTitle : "")) : ""),
-            nv:(v.nv || ""),
             y:(typeof y === "number" ? Math.max(0, Math.round(y)) : histScroll())};
   }
   /* 이 화면이 속할 층: 메인(전체·검색 없음·검색 상자 닫힘) 0 · 하위 화면 1 · 서랍/영상 팝업은 한 층 더 */
   function histFloorOf(v){
     var qv = String(v.q || "").replace(/^\s+|\s+$/g, "");
     var base = (v.chip !== "all" || qv.length > 0 || !!v.sw) ? 1 : 0;
-    if (v.dr || v.pv || v.nv) base += 1;
+    if (v.dr || v.pv) base += 1;
     return base;
   }
   function histWrite(st){
@@ -2687,21 +2766,6 @@
     if (wantPv !== playerId){
       if (wantPv) showPlayer(wantPv, st.pt || "");
       else hidePlayer();
-    }
-
-    /* 새 영상 안내 칸 — 뒤로가기로 안내 창만 닫히고(횟수 +1), 앞으로가기로 다시 열린다 */
-    var wantNv = st.nv || "";
-    if (wantNv !== newvidId){
-      if (wantNv){
-        var nlv = latestVideo();
-        var nst = newvidStateRead();
-        if (nlv && nlv.vid === wantNv &&
-            !(nst && nst.vid === wantNv && nst.count >= NEWVID_MAX)){
-          showNewVid(nlv, false);
-        }
-      } else {
-        hideNewVid(true);
-      }
     }
 
     var y = (typeof st.y === "number" && st.y >= 0) ? st.y : 0;
@@ -2957,36 +3021,36 @@
     });
   }
 
-  /* ── 새 영상 자동 안내 창 (2026-12-30) ─────────────────────────
-     앱에 들어올 때 가장 최근 영상을 상냥하게 알려 드린다. 새 영상마다 세 번
-     방문까지(1/3 · 2/3 · 3/3) 보이고, '닫기'·배경·Esc·뒤로가기로 확인하면
-     횟수를 하나 올려 localStorage(khc_seen_vid_count_v2)에 적는다.
-     '바로 보기'를 누르면 이미 보러 갔으므로 곧바로 3번 완료로 적는다.
+  /* ── 새 영상 히어로 액자 (2026-12-30 · v3) ─────────────────────
+     앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
+     새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
+     localStorage(khc_seen_hero_count_v3)에 적는다 — 1번째 진입에 보이고 1,
+     2번째에 보이고 2, 3번째에 보이고 3, 네 번째부터는 자동으로 숨겨져 총 영상
+     목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을 누르면 곧바로 3번
+     완료로 적고 스마트 팝업(vplayer, 16:9/9:16 자동 구분)으로 재생한다 —
+     playerAllowed() 가 거짓인 피클 미니앱에서는 watchUrl(vid) 직링크로 나간다.
      저장 모양: {"vid":"영상 id","count":0~3} — try/catch 로 감싸 막힌
-     기기(사생활 보호 모드 등)에서도 오류 없이 조용히 넘어간다.
-     history 로는 pv(영상 팝업)처럼 한 층(nv)을 쌓아, 뒤로가기 한 번에
-     앱이 꺼지지 않고 이 안내 창만 닫히게 한다. */
-  var nv = {
-    box: document.getElementById("newvid"),
-    bg: document.getElementById("newvidBg"),
-    when: document.getElementById("newvidWhen"),
-    name: document.getElementById("newvidName"),
-    count: document.getElementById("newvidCount"),
-    thumb: document.getElementById("newvidThumb"),
-    img: document.getElementById("newvidImg"),
-    close: document.getElementById("newvidClose"),
-    watch: document.getElementById("newvidWatch")
+     기기(사생활 보호 모드 등)에서도 오류 없이 조용히 넘어간다. */
+  var hero = {
+    box: document.getElementById("newvidHero"),
+    count: document.getElementById("nhCount"),
+    fold: document.getElementById("nhFold"),
+    frame: document.getElementById("nhFrame"),
+    thumb: document.getElementById("nhThumb"),
+    img: document.getElementById("nhImg"),
+    when: document.getElementById("nhWhen"),
+    name: document.getElementById("nhName"),
+    watch: document.getElementById("nhWatch")
   };
-  var NEWVID_KEY = "khc_seen_vid_count_v2";
-  var NEWVID_MAX = 3;
-  var newvidId = "";        /* 지금 안내 창에 띄운 영상 id ("" = 닫힘) — histView().nv 로도 쓴다 */
-  var newvidTitle = "";
-  var newvidCount = 0;      /* 이 영상에서 이미 확인한 횟수 (0~3) */
-  var newvidAnchor = null;
+  var HERO_KEY = "khc_seen_hero_count_v3";
+  var HERO_MAX = 3;
+  var heroVid = "";
+  var heroTitle = "";
+  var heroCount = 0;        /* 이 영상에서 보인 횟수 (1~3) */
 
-  function newvidStateRead(){
+  function heroStateRead(){
     try{
-      var raw = window.localStorage.getItem(NEWVID_KEY);
+      var raw = window.localStorage.getItem(HERO_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
       if (!o || typeof o !== "object") return null;
@@ -2995,16 +3059,16 @@
       if (!vid || !isFinite(c)) return null;
       c = Math.floor(c);
       if (c < 0) c = 0;
-      if (c > NEWVID_MAX) c = NEWVID_MAX;
+      if (c > HERO_MAX) c = HERO_MAX;
       return {vid: vid, count: c};
     }catch(e){ return null; }
   }
-  function newvidStateWrite(vid, count){
+  function heroStateWrite(vid, count){
     try{
       count = Math.floor(Number(count));
       if (!isFinite(count) || count < 0) count = 0;
-      if (count > NEWVID_MAX) count = NEWVID_MAX;
-      window.localStorage.setItem(NEWVID_KEY, JSON.stringify({vid: String(vid), count: count}));
+      if (count > HERO_MAX) count = HERO_MAX;
+      window.localStorage.setItem(HERO_KEY, JSON.stringify({vid: String(vid), count: count}));
       return true;
     }catch(e){ return false; }
   }
@@ -3030,7 +3094,7 @@
     return vid ? {vid: vid, title: title || "새 영상", date: d} : null;
   }
   /* '오늘'·'어제'·'12월 28일' — 올라온 날을 오늘 기준으로 상냥하게 */
-  function newvidWhenWord(dateStr){
+  function heroWhenWord(dateStr){
     var d = (typeof daysSince === "function") ? daysSince(dateStr) : null;
     if (d === null || d <= 0) return "오늘";
     if (d === 1) return "어제";
@@ -3042,136 +3106,107 @@
     return "최근";
   }
   /* 썸네일 — 유튜브 hqdefault 를 먼저, 깨지면 피클 미니앱의 로컬 thumbs/ 를 한 번 더,
-     그것도 안 되면 미리보기 칸을 숨긴다 */
-  function newvidThumbFail(){
-    var img = nv.img;
+     그것도 안 되면 썸네일을 숨긴다 */
+  function heroThumbFail(){
+    var img = hero.img;
     if (!img) return;
     if (!img.getAttribute("data-local")){
       img.setAttribute("data-local", "1");
-      img.onerror = function(){ nv.thumb.hidden = true; img.removeAttribute("src"); };
-      try{ img.src = "thumbs/" + encodeURIComponent(newvidId) + ".jpg"; }
-      catch(e){ nv.thumb.hidden = true; }
+      img.onerror = function(){ hero.thumb.hidden = true; img.removeAttribute("src"); };
+      try{ img.src = "thumbs/" + encodeURIComponent(heroVid) + ".jpg"; }
+      catch(e){ hero.thumb.hidden = true; }
       return;
     }
-    nv.thumb.hidden = true;
+    hero.thumb.hidden = true;
   }
-  function showNewVid(v, withHistory){
-    if (!nv.box || !v || !v.vid) return;
-    var st = newvidStateRead();
-    newvidId = v.vid;
-    newvidTitle = v.title || "새 영상";
-    newvidCount = (st && st.vid === v.vid) ? st.count : 0;
-    if (newvidCount < 0) newvidCount = 0;
-    if (newvidCount > NEWVID_MAX) newvidCount = NEWVID_MAX;
-    if (!st || st.vid !== v.vid) newvidStateWrite(v.vid, 0);   /* 다른(새) 영상 → 1/3 부터 다시 */
-    newvidAnchor = null;
-    try { newvidAnchor = document.activeElement; } catch(e){}
-    if (nv.when) nv.when.textContent = newvidWhenWord(v.date);
-    if (nv.name) nv.name.textContent = "「" + newvidTitle + "」";
-    if (nv.count){
-      var nth = Math.min(NEWVID_MAX, newvidCount + 1);
-      nv.count.textContent = nth + " / " + NEWVID_MAX;
-      nv.count.setAttribute("aria-label", nth + "번째 안내 (모두 " + NEWVID_MAX + "번)");
-    }
-    nv.watch.setAttribute("href", watchUrl(v.vid));
-    if (nv.thumb && nv.img){
-      nv.thumb.hidden = false;
-      nv.img.removeAttribute("data-local");
-      nv.img.onerror = newvidThumbFail;
-      nv.img.alt = newvidTitle + " 미리보기";
-      try{ nv.img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(v.vid) + "/hqdefault.jpg"; }
-      catch(e){ nv.thumb.hidden = true; }
-    }
-    nv.box.hidden = false;
-    document.documentElement.classList.add("nv-open");
-    if (withHistory && histCur){
-      var y0 = histScroll();
-      histFit(histView(), y0, y0);
-    }
-    try { nv.watch.focus({preventScroll: true}); }
-    catch(e){ try{ nv.watch.focus(); }catch(e2){} }
+  function hideHero(){
+    if (!hero.box || hero.box.hidden) return;
+    hero.box.hidden = true;
+    hero.box.classList.remove("is-short");
+    if (hero.img){ hero.img.onerror = null; hero.img.removeAttribute("src"); hero.img.removeAttribute("data-local"); }
+    heroVid = ""; heroTitle = ""; heroCount = 0;
   }
-  /* 안내 창을 닫는다 — advance 가 참이면 '한 번 확인'으로 횟수를 올린다 */
-  function hideNewVid(advance){
-    if (!nv.box || nv.box.hidden) return;
-    var vid = newvidId;
-    if (advance && vid){
-      var st = newvidStateRead();
-      var prev = (st && st.vid === vid) ? st.count : newvidCount;
-      if (prev < newvidCount) prev = newvidCount;
-      newvidStateWrite(vid, Math.min(NEWVID_MAX, prev + 1));
+  /* 액자를 띄운다 — nth 는 1·2·3 (이번 방문에 보이는 순번) */
+  function showHero(v, nth){
+    if (!hero.box || !v || !v.vid) return;
+    heroVid = v.vid;
+    heroTitle = v.title || "새 영상";
+    heroCount = nth;
+    var short = isShortVideo(v.vid, heroTitle, "", null);
+    hero.box.classList.toggle("is-short", short);
+    if (hero.when) hero.when.textContent = heroWhenWord(v.date);
+    if (hero.name) hero.name.textContent = "「" + heroTitle + "」";
+    if (hero.count){
+      hero.count.textContent = nth + " / " + HERO_MAX;
+      hero.count.setAttribute("aria-label", nth + "번째 안내 (모두 " + HERO_MAX + "번)");
     }
-    nv.box.hidden = true;
-    if (nv.img){ nv.img.onerror = null; nv.img.removeAttribute("src"); }
-    document.documentElement.classList.remove("nv-open");
-    newvidId = ""; newvidTitle = "";
-    if (newvidAnchor && newvidAnchor.focus){
-      try{ newvidAnchor.focus({preventScroll: true}); }catch(e){}
+    var url = watchUrl(v.vid);
+    if (hero.frame){
+      hero.frame.setAttribute("href", url);
+      hero.frame.setAttribute("aria-label", "새 영상 「" + heroTitle + "」 썸네일 — 눌러서 바로 보기");
     }
-    newvidAnchor = null;
+    if (hero.watch) hero.watch.setAttribute("href", url);
+    if (hero.thumb && hero.img){
+      hero.thumb.hidden = false;
+      hero.img.removeAttribute("data-local");
+      hero.img.onerror = heroThumbFail;
+      hero.img.alt = heroTitle + " 썸네일";
+      try{ hero.img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(v.vid) + "/hqdefault.jpg"; }
+      catch(e){ hero.thumb.hidden = true; }
+    }
+    hero.box.hidden = false;
   }
-  /* 닫기·배경·Esc: 쌓아 둔 안내 칸이 있으면 history.back() 으로 닫는다.
-     popstate 가 오면 histApply 가 hideNewVid(true) 로 횟수를 올린다. */
-  function closeNewVid(){
-    if (!newvidId) return;
-    var st = null;
-    try { st = history.state; } catch(e){}
-    if (st && st.yt === 1 && st.nv && st.d === histDepth && st.d > 0){
-      try { histPending = null; window.history.back(); return; } catch(e){}
-    }
-    hideNewVid(true);
-    if (histCur && histCur.nv) histReplace(histView(), histScroll());
-  }
-  /* ▶ 바로 보기 — 이미 보러 갔으므로 이 영상은 완료(3)로 적고,
+  /* 썸네일·▶ 바로 보기 — 이미 보러 가므로 곧바로 3번 완료로 적고,
      플레이어가 허용되면 스마트 팝업으로, 아니면 유튜브 직링크로 연다. */
-  function watchFromNewVid(ev){
-    if (!newvidId) return;
-    var vid = newvidId, title = newvidTitle;
+  function watchFromHero(ev){
+    if (!heroVid) return;
+    var vid = heroVid, title = heroTitle;
+    heroStateWrite(vid, HERO_MAX);
     if (!playerAllowed()){
       /* 피클 미니앱·파일 뷰어: <a href> 기본 동작으로 유튜브 직링크를 연다 */
-      newvidStateWrite(vid, NEWVID_MAX);
-      hideNewVid(false);
-      if (histCur && histCur.nv) histReplace(histView(), histScroll());
+      hideHero();
       return;
     }
     if (ev) ev.preventDefault();
-    newvidStateWrite(vid, NEWVID_MAX);
-    hideNewVid(false);
+    hideHero();
     var y0 = histScroll();
     var short = isShortVideo(vid, title, "", null);
     if (histCur){
-      var vw = histView();            /* nv="" · pv=vid — 같은 층을 팝업 칸으로 갈아 끼운다 */
+      var vw = histView();             /* pv=vid 한 층을 쌓는다(뒤로가기로 팝업만 닫힘) */
       vw.pv = vid; vw.pt = title;
       histFit(vw, y0, y0);
     }
     showPlayer(vid, title, short);
   }
-  function maybeShowNewVid(){
-    if (!nv.box || newvidId) return;
+  /* ✕ 접기 — 그 자리에서 접는다. 횟수는 노출 직후 이미 적었다(더 올리지 않는다). */
+  function foldHero(ev){
+    if (ev) ev.preventDefault();
+    if (!heroVid) return;
+    heroStateWrite(heroVid, heroCount);
+    hideHero();
+  }
+  /* 진입 시 — 새 영상이면 0 으로 초기화, 아직 3번을 다 안 보여 드렸으면 띄우고 곧바로 +1 저장 */
+  function initHero(){
+    if (!hero.box) return;
     var lv = latestVideo();
     if (!lv) return;
-    var st = newvidStateRead();
+    var st = heroStateRead();
     var count = (st && st.vid === lv.vid) ? st.count : 0;
-    if (count >= NEWVID_MAX) return;        /* 세 번 확인한 영상 — 다음 새 영상까지 안 띄운다 */
-    showNewVid(lv, true);
+    if (!st || st.vid !== lv.vid){
+      count = 0;
+      heroStateWrite(lv.vid, 0);       /* 다른(새) 영상 → 1/3 부터 다시 */
+    }
+    if (count >= HERO_MAX) return;     /* 세 번 다 보여 드린 영상 — 조용히 내려간다 */
+    var nth = count + 1;
+    heroStateWrite(lv.vid, nth);       /* 노출 직후 횟수 +1 저장 */
+    showHero(lv, nth);
   }
-  function startNewVid(){
-    /* 시작할 때 밀려 있던 히스토리 칸을 정리(histBoot)한 뒤에 띄운다 */
-    if (histSweeping || !histCur){ setTimeout(startNewVid, 120); return; }
-    maybeShowNewVid();
-  }
-  function wireNewVid(){
-    if (!nv.box) return;
-    nv.bg.addEventListener("click", closeNewVid);
-    nv.close.addEventListener("click", closeNewVid);
-    nv.watch.addEventListener("click", watchFromNewVid);
-    document.addEventListener("keydown", function(ev){
-      if ((ev.key === "Escape" || ev.key === "Esc") && newvidId){
-        ev.preventDefault();
-        closeNewVid();
-      }
-    });
-    startNewVid();
+  function wireHero(){
+    if (!hero.box) return;
+    if (hero.frame) hero.frame.addEventListener("click", watchFromHero);
+    if (hero.watch) hero.watch.addEventListener("click", watchFromHero);
+    if (hero.fold) hero.fold.addEventListener("click", foldHero);
+    initHero();
   }
 
   /* ── 시작 ───────────────────────────────── */
@@ -3181,7 +3216,7 @@
   wireNews();
   histInit();
   wirePlayer();
-  wireNewVid();
+  wireHero();
   if (HAS_BACKEND) setTimeout(function(){ softCheck(true); }, 500);
   /* ── GitHub Pages: 검색창은 처음엔 접혀 있고, '🔍 제목 검색'을 누르면 펼쳐진다 ── */
   var searchWrap = document.getElementById("searchWrap");
