@@ -797,14 +797,45 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .vidClose:active{transform:scale(.97)}
 .vidFrame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .vidFrame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
-.vidFoot{padding:10px 14px 14px}
+.vidFoot{display:flex;gap:8px;padding:10px 14px 14px}
+.vidFull{
+  flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:48px;padding:0 14px;border-radius:12px;
+  border:1px solid #FFFFFF;background:#FFFFFF;color:var(--gold-ink);
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  -webkit-appearance:none;appearance:none;white-space:nowrap;
+}
+.vidFull:active{transform:scale(.98)}
 .vidOpen{
+  flex:1 1 190px;
   display:flex;align-items:center;justify-content:center;gap:5px;
-  width:100%;min-height:46px;padding:0 12px;
+  min-height:48px;padding:0 12px;
   border-radius:12px;background:rgba(255,216,77,.14);color:var(--gold);
-  font-size:14.5px;font-weight:700;
+  font-size:14.5px;font-weight:700;white-space:nowrap;
 }
 .vidOpen:active{transform:scale(.98)}
+.vidFrame:fullscreen{width:100%;height:100%;aspect-ratio:auto;background:#000}
+.vidFrame:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;background:#000}
+.vidFrame iframe:fullscreen{width:100%;height:100%;background:#000}
+/* 휴대폰 세로: 팝업 카드가 화면 가로 폭을 꽉 채운다(여백 0 · 모서리 각지게) */
+@media (max-width:719px){
+  .vidModal{padding:0}
+  .vidCard{max-width:100%;max-height:100%;border-radius:0;border-left:0;border-right:0}
+  .vidFoot{flex-wrap:wrap}
+  .vidFull{flex:1 1 100%;min-height:52px;font-size:16px}
+  .vidOpen{flex:1 1 100%}
+}
+/* 휴대폰 가로: 제목·단추를 슬림하게 줄여 16:9 영상이 화면 높이를 거의 다 쓴다 */
+@media (orientation:landscape) and (max-height:520px){
+  .vidModal{padding:0;align-items:stretch;justify-content:stretch}
+  .vidCard{display:flex;flex-direction:column;width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;border:0;overflow:hidden}
+  .vidHead{flex:0 0 auto;align-items:center;padding:3px 10px;min-height:32px}
+  .vidTitle{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vidClose{min-height:34px;padding:0 10px;font-size:12.5px;border-radius:9px}
+  .vidFrame{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .vidFoot{flex:0 0 auto;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
+  .vidFull,.vidOpen{flex:1 1 0;min-height:36px;padding:0 8px;font-size:13px;border-radius:9px}
+}
 
 
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:13px;line-height:1.8}
@@ -2807,10 +2838,50 @@ function youtubeIdFromHref(href){
   } catch(e){ return ""; }
 }
 function vidEmbedSrc(id){
-  return "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0";
+  return "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&playsinline=1&rel=0&fs=1";
 }
 function vidWatchHref(id){
   return "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
+}
+/* ⛶ 크게 보기 — iframe(또는 프레임)을 전체화면으로. 브라우저가 거절·미지원이어도 조용히 넘어간다. */
+function vidFsEl(){
+  try { return document.fullscreenElement || document.webkitFullscreenElement || null; } catch(e){ return null; }
+}
+function vidUnlockOrient(){
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+}
+function vidExitFull(){
+  try {
+    if (!vidFsEl()) return;
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex){ const r = ex.call(document); if (r && r.catch) r.catch(function(){}); }
+  } catch(e){}
+  vidUnlockOrient();
+}
+function vidToggleFull(){
+  try {
+    if (vidFsEl()){ vidExitFull(); return; }
+    const frame = vidModal && vidModal.querySelector ? vidModal.querySelector(".vidFrame") : null;
+    if (!frame) return;
+    let el = frame.querySelector("iframe") || frame;
+    let fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!fn){ el = frame; fn = el.requestFullscreen || el.webkitRequestFullscreen; }
+    if (!fn) return;
+    const p = fn.call(el);
+    const lock = function(){
+      try {
+        if (screen.orientation && screen.orientation.lock){
+          const q = screen.orientation.lock("landscape");
+          if (q && q.catch) q.catch(function(){});
+        }
+      } catch(e){}
+    };
+    if (p && p.then) p.then(lock, function(){});
+    else if (p !== undefined) lock();
+  } catch(e){}
+}
+function vidOnFsChange(){
+  try { if (!vidFsEl()) vidUnlockOrient(); } catch(e){}
 }
 function vidModalHtml(id, title){
   const t = esc(title || "유튜브 영상");
@@ -2823,6 +2894,7 @@ function vidModalHtml(id, title){
       + '<iframe src="' + esc(vidEmbedSrc(id)) + '" title="' + t + ' 유튜브 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
     + '</div>'
     + '<div class="vidFoot">'
+      + '<button class="vidFull" type="button" data-vidm="full">⛶ 크게 보기</button>'
       + '<a class="vidOpen" href="' + esc(vidWatchHref(id)) + '" target="_blank" rel="noopener">유튜브에서 직접 열기 ↗</a>'
     + '</div>'
     + '</div>';
@@ -2851,6 +2923,7 @@ function vidModalShow(id, title, opts){
   }
 }
 function vidModalClose(fromHistory){
+  vidExitFull();
   if (vidModal){
     vidModal.hidden = true;
     vidModal.innerHTML = "";
@@ -2865,9 +2938,12 @@ if (vidModal && vidModal.addEventListener){
     const t = e && e.target && e.target.closest ? e.target.closest("[data-vidm]") : null;
     if (!t || !t.dataset) return;
     if (t.dataset.vidm === "close"){ histVideoCloseUI(); return; }
+    if (t.dataset.vidm === "full"){ vidToggleFull(); return; }
   });
 }
 try {
+  document.addEventListener("fullscreenchange", vidOnFsChange);
+  document.addEventListener("webkitfullscreenchange", vidOnFsChange);
   document.addEventListener("keydown", e => {
     if (e && (e.key === "Escape" || e.key === "Esc") && vidModal && !vidModal.hidden) histVideoCloseUI();
   });

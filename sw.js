@@ -4,7 +4,9 @@
  *   · 알림을 누르면 앱을 열고(또는 포커스) 숫자 배지를 지운다
  *   · 페이지가 열릴 때의 배지 지우기는 페이지 스크립트가 한다
  *   페이지 캐시는 하지 않는다(항상 최신 목록).
+ *   2026-12-30 v44: 인앱 유튜브 팝업에 ⛶ 크게 보기(전체화면)·fs=1·휴대폰 꽉찬 화면 배치 — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
+const SW_VERSION = "v44";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";

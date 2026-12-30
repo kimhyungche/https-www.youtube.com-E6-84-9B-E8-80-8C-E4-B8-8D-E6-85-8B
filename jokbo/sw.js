@@ -18,8 +18,9 @@
    2026-12-26 v35: 「🎬 가족 이야기 영상」 맨 첫 자리(idx 0 · 고향 갈래)의 삭제된 옛 「내고향 감나무골 악보」를 새로 올린 검은 악보 영상(19XPsUFZ59A)으로 교체 — 26편 · 고향 7편 그대로 · 캐시 이름 jokbo-v35.
    2026-12-26 v36: histBoot 보강 — Navigation API 가 있을 때는 state.d 로 되돌리지 않고(이중 되돌림 방지) traverseTo 거부를 잡아 두며, 강진투어·유튜브에도 같은 histBoot 를 이식 · 캐시 이름 jokbo-v36.
    2026-12-27 v37: 테마를 클래식 블루(#2563EB)로 — 초록·갈색 기 없는 맑고 선명한 청색 바탕(#2563EB→#1D4ED8)·카드 #1A44B8·흰 글씨·금빛 강조(#FFD84D) · theme-color/manifest #2563EB · 캐시 이름 jokbo-v37.
-   2026-12-27 v38: manifest 에 절대경로 id(…/jokbo/)를 넣고 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나누면서 캐시 이름 jokbo-v38. */
-const CACHE = "jokbo-v38";
+   2026-12-27 v38: manifest 에 절대경로 id(…/jokbo/)를 넣고 아이콘의 "any maskable" 을 "any"·"maskable" 두 줄로 나누면서 캐시 이름 jokbo-v38.
+   2026-12-30 v39: 인앱 유튜브 팝업 플레이어에 ⛶ 크게 보기(전체화면·가로 방향 잠금 시도) 버튼과 fs=1, 휴대폰 세로 여백 0·가로 슬림 배치를 더하면서 캐시 이름 jokbo-v39. */
+const CACHE = "jokbo-v39";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

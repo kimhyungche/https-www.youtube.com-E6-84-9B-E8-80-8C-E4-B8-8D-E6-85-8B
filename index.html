@@ -720,9 +720,37 @@
     background:var(--paper-2); color:var(--brass);
     font-size:14px; font-weight:700; text-decoration:none; white-space:nowrap;
   }
-  .vplayer-close:active, .vplayer-open:active{ transform:translateY(1px); }
+  .vplayer-full{
+    flex:1 1 140px; min-height:48px; padding:0 14px;
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #FFFFFF; border-radius:12px;
+    background:#FFFFFF; color:var(--brass-ink);
+    font-family:inherit; font-size:15.5px; font-weight:700;
+    cursor:pointer; -webkit-appearance:none; appearance:none; white-space:nowrap;
+  }
+  .vplayer-close:active, .vplayer-open:active, .vplayer-full:active{ transform:translateY(1px); }
+  .vplayer-frame:fullscreen{ width:100%; height:100%; aspect-ratio:auto; background:#000; }
+  .vplayer-frame:-webkit-full-screen{ width:100%; height:100%; aspect-ratio:auto; background:#000; }
+  .vplayer-frame iframe:fullscreen{ width:100%; height:100%; background:#000; }
   @media (min-width:720px){
     .vplayer-title{ font-size:19px; }
+  }
+  /* 휴대폰 세로: 팝업 카드가 화면 가로 폭을 꽉 채운다(여백 0 · 모서리 각지게) */
+  @media (max-width:719px){
+    .vplayer{ padding:0; }
+    .vplayer-card{ max-width:100%; max-height:100%; border-radius:0; border-left:0; border-right:0; }
+    .vplayer-full{ flex:1 1 100%; min-height:52px; font-size:16px; }
+  }
+  /* 휴대폰 가로: 제목·단추를 슬림하게 줄여 16:9 영상이 화면 높이를 거의 다 쓴다 */
+  @media (orientation:landscape) and (max-height:520px){
+    .vplayer{ padding:0; align-items:stretch; }
+    .vplayer-card{ width:100%; max-width:100%; height:100%; max-height:100%; border-radius:0; border:0; }
+    .vplayer-head{ flex:0 0 auto; align-items:center; padding:3px 10px; min-height:32px; }
+    .vplayer-kicker{ display:none; }
+    .vplayer-title{ font-size:13px; line-height:1.2; display:block; -webkit-line-clamp:unset; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vplayer-frame{ flex:1 1 auto; min-height:0; aspect-ratio:auto; }
+    .vplayer-foot{ flex:0 0 auto; flex-wrap:nowrap; gap:6px; padding:4px 8px calc(4px + env(safe-area-inset-bottom)); }
+    .vplayer-full, .vplayer-close, .vplayer-open{ flex:1 1 0; min-height:36px; padding:0 8px; font-size:13px; border-radius:9px; }
   }
 
   /* ── GitHub Pages: 접힌 검색창과 '🔍 제목 검색' 토글 막대 ── */
@@ -1496,6 +1524,7 @@
     </div>
     <div class="vplayer-frame" id="vplayerFrame"></div>
     <div class="vplayer-foot">
+      <button class="vplayer-full" id="vplayerFull" type="button">⛶ 크게 보기</button>
       <button class="vplayer-close" id="vplayerClose" type="button">✕ 닫기</button>
       <a class="vplayer-open" id="vplayerOpen" rel="noopener">유튜브에서 직접 열기 ↗</a>
     </div>
@@ -2596,11 +2625,52 @@
     frame: document.getElementById("vplayerFrame"),
     title: document.getElementById("vplayerTitle"),
     close: document.getElementById("vplayerClose"),
+    full: document.getElementById("vplayerFull"),
     open: document.getElementById("vplayerOpen")
   };
   var playerId = "";
   var playerTitle = "";
   var playerAnchor = null;
+
+  /* ⛶ 크게 보기 — iframe(또는 프레임)을 전체화면으로. 브라우저가 거절·미지원이어도 조용히 넘어간다. */
+  function vpFsEl(){
+    try { return document.fullscreenElement || document.webkitFullscreenElement || null; } catch(e){ return null; }
+  }
+  function vpUnlockOrient(){
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+  }
+  function vpExitFull(){
+    try {
+      if (!vpFsEl()) return;
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex){ var r = ex.call(document); if (r && r.catch) r.catch(function(){}); }
+    } catch(e){}
+    vpUnlockOrient();
+  }
+  function vpToggleFull(){
+    if (!vp.frame) return;
+    try {
+      if (vpFsEl()){ vpExitFull(); return; }
+      var el = (vp.frame.querySelector && vp.frame.querySelector("iframe")) || vp.frame;
+      var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (!fn){ el = vp.frame; fn = el.requestFullscreen || el.webkitRequestFullscreen; }
+      if (!fn) return;
+      var p = fn.call(el);
+      var lock = function(){
+        try {
+          if (screen.orientation && screen.orientation.lock){
+            var q = screen.orientation.lock("landscape");
+            if (q && q.catch) q.catch(function(){});
+          }
+        } catch(e){}
+      };
+      if (p && p.then) p.then(lock, function(){});
+      else if (p !== undefined) lock();
+    } catch(e){}
+  }
+  function vpOnFsChange(){
+    try { if (!vpFsEl()) vpUnlockOrient(); } catch(e){}
+  }
 
   /* 웹사이트(https/http)의 맨 화면일 때만 팝업으로 가로챈다 — 피클 미니앱·미리보기 제외 */
   function playerAllowed(){
@@ -2627,7 +2697,7 @@
     vp.frame.textContent = "";
     var ifr = document.createElement("iframe");
     ifr.src = "https://www.youtube.com/embed/" + encodeURIComponent(vid) +
-              "?autoplay=1&playsinline=1&rel=0";
+              "?autoplay=1&playsinline=1&rel=0&fs=1";
     ifr.title = playerTitle;
     ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen");
     ifr.setAttribute("allowfullscreen", "");
@@ -2640,6 +2710,7 @@
   }
   function hidePlayer(){
     if (!vp.box) return;
+    vpExitFull();
     var was = playerId;
     playerId = "";
     playerTitle = "";
@@ -2700,6 +2771,9 @@
     });
     vp.bg.addEventListener("click", closePlayer);
     vp.close.addEventListener("click", closePlayer);
+    if (vp.full) vp.full.addEventListener("click", vpToggleFull);
+    document.addEventListener("fullscreenchange", vpOnFsChange);
+    document.addEventListener("webkitfullscreenchange", vpOnFsChange);
     document.addEventListener("keydown", function(ev){
       if ((ev.key === "Escape" || ev.key === "Esc") && playerId){
         ev.preventDefault();
