@@ -3201,12 +3201,17 @@
     heroStateWrite(lv.vid, nth);       /* 노출 직후 횟수 +1 저장 */
     showHero(lv, nth);
   }
+  function startHero(){
+    /* 시작할 때 밀려 있던 히스토리 칸을 정리(histBoot)한 뒤에 띄운다 */
+    if (histSweeping || !histCur){ setTimeout(startHero, 120); return; }
+    initHero();
+  }
   function wireHero(){
     if (!hero.box) return;
     if (hero.frame) hero.frame.addEventListener("click", watchFromHero);
     if (hero.watch) hero.watch.addEventListener("click", watchFromHero);
     if (hero.fold) hero.fold.addEventListener("click", foldHero);
-    initHero();
+    startHero();
   }
 
   /* ── 시작 ───────────────────────────────── */
