@@ -601,11 +601,17 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .vplayerFrame:fullscreen{width:100%;height:100%;aspect-ratio:auto;background:#000}
 .vplayerFrame:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;background:#000}
 .vplayerFrame iframe:fullscreen{width:100%;height:100%;background:#000}
+/* 쇼츠(9:16) 팝업 — 세로 비율 프레임으로. 화면 높이에 맞춰 폭을 정하고 가운데 둔다 */
+.vplayerCard.is-short .vplayerFrame{width:min(100%, calc((100dvh - 220px) * 9 / 16));max-width:100%;aspect-ratio:9/16;flex:0 0 auto;margin:0 auto}
 /* 휴대폰 세로: 팝업 카드가 화면 가로 폭을 꽉 채운다(여백 0 · 모서리 각지게) */
 @media (max-width:719px){
   .vplayer{padding:0}
   .vplayerCard{max-width:100%;max-height:100%;border-radius:0;border-left:0;border-right:0}
   .vplayerFull{flex:1 1 100%;min-height:52px;font-size:1rem}
+  /* 쇼츠(9:16): 카드가 화면 높이를 채우고, 제목·단추 사이 남는 높이를 세로 프레임이 모두 쓴다 */
+  .vplayerCard.is-short{height:100%}
+  .vplayerCard.is-short .vplayerHead,.vplayerCard.is-short .vplayerFoot{flex:0 0 auto}
+  .vplayerCard.is-short .vplayerFrame{flex:1 1 0;min-height:0;width:auto;max-width:100%;align-self:center;margin:0 auto}
 }
 /* 휴대폰 가로: 제목·단추를 슬림하게 줄여 16:9 영상이 화면 높이를 거의 다 쓴다 */
 @media (orientation:landscape) and (max-height:520px){
@@ -615,6 +621,7 @@ html.vp-open, html.vp-open body{overflow:hidden}
   .vplayerKicker{display:none}
   .vplayerTitle{font-size:.82rem;line-height:1.2;display:block;-webkit-line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vplayerFrame{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .vplayerCard.is-short .vplayerFrame{flex:1 1 auto;min-height:0;aspect-ratio:9/16;width:auto;max-width:100%;align-self:center;margin:0 auto}
   .vplayerFoot{flex:0 0 auto;flex-wrap:nowrap;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
   .vplayerFull,.vplayerClose,.vplayerOpen{flex:1 1 0;min-height:36px;padding:0 8px;font-size:.8rem;border-radius:9px}
 }
@@ -2570,6 +2577,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
   var curImgv = false;
   var curVid = null;
   var curVidTitle = '';
+  var curVidShort = false;
   var histDepth = 0;
   var histBacking = false;
   var histRootGoing = false;
@@ -2924,7 +2932,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
       var lock = function(){
         try {
           if (screen.orientation && screen.orientation.lock) {
-            var q = screen.orientation.lock('landscape');
+            var q = screen.orientation.lock(curVidShort ? 'portrait' : 'landscape');
             if (q && q.catch) q.catch(function(){});
           }
         } catch (e) {}
@@ -2951,6 +2959,21 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     var m = String(href || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
     return m ? m[1] : '';
   }
+  /* 쇼츠(9:16) 판별 — 링크에 /shorts/, 카드의 분류(data-c·data-fv·표시 글자)가 쇼츠, 제목에 #shorts·[shorts]·쇼츠·9:16 */
+  function isShortVideo(vid, title, href, item){
+    try {
+      if (/\/shorts\//i.test(String(href || ''))) return true;
+      if (item && item.getAttribute){
+        var c = String(item.getAttribute('data-c') || item.getAttribute('data-cat') || item.getAttribute('data-fv') || '');
+        if (/쇼츠|shorts/i.test(c)) return true;
+        var ce = item.querySelector ? item.querySelector('.fvM') : null;
+        if (ce && /쇼츠/.test(ce.textContent || '')) return true;
+      }
+      var t = String(title || '').toLowerCase();
+      if (t.indexOf('#shorts') >= 0 || t.indexOf('[shorts]') >= 0 || t.indexOf('쇼츠') >= 0 || t.indexOf('9:16') >= 0) return true;
+    } catch (e) {}
+    return false;
+  }
   function vlinkTitle(a){
     var t = '';
     var dt = a ? (a.getAttribute('data-vtitle') || '') : '';
@@ -2960,10 +2983,14 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     if (!t && a) t = String(a.textContent || '').replace(/\s+/g, ' ').trim();
     return t || '뿌리찾기 영상';
   }
-  function showVideoDom(vid, title){
+  function showVideoDom(vid, title, short){
     if (!vp.box) return;
     curVid = vid;
     curVidTitle = title || '뿌리찾기 영상';
+    if (typeof short === 'undefined') short = isShortVideo(vid, curVidTitle, '', null);
+    curVidShort = !!short;
+    var vcard = vp.box.querySelector ? vp.box.querySelector('.vplayerCard') : null;
+    if (vcard && vcard.classList) vcard.classList.toggle('is-short', curVidShort);
     vp.title.textContent = curVidTitle;
     vp.open.setAttribute('href', 'https://www.youtube.com/watch?v=' + encodeURIComponent(vid));
     vp.open.setAttribute('target', '_blank');
@@ -2987,6 +3014,9 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     var was = curVid;
     curVid = null;
     curVidTitle = '';
+    curVidShort = false;
+    var vcard = vp.box.querySelector ? vp.box.querySelector('.vplayerCard') : null;
+    if (vcard && vcard.classList) vcard.classList.remove('is-short');
     vp.frame.textContent = '';
     vp.box.hidden = true;
     vp.open.removeAttribute('href');
@@ -3001,7 +3031,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
     vpAnchor = anchor || null;
     var y0 = currentScroll();
     histSave();               /* 지금 화면(스크롤 자리)을 현재 칸에 새기고 */
-    showVideoDom(vid, title);
+    showVideoDom(vid, title, isShortVideo(vid, title, anchor && anchor.getAttribute ? (anchor.getAttribute('href') || '') : '', anchor));
     histFit(null, y0);        /* 한 층 위(팝업) — 뒤로가기로 영상 팝업만 닫힌다 */
   }
   function closeVideo(){

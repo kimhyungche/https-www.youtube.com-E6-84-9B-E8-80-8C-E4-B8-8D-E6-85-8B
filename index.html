@@ -732,6 +732,11 @@
   .vplayer-frame:fullscreen{ width:100%; height:100%; aspect-ratio:auto; background:#000; }
   .vplayer-frame:-webkit-full-screen{ width:100%; height:100%; aspect-ratio:auto; background:#000; }
   .vplayer-frame iframe:fullscreen{ width:100%; height:100%; background:#000; }
+  /* 쇼츠(9:16) 팝업 — 세로 비율 프레임으로. 화면 높이에 맞춰 폭을 정하고 가운데 둔다 */
+  .vplayer-card.is-short .vplayer-frame{
+    width:min(100%, calc((100dvh - 220px) * 9 / 16));
+    max-width:100%; aspect-ratio:9/16; flex:0 0 auto; margin:0 auto;
+  }
   @media (min-width:720px){
     .vplayer-title{ font-size:19px; }
   }
@@ -740,6 +745,14 @@
     .vplayer{ padding:0; }
     .vplayer-card{ max-width:100%; max-height:100%; border-radius:0; border-left:0; border-right:0; }
     .vplayer-full{ flex:1 1 100%; min-height:52px; font-size:16px; }
+    /* 쇼츠(9:16): 카드가 화면 높이를 채우고, 제목·단추 사이 남는 높이를 세로 프레임이 모두 쓴다 */
+    .vplayer-card.is-short{ height:100%; }
+    .vplayer-card.is-short .vplayer-head,
+    .vplayer-card.is-short .vplayer-foot{ flex:0 0 auto; }
+    .vplayer-card.is-short .vplayer-frame{
+      flex:1 1 0; min-height:0; width:auto; max-width:100%;
+      align-self:center; margin:0 auto;
+    }
   }
   /* 휴대폰 가로: 제목·단추를 슬림하게 줄여 16:9 영상이 화면 높이를 거의 다 쓴다 */
   @media (orientation:landscape) and (max-height:520px){
@@ -749,6 +762,7 @@
     .vplayer-kicker{ display:none; }
     .vplayer-title{ font-size:13px; line-height:1.2; display:block; -webkit-line-clamp:unset; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .vplayer-frame{ flex:1 1 auto; min-height:0; aspect-ratio:auto; }
+    .vplayer-card.is-short .vplayer-frame{ flex:1 1 auto; min-height:0; aspect-ratio:9/16; width:auto; max-width:100%; align-self:center; margin:0 auto; }
     .vplayer-foot{ flex:0 0 auto; flex-wrap:nowrap; gap:6px; padding:4px 8px calc(4px + env(safe-area-inset-bottom)); }
     .vplayer-full, .vplayer-close, .vplayer-open{ flex:1 1 0; min-height:36px; padding:0 8px; font-size:13px; border-radius:9px; }
   }
@@ -2630,6 +2644,7 @@
   };
   var playerId = "";
   var playerTitle = "";
+  var playerShort = false;
   var playerAnchor = null;
 
   /* ⛶ 크게 보기 — iframe(또는 프레임)을 전체화면으로. 브라우저가 거절·미지원이어도 조용히 넘어간다. */
@@ -2659,7 +2674,7 @@
       var lock = function(){
         try {
           if (screen.orientation && screen.orientation.lock){
-            var q = screen.orientation.lock("landscape");
+            var q = screen.orientation.lock(playerShort ? "portrait" : "landscape");
             if (q && q.catch) q.catch(function(){});
           }
         } catch(e){}
@@ -2687,10 +2702,31 @@
     var m = String(href || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   }
-  function showPlayer(vid, title){
+  /* 쇼츠(9:16) 판별 — 링크에 /shorts/, 카테고리가 쇼츠(sh · data-c), 제목에 #shorts·[shorts]·쇼츠·9:16 */
+  function isShortVideo(vid, title, href, item){
+    try {
+      if (/\/shorts\//i.test(String(href || ""))) return true;
+      var rec = (vid && BYID[vid]) ? BYID[vid] : null;
+      if (rec && rec.c === "sh") return true;
+      if (item && item.getAttribute){
+        var c = String(item.getAttribute("data-c") || "");
+        if (/(^|[\s,|])sh($|[\s,|])/i.test(c) || /쇼츠/.test(c)) return true;
+        var ce = item.querySelector ? item.querySelector(".cat") : null;
+        if (ce && /쇼츠/.test(ce.textContent || "")) return true;
+      }
+      var t = String(title || "").toLowerCase();
+      if (t.indexOf("#shorts") >= 0 || t.indexOf("[shorts]") >= 0 || t.indexOf("쇼츠") >= 0 || t.indexOf("9:16") >= 0) return true;
+    } catch(e){}
+    return false;
+  }
+  function showPlayer(vid, title, short){
     if (!vp.box || !vid) return;
     playerId = vid;
     playerTitle = title || (BYID[vid] ? BYID[vid].t : "") || "유튜브 영상";
+    if (typeof short === "undefined") short = isShortVideo(vid, playerTitle, "", null);
+    playerShort = !!short;
+    var card = vp.box.querySelector ? vp.box.querySelector(".vplayer-card") : null;
+    if (card && card.classList) card.classList.toggle("is-short", playerShort);
     vp.title.textContent = playerTitle;
     vp.open.setAttribute("href", watchUrl(vid));
     vp.open.setAttribute("target", "_blank");
@@ -2714,8 +2750,11 @@
     var was = playerId;
     playerId = "";
     playerTitle = "";
+    playerShort = false;
     vp.frame.textContent = "";        /* iframe 을 없애 재생을 멈춘다 */
     vp.box.hidden = true;
+    var card = vp.box.querySelector ? vp.box.querySelector(".vplayer-card") : null;
+    if (card && card.classList) card.classList.remove("is-short");
     vp.open.removeAttribute("href");
     vp.open.removeAttribute("target");
     document.documentElement.classList.remove("vp-open");
@@ -2725,20 +2764,21 @@
     playerAnchor = null;
   }
   /* 영상 줄을 눌렀을 때 — 지금 스크롤 자리를 적어 두고 팝업 칸을 하나 쌓은 뒤 연다 */
-  function openPlayer(vid, title, anchor){
+  function openPlayer(vid, title, anchor, short){
     if (!vid || playerId) return false;
     playerAnchor = anchor || null;
     var y0 = histScroll();
     if (!title) title = (BYID[vid] ? BYID[vid].t : "") || "유튜브 영상";
+    if (typeof short === "undefined") short = isShortVideo(vid, title, anchor && anchor.getAttribute ? (anchor.getAttribute("href") || "") : "", anchor);
     if (!histCur){
-      showPlayer(vid, title);
+      showPlayer(vid, title, short);
       return true;
     }
     var v = histView();
     v.pv = vid;
     v.pt = title;
     histFit(v, y0, y0);               /* 한 층 위(pv) — 뒤로가기로 팝업만 닫힌다 */
-    showPlayer(vid, title);
+    showPlayer(vid, title, short);
     return true;
   }
   /* ✕ 닫기·배경·Esc: 쌓아 둔 팝업 칸이 있으면 history.back() 으로 닫는다(빈 칸 없음) */
@@ -2767,7 +2807,7 @@
       ev.preventDefault();
       var tEl = a.querySelector(".t");
       var title = tEl ? tEl.textContent : (a.textContent || "").replace(/\s+/g, " ").trim();
-      openPlayer(vid, title, a);
+      openPlayer(vid, title, a, isShortVideo(vid, title, href, a));
     });
     vp.bg.addEventListener("click", closePlayer);
     vp.close.addEventListener("click", closePlayer);

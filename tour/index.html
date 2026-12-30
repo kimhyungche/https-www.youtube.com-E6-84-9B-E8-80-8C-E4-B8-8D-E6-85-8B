@@ -817,6 +817,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
 .vidFrame:fullscreen{width:100%;height:100%;aspect-ratio:auto;background:#000}
 .vidFrame:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;background:#000}
 .vidFrame iframe:fullscreen{width:100%;height:100%;background:#000}
+/* 쇼츠(9:16) 팝업 — 세로 비율 프레임으로. 화면 높이에 맞춰 폭을 정하고 가운데 둔다 */
+.vidCard.is-short .vidFrame{width:min(100%, calc((100dvh - 220px) * 9 / 16));max-width:100%;aspect-ratio:9/16;margin:0 auto}
 /* 휴대폰 세로: 팝업 카드가 화면 가로 폭을 꽉 채운다(여백 0 · 모서리 각지게) */
 @media (max-width:719px){
   .vidModal{padding:0}
@@ -824,6 +826,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   .vidFoot{flex-wrap:wrap}
   .vidFull{flex:1 1 100%;min-height:52px;font-size:16px}
   .vidOpen{flex:1 1 100%}
+  /* 쇼츠(9:16): 카드가 화면 높이를 채우고, 제목·단추 사이 남는 높이를 세로 프레임이 모두 쓴다 */
+  .vidCard.is-short{display:flex;flex-direction:column;height:100%}
+  .vidCard.is-short .vidHead,.vidCard.is-short .vidFoot{flex:0 0 auto}
+  .vidCard.is-short .vidFrame{flex:1 1 0;min-height:0;width:auto;max-width:100%;align-self:center;margin:0 auto}
 }
 /* 휴대폰 가로: 제목·단추를 슬림하게 줄여 16:9 영상이 화면 높이를 거의 다 쓴다 */
 @media (orientation:landscape) and (max-height:520px){
@@ -833,6 +839,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),input:focus:not(:fo
   .vidTitle{font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vidClose{min-height:34px;padding:0 10px;font-size:12.5px;border-radius:9px}
   .vidFrame{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .vidCard.is-short .vidFrame{flex:1 1 auto;min-height:0;aspect-ratio:9/16;width:auto;max-width:100%;align-self:center;margin:0 auto}
   .vidFoot{flex:0 0 auto;gap:6px;padding:4px 8px calc(4px + env(safe-area-inset-bottom))}
   .vidFull,.vidOpen{flex:1 1 0;min-height:36px;padding:0 8px;font-size:13px;border-radius:9px}
 }
@@ -2233,7 +2240,7 @@ document.addEventListener("click", e => {
           e.preventDefault();
           const vtEl = a.querySelector ? a.querySelector(".vt") : null;
           const vTitle = String((vtEl && vtEl.textContent) || a.textContent || "").trim() || "유튜브 영상";
-          vidModalShow(vid, vTitle);
+          vidModalShow(vid, vTitle, { href: a.getAttribute("href") || "" });
           return;
         }
       }
@@ -2810,6 +2817,7 @@ try {
 const vidModal = $("#vidModal");
 var vidModalVid = "";
 var vidModalTitle = "";
+var vidModalShort = false;
 function vidModalAllowed(){
   try {
     return typeof location !== "undefined" &&
@@ -2843,6 +2851,21 @@ function vidEmbedSrc(id){
 function vidWatchHref(id){
   return "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
 }
+/* 쇼츠(9:16) 판별 — 링크에 /shorts/, 영상 자료의 분류(v.c)가 쇼츠, 제목에 #shorts·[shorts]·쇼츠·9:16 */
+function isShortVideo(id, title, href, item){
+  try {
+    if (/\/shorts\//i.test(String(href || ""))) return true;
+    const hit = VIDEOS.filter(function(v){ return v.i === id; })[0];
+    if (hit && hit.c && /쇼츠|shorts/i.test(String(hit.c))) return true;
+    if (item && item.getAttribute){
+      const c = String(item.getAttribute("data-c") || item.getAttribute("data-cat") || "");
+      if (/쇼츠|shorts/i.test(c)) return true;
+    }
+    const t = String(title || (hit ? hit.t : "") || "").toLowerCase();
+    if (t.indexOf("#shorts") >= 0 || t.indexOf("[shorts]") >= 0 || t.indexOf("쇼츠") >= 0 || t.indexOf("9:16") >= 0) return true;
+  } catch(e){}
+  return false;
+}
 /* ⛶ 크게 보기 — iframe(또는 프레임)을 전체화면으로. 브라우저가 거절·미지원이어도 조용히 넘어간다. */
 function vidFsEl(){
   try { return document.fullscreenElement || document.webkitFullscreenElement || null; } catch(e){ return null; }
@@ -2871,7 +2894,7 @@ function vidToggleFull(){
     const lock = function(){
       try {
         if (screen.orientation && screen.orientation.lock){
-          const q = screen.orientation.lock("landscape");
+          const q = screen.orientation.lock(vidModalShort ? "portrait" : "landscape");
           if (q && q.catch) q.catch(function(){});
         }
       } catch(e){}
@@ -2883,9 +2906,9 @@ function vidToggleFull(){
 function vidOnFsChange(){
   try { if (!vidFsEl()) vidUnlockOrient(); } catch(e){}
 }
-function vidModalHtml(id, title){
+function vidModalHtml(id, title, isShort){
   const t = esc(title || "유튜브 영상");
-  return '<div class="vidCard">'
+  return '<div class="vidCard' + (isShort ? ' is-short' : '') + '">'
     + '<div class="vidHead">'
       + '<h2 class="vidTitle" id="vidModalTitle">' + t + '</h2>'
       + '<button class="vidClose" type="button" data-vidm="close" aria-label="영상 팝업 닫기">✕ 닫기</button>'
@@ -2911,7 +2934,9 @@ function vidModalShow(id, title, opts){
   try { if (instAudio && !instAudio.paused) instAudio.pause(); } catch(e){}
   vidModalVid = id;
   vidModalTitle = t;
-  vidModal.innerHTML = vidModalHtml(id, t);
+  const short = isShortVideo(id, t, (opts && opts.href) || "", null);
+  vidModalShort = short;
+  vidModal.innerHTML = vidModalHtml(id, t, short);
   vidModal.hidden = false;
   instLockScroll(true);
   try {
@@ -2930,6 +2955,7 @@ function vidModalClose(fromHistory){
   }
   vidModalVid = "";
   vidModalTitle = "";
+  vidModalShort = false;
   try { if (!(instModal && !instModal.hidden)) instLockScroll(false); } catch(e){}
 }
 if (vidModal && vidModal.addEventListener){
