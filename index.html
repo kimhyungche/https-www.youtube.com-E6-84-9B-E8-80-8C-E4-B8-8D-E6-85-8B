@@ -771,7 +771,7 @@
   /* ── 새 영상 히어로 액자 (2026-12-30 · v49) ────────────────────────
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
      새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v6)에 적는다 — 네 번째 방문부터는 자동으로
+     localStorage(khc_seen_hero_count_v7)에 적는다 — 네 번째 방문부터는 자동으로
      숨겨져 총 영상 목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을
      누르면 곧바로 3번 완료로 적고 스마트 팝업(vplayer)으로 재생한다.
      16:9 일반 영상은 풀폭 와이드 액자, 9:16 쇼츠(.is-short)는 가운데 세로 액자.
@@ -779,7 +779,9 @@
      v49: 인사 문구(.nh-lead)를 액자 위로 올려 첫눈에 보이게 하고, ▶ 원형을 오른쪽
      아래로 옮겨 썸네일 가운데 글자를 가리지 않게 했다.
      v50: 액자 안에 「🔊 멘트 듣기」 단추(#nhMent)를 ▶ 바로 보기 위에 크게 넣어
-     '멘트를 먼저 듣고 → 영상으로' 흐름이 눈에 보이게 했다(크게 깜빡임 · heard_vid_5). */
+     '멘트를 먼저 듣고 → 영상으로' 흐름이 눈에 보이게 했다(크게 깜빡임 · heard_vid_5).
+     v51: 그 단추를 인사 문구 바로 아래·썸네일 위로 올리고 머리 명판 단추는 없애 단 하나로,
+     누르면 옛 greeting.mp3 대신 오늘 영상 제목을 말로 읽어 준다(speechSynthesis · heard_vid_6). */
   .newvid-hero{
     position:relative;
     margin-top:14px;
@@ -936,28 +938,27 @@
   }
   .nh-watch:active{ transform:translateY(1px); }
 
-  /* ── 🔊 새 영상 멘트 단추 (2026-12-30 · v50) ─────────────────────────
-     머리 명판의 「🔔 새 영상 알림」 자리를 대신한다. 새 영상이 올라와 아직 안 들은
-     멘트(greeting.mp3)가 있을 때만 보이고, 크게 깜빡여 먼저 눈에 들어오게 한다.
-     누르면 그 자리에서 멘트만 들려주고(화면은 그대로), 다 들으면 스스로 사라진다.
-     머리 명판(#mentBtn)과 히어로 액자(#nhMent)가 같은 소리·같은 기억(heard_vid_5)을 쓴다. */
-  .ment-row{ display:flex; margin-top:12px; }
-  .ment-btn, .nh-ment{
+  /* ── 🔊 멘트 듣기 단추 (2026-12-30 · v51) ──────────────────────────
+     히어로 액자 안 — 인사 문구(.nh-lead) 바로 아래 · 썸네일(.nh-frame) 위에 단 하나만.
+     v50 의 머리 명판 단추(#mentBtn)는 두 개로 보인다는 평이 있어 없앴다.
+     새 영상이 올라와 아직 안 들은 멘트가 있을 때만 보이고, 크게 깜빡여 먼저 눈에
+     들어오게 한다. 누르면 그 자리에서 오늘 영상 제목을 말로 읽어 주고(화면은 그대로),
+     다 들으면 스스로 사라진다. 기억은 heard_vid_6. */
+  .nh-ment{
     display:flex; align-items:center; justify-content:center; gap:9px;
-    width:100%; min-height:56px; padding:10px 16px;
-    border:2px solid #FFF8D2; border-radius:15px;
+    width:calc(100% - 4px); min-height:58px; padding:10px 16px; margin:0 2px 10px;
+    border:2px solid #FFF8D2; border-radius:14px;
     background:linear-gradient(135deg,#FFF3B0 0%,#FFD84D 55%,#F0B90B 100%);
     color:#0F2147;
-    font-family:inherit; font-size:18px; font-weight:800; letter-spacing:.01em; line-height:1.25;
+    font-family:inherit; font-size:19px; font-weight:800; letter-spacing:.01em; line-height:1.25;
     cursor:pointer; -webkit-appearance:none; appearance:none;
     box-shadow:0 0 0 3px rgba(255,216,77,.38), 0 10px 24px -12px rgba(0,0,0,.8);
     animation:mentBlink 1.15s ease-in-out infinite;
   }
-  .nh-ment{ margin-top:10px; min-height:58px; font-size:19px; border-radius:14px; }
-  .ment-btn:active, .nh-ment:active{ transform:translateY(1px); }
-  .ment-btn[aria-pressed="true"], .nh-ment[aria-pressed="true"]{ animation:none; }
-  .ment-btn .eq, .nh-ment .eq{ display:none; align-items:flex-end; gap:2px; height:15px; }
-  .ment-btn[aria-pressed="true"] .eq, .nh-ment[aria-pressed="true"] .eq{ display:inline-flex; }
+  .nh-ment:active{ transform:translateY(1px); }
+  .nh-ment[aria-pressed="true"]{ animation:none; }
+  .nh-ment .eq{ display:none; align-items:flex-end; gap:2px; height:15px; }
+  .nh-ment[aria-pressed="true"] .eq{ display:inline-flex; }
   @keyframes mentBlink{
     0%, 100%{
       background:linear-gradient(135deg,#FFF3B0 0%,#FFD84D 55%,#F0B90B 100%);
@@ -976,7 +977,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     /* 움직임을 끈 기기에서도 '멘트 단추'가 한눈에 보이도록 — 반짝임 대신 굵은 금빛 고리 */
-    .ment-btn, .nh-ment{
+    .nh-ment{
       animation:none !important;
       box-shadow:0 0 0 5px rgba(255,216,77,.55), 0 10px 24px -12px rgba(0,0,0,.8);
     }
@@ -1092,15 +1093,8 @@
       </button>
       <p class="push-note" id="pushNote" hidden></p>
     </div>
-    <!-- 🔊 새 영상 멘트 단추 (v50) — 「🔔 알림」 자리를 대신한다. 새 영상이 올라와 아직
-         안 들었을 때만 스크립트가 보여 준다(처음엔 hidden). 누르면 greeting.mp3 를 그 자리에서
-         들려주고 화면은 그대로 둔다. -->
-    <div class="ment-row" id="mentRow">
-      <button class="ment-btn" id="mentBtn" type="button" aria-pressed="false" hidden>
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span id="mentLbl">🔊 새 영상 멘트 듣기</span>
-      </button>
-    </div>
+    <!-- v51: 머리 명판의 「🔊 멘트 듣기」 단추(#mentBtn · .ment-row)는 없앴다 — 두 개로 보이던
+         단추를 히어로 액자 안(#nhMent) 하나로 모았다. -->
   </header>
 
 <!-- 새 영상 히어로 액자 (2026-12-30 · v49) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
@@ -1115,6 +1109,11 @@
     <button class="nh-fold" id="nhFold" type="button" aria-label="새 영상 액자 접기">✕ 접기</button>
   </div>
   <p class="nh-lead" id="nhLead"><span id="nhWhen">오늘</span> <span class="nh-name" id="nhName"></span> 영상을 올리셨습니다.</p>
+  <!-- 🔊 멘트 듣기 (v51) — 인사 문구 바로 아래 · 썸네일 위. 누르면 오늘 영상 제목을 말로 읽어 준다 -->
+  <button class="nh-ment" id="nhMent" type="button" aria-pressed="false" hidden>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span id="nhMentLbl">🔊 멘트 듣기</span>
+  </button>
   <a class="nh-frame" id="nhFrame" rel="noopener" aria-label="새 영상 썸네일 — 눌러서 바로 보기">
     <span class="nh-matte">
       <span class="nh-thumb" id="nhThumb">
@@ -1127,11 +1126,6 @@
     <i class="nh-corner bl" aria-hidden="true"></i>
     <i class="nh-corner br" aria-hidden="true"></i>
   </a>
-  <!-- 🔊 멘트 듣기 (v50) — 멘트를 먼저 듣고 ▶ 바로 보기로 영상을 본다. #news 띠와 같은 소리·기억 -->
-  <button class="nh-ment" id="nhMent" type="button" aria-pressed="false" hidden>
-    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span id="nhMentLbl">🔊 멘트 듣기</span>
-  </button>
   <a class="nh-watch" id="nhWatch" rel="noopener">▶ 바로 보기</a>
 </section>
 
@@ -1863,10 +1857,8 @@
     lbl: document.getElementById("newsLbl"),
     audio: document.getElementById("greetAudio")
   };
-  /* 🔊 새 영상 멘트 단추 (v50) — 머리 명판(#mentBtn)과 히어로 액자(#nhMent).
-     #news 띠와 같은 소리(greetAudio)·같은 기억(heard_vid_5)을 쓴다. */
-  var mentBtn = document.getElementById("mentBtn");
-  var mentLbl = document.getElementById("mentLbl");
+  /* 🔊 멘트 듣기 단추 (v51) — 히어로 액자 안(#nhMent)에 단 하나.
+     v50 의 머리 명판 단추(#mentBtn)는 없앴다. #news 띠와 같은 기억(heard_vid_6)을 쓴다. */
   var nhMent = document.getElementById("nhMent");
   var nhMentLbl = document.getElementById("nhMentLbl");
 
@@ -2285,10 +2277,10 @@
 
      '들었는지'는 네 곳에 적고, 그중 어느 하나라도 이 영상 ID 를 갖고 있으면 들은 것으로
      친다.
-       ① localStorage   heard_vid_5   ← 본 기억. 피클 앱이 지켜 준다(앱을 껐다 켜도 남는다)
-       ② IndexedDB      kim_yt_prefs / kv / heard_vid_5
-       ③ document.cookie heard_vid_5 (1년)
-       ④ sessionStorage heard_vid_5   (탭을 닫으면 지워진다)
+       ① localStorage   heard_vid_6   ← 본 기억. 피클 앱이 지켜 준다(앱을 껐다 켜도 남는다)
+       ② IndexedDB      kim_yt_prefs / kv / heard_vid_6
+       ③ document.cookie heard_vid_6 (1년)
+       ④ sessionStorage heard_vid_6   (탭을 닫으면 지워진다)
 
      2026-12-16 (1차): 안드로이드 웹뷰에서는 쿠키가 앱을 닫으면 사라져, 들었는데도 다시
      열면 띠가 또 떠 있었다. 그래서 본 기억을 IndexedDB 로 옮겼다.
@@ -2300,6 +2292,8 @@
      두어도 새 키와 부딪히지 않는다).
      2026-12-30 (3차 · v50): heard_vid_4 → heard_vid_5 — 멘트 단추를 머리 명판과 히어로
      액자로 크게 옮기며, 오늘 영상 멘트를 새 단추로 다시 한 번 보여 드린다.
+     2026-12-30 (4차 · v51): heard_vid_5 → heard_vid_6 — 멘트 단추를 히어로 액자 안 하나로
+     모으고, 멘트가 오늘 영상 제목을 실시간으로 읽어 주게 되어 오늘 영상 안내를 다시 보여 드린다.
 
      미니앱의 localStorage 는 이 미니앱을 함께 쓰는 사람에게도 같은 값으로 보인다 —
      지금은 교수님 한 분만 쓰시므로 문제가 없고, 함께 쓰는 사람이 생기면 그때 다시
@@ -2308,7 +2302,7 @@
      띠는 HTML 에 hidden 으로 실려 오고, IndexedDB 읽기가 끝나기 전에는 절대 띄우지
      않는다 — 이미 들은 영상인데 잠깐 번쩍였다 사라지는 일이 없도록. */
   var NEWS_MAX_DAYS = 3;
-  var HEARD_KEY = "heard_vid_5";
+  var HEARD_KEY = "heard_vid_6";
   var DB_NAME = "kim_yt_prefs";
   var DB_STORE = "kv";
   var hideTimer = null;
@@ -2465,10 +2459,13 @@
     var d = daysSince(news.box.getAttribute("data-d") || "");
     if (news.when) news.when.textContent = newsWhen(news.box.getAttribute("data-d") || "", d);
   }
-  /* 🔊 멘트 단추 보이기/숨기기 — 머리 명판(#mentBtn)과 히어로 액자(#nhMent)가 함께 따라온다.
-     새 영상이 올라와 아직 안 들었을 때(띠와 같은 때)만 보이고, 들으면 사라진다. */
+  /* 히어로 액자가 지금 떠 있는가 · 뜰지 말지가 이미 정해졌는가 (v51) */
+  function heroShowing(){
+    return !!(typeof hero !== "undefined" && hero && hero.box && !hero.box.hidden);
+  }
+  /* 🔊 멘트 단추 보이기/숨기기 (v51) — 히어로 액자 안의 #nhMent 하나만.
+     새 영상이 올라와 아직 안 들었을 때만 보이고, 들으면 사라진다. */
   function showMent(on){
-    if (mentBtn) mentBtn.hidden = !on;
     if (nhMent) nhMent.hidden = !on;
   }
   function revealNews(){
@@ -2495,10 +2492,29 @@
       news.box.classList.remove("going");
     }, 560);
   }
+  /* 띠(#news)와 멘트 단추를 정한다 (v51).
+     · 히어로 액자가 떠 있는 동안에는 그 안의 「🔊 멘트 듣기」(#nhMent) 하나만 보이고
+       #news 띠(두 번째 멘트 단추)는 감춰 둔다 — 화면에 깜빡이는 단추가 두 개가 되지 않게.
+     · 히어로가 3회를 마치고 내려간 뒤에도 아직 안 들었을 때만 #news 띠가 모습을 드러낸다.
+     · 들었거나 사흘이 지난 영상이면 둘 다 감춘다. */
   function gateNews(){
     if (!news.box) return;
-    if (newsEligible()){ revealNews(); return; }
-    /* 지금 인사를 듣는 중이면 접지 않는다 — 끝나거나 멈출 때 접힌다 */
+    if (newsEligible()){
+      if (heroShowing()){
+        if (hideTimer){ clearTimeout(hideTimer); hideTimer = null; }
+        if (!news.box.hidden){
+          news.box.classList.remove("glow", "going", "in");
+          news.box.hidden = true;
+        }
+        showMent(true);
+        return;
+      }
+      if (!heroDecided) return;          /* 히어로가 뜰지 아직 정해지기 전 — 띠는 잠시 감춰 둔다 */
+      revealNews();
+      return;
+    }
+    /* 지금 멘트를 들려주는 중이면 접지 않는다 — 끝나거나 멈출 때 접힌다 */
+    if (mentMode === "speech") return;
     if (news.audio && !news.audio.paused && !news.audio.ended) return;
     if (news.audio){ try{ news.audio.pause(); }catch(e){} }
     setNewsPlaying(false);
@@ -2524,16 +2540,53 @@
   function setNewsPlaying(on){
     if (news.play) news.play.setAttribute("aria-pressed", on ? "true" : "false");
     if (news.lbl) news.lbl.textContent = on ? "소식 듣는 중 · 그만 듣기" : "🔊 새 영상 소식 듣기";
-    if (mentBtn) mentBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    if (mentLbl) mentLbl.textContent = on ? "멘트 듣는 중 · 그만 듣기" : "🔊 새 영상 멘트 듣기";
     if (nhMent) nhMent.setAttribute("aria-pressed", on ? "true" : "false");
     if (nhMentLbl) nhMentLbl.textContent = on ? "멘트 듣는 중 · 그만 듣기" : "🔊 멘트 듣기";
   }
-  /* 멘트 듣기 ↔ 그만 듣기 — 띠(#newsPlay)·머리 명판(#mentBtn)·히어로(#nhMent)가 같은 소리를 쓴다 */
-  function toggleNewsAudio(){
+  /* ── 🔊 멘트 듣기 (v51) — 오늘 영상 제목을 목소리로 읽어 준다 ─────────────
+     v50 처럼 옛 인사(greeting.mp3)만 나오지 않고, 지금 올라온 영상의 제목을 그때그때
+     "오늘 {제목} 영상을 올리셨습니다. 아래 바로 보기 버튼을 눌러 감상해 보세요." 로 읽어 준다.
+     · window.speechSynthesis (Web Speech API · ko-KR · rate 0.95 · pitch 1.0)
+     · 말이 안 되는 기기(speechSynthesis 없음 · speak 가 던짐)에서만 greeting.mp3 로 넘어간다
+     · 말하는 중에 다시 누르면 곧바로 멈추고 단추 글자는 「🔊 멘트 듣기」 로 돌아온다
+     · 다 읽으면(onend) heard_vid_6 에 적고, 안내를 띄운 뒤 단추를 조용히 숨긴다
+     · 화면은 그대로 — 유튜브나 재생 창으로 넘어가지 않는다 */
+  var mentMode = "";           /* "speech" = 말하는 중 · "" = 아님 */
+  var mentUtter = null;        /* 지금 말하는 Utterance — 취소 뒤 늦게 오는 onend 를 무시하려고 */
+
+  /* 제목에서 말로 읽을 때 어색한 꾸밈을 덜어 낸다 — 따옴표·괄호·빗금은 지우고,
+     '/ Creator☕김형채' 같은 꼬리표는 떼어 낸다 */
+  function mentCleanTitle(t){
+    var s = String(t || "");
+    s = s.replace(/\s*\/\s*Creator[^\n]*$/i, " ");
+    s = s.replace(/[「」『』《》〈〉\[\]【】(){}]/g, " ");
+    s = s.replace(/["'`‘’“”]/g, "");
+    s = s.replace(/\s*[\/|｜]\s*/g, " ");
+    s = s.replace(/\s+/g, " ");
+    s = s.replace(/^\s+|\s+$/g, "");
+    return s || "새 영상";
+  }
+  /* 읽을 글 — "{오늘|어제|12월 30일} {제목} 영상을 올리셨습니다. 아래 바로 보기 버튼을 눌러 감상해 보세요." */
+  function mentSpeechText(){
+    var lv = latestVideo();
+    if (!lv) return "";
+    var when = heroWhenWord(lv.date || (news.box ? news.box.getAttribute("data-d") || "" : ""));
+    return when + " " + mentCleanTitle(lv.title) +
+      " 영상을 올리셨습니다. 아래 바로 보기 버튼을 눌러 감상해 보세요.";
+  }
+  function mentSpeechCancel(){
+    mentUtter = null;
+    mentMode = "";
+    try{
+      if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function"){
+        window.speechSynthesis.cancel();
+      }
+    }catch(e){}
+  }
+  /* 예비 소리 — greeting.mp3. 말로 읽을 수 없을 때만 쓴다 */
+  function mentPlayAudio(){
     var a = news.audio;
     if (!a) return;
-    if (!a.paused){ a.pause(); return; }
     try{ a.currentTime = 0; }catch(e){}
     var p = a.play();
     if (p && typeof p.catch === "function"){
@@ -2543,11 +2596,69 @@
       });
     }
   }
+  /* 말로 읽어 준다 — speechSynthesis 가 없거나 speak 가 던지면 false (부르는 쪽이 greeting.mp3 로) */
+  function mentSpeak(){
+    if (typeof window.speechSynthesis === "undefined" || !window.speechSynthesis ||
+        typeof window.speechSynthesis.speak !== "function" ||
+        typeof window.SpeechSynthesisUtterance === "undefined") return false;
+    var text = mentSpeechText();
+    if (!text) return false;
+    try{
+      mentSpeechCancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      u.rate = 0.95;
+      u.pitch = 1.0;
+      try{
+        var vs = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        for (var i = 0; vs && i < vs.length; i++){
+          if (/^ko/i.test(vs[i].lang || "")) { u.voice = vs[i]; break; }
+        }
+      }catch(e){}
+      u.onstart = function(){ if (mentUtter === u) setNewsPlaying(true); };
+      u.onend = function(){
+        if (mentUtter !== u) return;
+        mentUtter = null; mentMode = "";
+        setNewsPlaying(false);
+        var vid = newsVid() || heroVid || "";
+        if (vid) markHeard(vid);
+        hideNews();
+        toast("새 영상 소식 들었습니다 · 다음 새 영상이 올라오면 다시 알려 드릴게요");
+      };
+      u.onerror = function(){
+        if (mentUtter !== u) return;
+        mentUtter = null; mentMode = "";
+        setNewsPlaying(false);
+      };
+      mentUtter = u;
+      mentMode = "speech";
+      window.speechSynthesis.speak(u);
+      setNewsPlaying(true);
+      return true;
+    }catch(e){
+      mentSpeechCancel();
+      return false;
+    }
+  }
+  /* 멘트 듣기 ↔ 그만 듣기 — 히어로의 #nhMent 와 (히어로가 내려간 뒤) 띠의 #newsPlay 가 쓴다 */
+  function toggleNewsAudio(){
+    var a = news.audio;
+    /* 1) 말하는 중에 다시 누르면 곧바로 멈춘다 — 단추 글자는 「🔊 멘트 듣기」 로 */
+    if (mentMode === "speech" || mentUtter){
+      mentSpeechCancel();
+      setNewsPlaying(false);
+      return;
+    }
+    /* 2) 예비 소리(greeting.mp3)가 나오는 중에 다시 누르면 멈춘다 */
+    if (a && !a.paused){ a.pause(); return; }
+    /* 3) 먼저 말로 읽어 준다 — 안 되는 기기에서만 greeting.mp3 */
+    if (mentSpeak()) return;
+    mentPlayAudio();
+  }
   function wireNews(){
     if (!news.box){ showMent(false); return; }
     refreshNews();
     if (news.play) news.play.addEventListener("click", toggleNewsAudio);
-    if (mentBtn) mentBtn.addEventListener("click", toggleNewsAudio);
     if (nhMent) nhMent.addEventListener("click", toggleNewsAudio);
     if (news.audio){
       news.audio.addEventListener("play", function(){ setNewsPlaying(true); });
@@ -3115,7 +3226,7 @@
   /* ── 새 영상 히어로 액자 (2026-12-30 · v49) ─────────────────────
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
      새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v6)에 적는다 — 1번째 진입에 보이고 1,
+     localStorage(khc_seen_hero_count_v7)에 적는다 — 1번째 진입에 보이고 1,
      2번째에 보이고 2, 3번째에 보이고 3, 네 번째부터는 자동으로 숨겨져 총 영상
      목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을 누르면 곧바로 3번
      완료로 적고 스마트 팝업(vplayer, 16:9/9:16 자동 구분)으로 재생한다 —
@@ -3133,13 +3244,14 @@
     name: document.getElementById("nhName"),
     watch: document.getElementById("nhWatch")
   };
-  /* 2026-12-30 v50: v5 → v6 — 멘트 단추를 머리 명판·히어로로 크게 옮기며 새 영상 안내를
-     오늘 영상 1/3 부터 다시 보여 드린다 */
-  var HERO_KEY = "khc_seen_hero_count_v6";
+  /* 2026-12-30 v51: v6 → v7 — 멘트 단추를 히어로 안 하나로 모으고 실시간 제목 읽기로 바꾸면서
+     오늘 영상 안내(1/3)를 다시 보여 드린다 */
+  var HERO_KEY = "khc_seen_hero_count_v7";
   var HERO_MAX = 3;
   var heroVid = "";
   var heroTitle = "";
   var heroCount = 0;        /* 이 영상에서 보인 횟수 (1~3) */
+  var heroDecided = false;  /* 히어로를 띄울지(1~3회) 말지(3회 완료·영상 없음) 이미 정해졌는가 (v51) */
 
   function heroStateRead(){
     try{
@@ -3218,6 +3330,8 @@
     hero.box.classList.remove("is-short");
     if (hero.img){ hero.img.onerror = null; hero.img.removeAttribute("src"); hero.img.removeAttribute("data-local"); }
     heroVid = ""; heroTitle = ""; heroCount = 0;
+    /* v51: 히어로가 내려갔으니 이제 안 들은 멘트가 있으면 #news 띠가 나설 수 있다 */
+    gateNews();
   }
   /* 액자를 띄운다 — nth 는 1·2·3 (이번 방문에 보이는 순번) */
   function showHero(v, nth){
@@ -3248,6 +3362,8 @@
       catch(e){ hero.thumb.hidden = true; }
     }
     hero.box.hidden = false;
+    /* v51: 히어로가 떴으니 그 안의 「🔊 멘트 듣기」 하나만 — #news 띠는 감춰 둔다 */
+    gateNews();
   }
   /* 썸네일·▶ 바로 보기 — 누르더라도 3회 방문까지는 액자를 그대로 유지한다.
      플레이어가 허용되면 스마트 팝업으로, 아니면 유튜브 직링크로 연다. */
@@ -3277,19 +3393,24 @@
   }
   /* 진입 시 — 새 영상이면 0 으로 초기화, 아직 3번을 다 안 보여 드렸으면 띄우고 곧바로 +1 저장 */
   function initHero(){
-    if (!hero.box) return;
+    if (!hero.box){ heroDecided = true; return; }
     var lv = latestVideo();
-    if (!lv) return;
+    if (!lv){ heroDecided = true; return; }
     var st = heroStateRead();
     var count = (st && st.vid === lv.vid) ? st.count : 0;
     if (!st || st.vid !== lv.vid){
       count = 0;
       heroStateWrite(lv.vid, 0);       /* 다른(새) 영상 → 1/3 부터 다시 */
     }
-    if (count >= HERO_MAX) return;     /* 세 번 다 보여 드린 영상 — 조용히 내려간다 */
+    if (count >= HERO_MAX){            /* 세 번 다 보여 드린 영상 — 조용히 내려간다 */
+      heroDecided = true;
+      gateNews();                     /* 안 아직 안 들었으면 #news 띠가 나설 수 있다 */
+      return;
+    }
     var nth = count + 1;
     heroStateWrite(lv.vid, nth);       /* 노출 직후 횟수 +1 저장 */
-    showHero(lv, nth);
+    heroDecided = true;
+    showHero(lv, nth);                 /* showHero 안에서 gateNews() */
   }
   function startHero(){
     /* 시작할 때 밀려 있던 히스토리 칸을 정리(histBoot)한 뒤에 띄운다 */
