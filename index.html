@@ -3042,7 +3042,7 @@
     name: document.getElementById("nhName"),
     watch: document.getElementById("nhWatch")
   };
-  var HERO_KEY = "khc_seen_hero_count_v3";
+  var HERO_KEY = "khc_seen_hero_count_v4";
   var HERO_MAX = 3;
   var heroVid = "";
   var heroTitle = "";
@@ -3156,19 +3156,16 @@
     }
     hero.box.hidden = false;
   }
-  /* 썸네일·▶ 바로 보기 — 이미 보러 가므로 곧바로 3번 완료로 적고,
+  /* 썸네일·▶ 바로 보기 — 누르더라도 3회 방문까지는 액자를 그대로 유지한다.
      플레이어가 허용되면 스마트 팝업으로, 아니면 유튜브 직링크로 연다. */
   function watchFromHero(ev){
     if (!heroVid) return;
     var vid = heroVid, title = heroTitle;
-    heroStateWrite(vid, HERO_MAX);
     if (!playerAllowed()){
       /* 피클 미니앱·파일 뷰어: <a href> 기본 동작으로 유튜브 직링크를 연다 */
-      hideHero();
       return;
     }
     if (ev) ev.preventDefault();
-    hideHero();
     var y0 = histScroll();
     var short = isShortVideo(vid, title, "", null);
     if (histCur){

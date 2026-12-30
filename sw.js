@@ -9,7 +9,7 @@
  *   2026-12-30 v46: 앱에 들어올 때 새 영상을 자동으로 상냥하게 안내하는 팝업(새 영상마다 최대 3번 방문까지) 추가 — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2026-12-30 v47: 그 안내를 모든 영상 목록 맨 위 '새 영상 히어로 액자'(16:9/9:16 금빛 이중 액자 · 3회 노출 · 썸네일 클릭 재생)로 올림 — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
-const SW_VERSION = "v47";
+const SW_VERSION = "v48";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
