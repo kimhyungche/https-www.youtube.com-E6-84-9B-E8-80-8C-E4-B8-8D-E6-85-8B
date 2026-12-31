@@ -797,7 +797,10 @@
      새해에는 웃음꽃 피어요 본편과 쇼츠, 그리고 새로운 길, 새로운 희망까지, 좌우로 넘기시며
      편하게 감상해 보세요!")를 들려준다. 「🔊 멘트 듣기」(#nhMent) 단추는 어느 슬라이드에서도
      사라지지 않고 늘 크게 깜빡인다(khc_seen_hero_count_v12 · heard_vid_10). 인사 문구(.nh-lead)는
-     이 멘트와 같은 말투로 슬라이드마다 간결하게 다시 그린다(paintHeroLead). */
+     이 멘트와 같은 말투로 슬라이드마다 간결하게 다시 그린다(paintHeroLead).
+     v58 (2027-01-01): 「강진·남도」 분류에 GANGJIN_EXTRA_IDS 를 더했다 — 제목에 '강진'이 없어
+     빠졌던 「새로운 길, 새로운 희망」(Miq9jnIeQxg · 강진↔광주 고속도로 개통 기념곡)을
+     「강진·남도」와 「쇼츠」 두 칸에 함께 세운다. v57 기능은 그대로. */
   .newvid-hero{
     position:relative;
     margin-top:14px;
@@ -1902,6 +1905,10 @@
     {k:"wk",   label:"노래·작품"},
     {k:"sh",   label:"쇼츠"}
   ];
+  /* 2027-01-01 v58: 제목에 '강진' 글자가 없어도 강진과 이어지는 영상을 「강진·남도」에 세운다.
+     Miq9jnIeQxg 「새로운 길, 새로운 희망」 — 강진↔광주 고속도로 개통 기념곡(제목에는 강진이 없음).
+     분류(r.c)는 쇼츠 그대로 두어 「쇼츠」에도 함께 든다. */
+  var GANGJIN_EXTRA_IDS = ["Miq9jnIeQxg"];
   var CATNAME = {jb:"징비록", law:"법의 그림자", st:"이야기·연재", wk:"노래·작품", sh:"쇼츠"};
   var GLYPH   = {jb:"징", law:"법", st:"연", wk:"♪", sh:"▶"};
   var SERIES  = {jb:1, law:1, st:1};
@@ -2010,7 +2017,7 @@
     if (k === "wit") return r.t.indexOf("침묵하는") >= 0 || r.t.indexOf("목격자") >= 0;
     if (k === "ai80") return r.t.indexOf("80대") >= 0 || r.t.indexOf("AI에 맞선") >= 0 || r.t.indexOf("AI와") >= 0;
     if (k === "wait") return r.t.indexOf("기다린") >= 0;
-    if (k === "gj") return /(강진|남도|완도|해남|보성|고흥|감나무골)/.test(r.t);
+    if (k === "gj") return GANGJIN_EXTRA_IDS.indexOf(r.id) >= 0 || /(강진|남도|완도|해남|보성|고흥|감나무골)/.test(r.t);
     if (k === "xmas") return /(성탄|크리스마스|겨울|눈)/.test(r.t);
     return r.c === k;
   }
