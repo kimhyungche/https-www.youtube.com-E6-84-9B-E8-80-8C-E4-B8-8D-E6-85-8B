@@ -785,7 +785,11 @@
      v52: 단추를 누르면 미리 녹음해 둔 상냥하고 애교 어린 여성 목소리(ment_latest.mp3 —
      "어서 오세요! 오늘 영상 제작자께서 …")를 그 자리에서 들려주고, 인사 문구(.nh-lead)도
      같은 말투로 바꾼다. 히어로 액자에서 영상을 보고 팝업을 닫으면 액자가 내려가
-     최신 영상이 전체 목록 맨 위에 안착한다(khc_seen_hero_count_v10 · heard_vid_9). */
+     최신 영상이 전체 목록 맨 위에 안착한다(khc_seen_hero_count_v10 · heard_vid_9).
+     v56 (2027-01-01): 같은 날 올라온 새 영상 모두를 좌우 슬라이드(1/3·2/3·3/3)로
+     넘겨 본다. 상단 배지는 '오늘 새 영상 N편 중 k번째'를 뜻하고(방문 횟수는 기억에만),
+     썸네일 좌우 ◀ ▶ · 터치 스와이프 · 하단 점 ● ○ ○ 로 넘긴다. 슬라이드마다 제목·조사·
+     금빛 액자 비율(9:16/16:9)·재생 영상이 바뀐다(khc_seen_hero_count_v11). */
   .newvid-hero{
     position:relative;
     margin-top:14px;
@@ -922,6 +926,45 @@
   .nh-corner.bl{ bottom:-4px; left:-4px; }
   .nh-corner.br{ bottom:-4px; right:-4px; }
 
+  /* ── 슬라이드 넘기기 — 썸네일 좌우 ◀ ▶ · 하단 점 ● ○ ○ (2027-01-01 · v56) ──
+     같은 날 올라온 새 영상이 여럿이면 액자를 좌우로 넘겨 본다. 썸네일 양옆에
+     크고 누르기 쉬운 52px 금빛 원형 단추를 두고, 아래 점으로 지금 몇 번째인지 보인다.
+     한 편뿐인 날에는 단추·점·배지를 모두 감춘다([hidden] 규칙으로 display:none). */
+  .nh-stage{ position:relative; }
+  .nh-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:6;
+    display:flex; align-items:center; justify-content:center;
+    width:52px; height:52px; padding:0; border-radius:50%;
+    border:1.5px solid rgba(255,224,110,.94);
+    background:rgba(10,26,62,.76);
+    color:#FFE680; font-family:inherit; font-size:20px; font-weight:800; line-height:1;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:0 8px 20px -8px rgba(0,0,0,.88), 0 0 0 3px rgba(255,216,77,.18);
+  }
+  .nh-arrow.prev{ left:-8px; }
+  .nh-arrow.next{ right:-8px; }
+  .nh-arrow:active{ transform:translateY(-50%) scale(.94); background:rgba(20,51,110,.92); }
+  .nh-dots{
+    display:flex; justify-content:center; align-items:center; gap:0;
+    height:44px; margin:0 0 -8px;
+  }
+  .nh-dot{
+    position:relative; width:44px; height:44px; padding:0; border:0; background:none;
+    cursor:pointer; -webkit-appearance:none; appearance:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .nh-dot::before{
+    content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:11px; height:11px; border-radius:999px;
+    background:rgba(201,220,255,.36);
+    box-shadow:inset 0 0 0 1.5px rgba(255,224,110,.55);
+    transition:width .18s ease, background .18s ease;
+  }
+  .nh-dot[aria-current="true"]::before{
+    width:28px; background:#FFD84D; box-shadow:0 0 10px rgba(255,216,77,.8);
+  }
+
   .nh-lead{
     margin:0 2px 10px;
     font-family:Hahmlet, "Nanum Myeongjo", serif;
@@ -993,6 +1036,7 @@
   @media (max-width:360px){
     .nh-lead{ font-size:16px; }
     .nh-name{ font-size:17px; }
+    .nh-arrow{ width:46px; height:46px; font-size:18px; }
   }
 
   /* ── GitHub Pages: 접힌 검색창과 '🔍 제목 검색' 토글 막대 ── */
@@ -1101,35 +1145,43 @@
          단추를 히어로 액자 안(#nhMent) 하나로 모았다. -->
   </header>
 
-<!-- 새 영상 히어로 액자 (2026-12-30 · v49) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
-     맨 위에서 세 번 방문까지 크게 보여 드린다(1/3 · 2/3 · 3/3). 노출 직후 횟수를 저장하고
+<!-- 새 영상 히어로 액자 (2026-12-30 · v49 · 2027-01-01 v56 슬라이드) — 앱에 들어올 때 가장 최근 영상을 모든 영상 목록
+     맨 위에서 세 번 방문까지 크게 보여 드린다. 노출 직후 횟수를 저장하고
      네 번째 방문부터는 자동으로 숨겨져 총 영상 목록 맨 위에 조용히 안착한다.
-     썸네일(또는 ▶ 바로 보기)을 누르면 스마트 팝업(vplayer)으로 재생한다.
-     앵커 두 곳의 주소는 열 때 스크립트가 최신 영상 주소로 채운다(정적 href 없음). -->
+     v56: 같은 날 올라온 새 영상들을 좌우로 넘겨 본다 — 상단 배지 1/3·2/3·3/3 은
+     이제 '오늘 새 영상 N편 중 k번째', 썸네일 좌우 ◀ ▶ · 스와이프 · 하단 점으로 넘긴다.
+     썸네일(또는 ▶ 바로 보기)을 누르면 지금 보고 있는 슬라이드의 영상을 스마트 팝업(vplayer)으로 재생한다.
+     앵커 두 곳의 주소는 열 때 스크립트가 그 슬라이드 영상 주소로 채운다(정적 href 없음). -->
 <section class="newvid-hero" id="newvidHero" hidden aria-labelledby="nhLead">
   <div class="nh-top">
     <span class="nh-badge"><span aria-hidden="true">✨</span> 새 영상</span>
-    <span class="nh-count" id="nhCount" aria-label="1번째 안내 (모두 3번)">1 / 3</span>
+    <span class="nh-count" id="nhCount" aria-label="오늘 새 영상 3편 중 1번째">1 / 3</span>
     <button class="nh-fold" id="nhFold" type="button" aria-label="새 영상 액자 접기">✕ 접기</button>
   </div>
-  <p class="nh-lead" id="nhLead">어서 오세요! <span id="nhWhen">오늘</span> 영상 제작자께서 <span class="nh-name" id="nhName"></span><span id="nhJosa">라는</span> 제목의 새 영상을 올리셨답니다. 아래를 클릭하셔서 감상해 보시기 바랍니다.</p>
+  <p class="nh-lead" id="nhLead" aria-live="polite">어서 오세요! <span id="nhWhen">오늘</span> 영상 제작자께서 <span class="nh-name" id="nhName"></span><span id="nhJosa">라는</span> 제목의 새 영상을 올리셨답니다. 아래를 클릭하셔서 감상해 보시기 바랍니다.</p>
   <!-- 🔊 멘트 듣기 (v52) — 인사 문구 바로 아래 · 썸네일 위. 누르면 상냥한 목소리(ment_latest.mp3)로 오늘 멘트를 들려준다 -->
   <button class="nh-ment" id="nhMent" type="button" aria-pressed="false" hidden>
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
     <span id="nhMentLbl">🔊 멘트 듣기</span>
   </button>
-  <a class="nh-frame" id="nhFrame" rel="noopener" aria-label="새 영상 썸네일 — 눌러서 바로 보기">
-    <span class="nh-matte">
-      <span class="nh-thumb" id="nhThumb">
-        <img id="nhImg" alt="새 영상 썸네일">
-        <span class="nh-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+  <!-- v56: 같은 날 새 영상 슬라이드 — 썸네일 좌우 ◀ ▶ 단추 · 아래 ● ○ ○ 점 -->
+  <div class="nh-stage" id="nhStage">
+    <button class="nh-arrow prev" id="nhPrev" type="button" aria-label="이전 새 영상" hidden>◀</button>
+    <a class="nh-frame" id="nhFrame" rel="noopener" aria-label="새 영상 썸네일 — 눌러서 바로 보기">
+      <span class="nh-matte">
+        <span class="nh-thumb" id="nhThumb">
+          <img id="nhImg" alt="새 영상 썸네일">
+          <span class="nh-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        </span>
       </span>
-    </span>
-    <i class="nh-corner tl" aria-hidden="true"></i>
-    <i class="nh-corner tr" aria-hidden="true"></i>
-    <i class="nh-corner bl" aria-hidden="true"></i>
-    <i class="nh-corner br" aria-hidden="true"></i>
-  </a>
+      <i class="nh-corner tl" aria-hidden="true"></i>
+      <i class="nh-corner tr" aria-hidden="true"></i>
+      <i class="nh-corner bl" aria-hidden="true"></i>
+      <i class="nh-corner br" aria-hidden="true"></i>
+    </a>
+    <button class="nh-arrow next" id="nhNext" type="button" aria-label="다음 새 영상" hidden>▶</button>
+  </div>
+  <div class="nh-dots" id="nhDots" role="tablist" aria-label="오늘 새 영상 고르기" hidden></div>
   <a class="nh-watch" id="nhWatch" rel="noopener">▶ 바로 보기</a>
 </section>
 
@@ -1150,6 +1202,7 @@
     <audio id="mentAudio" src="ment_latest.mp3" preload="metadata" playsinline></audio>
     <!-- 음성 인사: greeting.mp3 — ko-kr-assistant-3, 6.7초, 차 한 잔 권하는 새 영상 소식 -->
     <!-- 2027-01-01 v55: 상냥한 멘트 — ment_latest.mp3 (ko-kr-storyteller-9, 12.5초, "어서 오세요! 오늘 영상 제작자께서 …", 영상 Miq9jnIeQxg) -->
+    <!-- 2027-01-01 v56: 히어로 액자를 오늘 올라온 새 영상 3편의 좌우 슬라이드(1/3·2/3·3/3 · ◀ ▶ · 스와이프 · 점)로 -->
   </section>
 
 
@@ -2609,16 +2662,27 @@
   /* 읽을 글 — "어서 오세요! {오늘|어제|12월 30일} 영상 제작자께서 {제목}라는 제목의 새 영상을
      올리셨답니다. 아래를 클릭하셔서 감상해 보시기 바랍니다." (ment_latest.mp3 와 같은 대본) */
   function mentSpeechText(){
-    var lv = latestVideo();
+    var lv = mentActiveVideo();
     if (!lv) return "";
     var when = heroWhenWord(lv.date || (news.box ? news.box.getAttribute("data-d") || "" : ""));
     var ct = mentCleanTitle(lv.title);
     return "어서 오세요! " + when + " 영상 제작자께서 " + ct + titleJosa(ct) +
       " 제목의 새 영상을 올리셨답니다. 아래를 클릭하셔서 감상해 보시기 바랍니다.";
   }
-  /* 지금 가장 최근 영상에 맞춰 녹음해 둔 상냥한 멘트(ment_latest.mp3)를 쓸 수 있는가 */
+  /* v56: 지금 멘트를 들려줄 영상 — 히어로가 떠 있으면 지금 보고 있는 슬라이드,
+     아니면(#news 띠) 가장 최근 영상. {vid, title(원래 제목), date} */
+  function mentActiveVideo(){
+    if (heroShowing() && heroVid && heroSlidesList.length){
+      var s = heroSlidesList[heroIdx] || null;
+      if (s && s.vid === heroVid) return {vid: s.vid, title: s.title, date: s.date};
+      return {vid: heroVid, title: heroTitle, date: ""};
+    }
+    return latestVideo();
+  }
+  /* 지금 멘트를 들려줄 영상에 맞춰 녹음해 둔 상냥한 멘트(ment_latest.mp3)를 쓸 수 있는가
+     — v56: 슬라이드 1번(오늘의 최신 영상 = MENT_AUDIO_VID)만 녹음 목소리, 2·3번은 말로 읽는다 */
   function mentUseMp3(){
-    var lv = latestVideo();
+    var lv = mentActiveVideo();
     if (!lv || !lv.vid || !news.mentAudio) return false;
     if (!MENT_AUDIO_VID || lv.vid !== MENT_AUDIO_VID) return false;
     return true;
@@ -2698,7 +2762,7 @@
         if (mentUtter !== u) return;
         mentUtter = null; mentMode = "";
         setNewsPlaying(false);
-        var vid = newsVid() || heroVid || "";
+        var vid = newsVid() || heroLatestVid || heroVid || "";
         if (vid) markHeard(vid);
         hideNews();
         toast("새 영상 소식 들었습니다 · 다음 새 영상이 올라오면 다시 알려 드릴게요");
@@ -3288,7 +3352,7 @@
        곧바로 3회 완료로 적고 액자를 내려 — 최신 영상이 아래 전체 목록 맨 위에 안착한다 */
     if (was && heroWatchedPending && heroWatchedPending === was){
       heroWatchedPending = "";
-      heroStateWrite(was, HERO_MAX);
+      heroStateWrite(heroLatestVid || was, HERO_MAX);   /* v56: 3회 기억의 열쇠는 늘 오늘의 최신 영상 */
       if (heroVid === was) hideHero();
     }
   }
@@ -3351,41 +3415,60 @@
     });
   }
 
-  /* ── 새 영상 히어로 액자 (2026-12-30 · v49) ─────────────────────
+  /* ── 새 영상 히어로 액자 (2026-12-30 · v49 · 2027-01-01 v56 슬라이드) ─────
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
-     새 영상마다 세 번 방문까지(1/3 · 2/3 · 3/3) 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v10)에 적는다 — 1번째 진입에 보이고 1,
+     새 영상마다 세 번 방문까지 보이고, 노출 직후 횟수를
+     localStorage(khc_seen_hero_count_v11)에 적는다 — 1번째 진입에 보이고 1,
      2번째에 보이고 2, 3번째에 보이고 3, 네 번째부터는 자동으로 숨겨져 총 영상
      목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을 누르면 스마트 팝업
      (vplayer, 16:9/9:16 자동 구분)으로 재생하고 — v52 — 그 팝업을 닫으면(보고 나면)
      곧바로 3회 완료로 적고 액자를 내려 최신 영상이 전체 목록 맨 위에 안착한다.
      playerAllowed() 가 거짓인 피클 미니앱(WebView)·미리보기에서는 직링크로 나가며
      누르는 순간 3회 완료로 적어 둔다 — 돌아오면 액자가 내려가 있다.
-     저장 모양: {"vid":"영상 id","count":0~3} — try/catch 로 감싸 막힌
+     v56: 목록 맨 위(최신) 영상과 같은 날짜(d)에 올라온 새 영상을 모두 모아 좌우
+     슬라이드로 넘겨 본다(오늘 3편: 1/3 · 2/3 · 3/3). 상단 배지는 이제 '오늘 새 영상
+     N편 중 k번째'를 뜻하고(방문 횟수는 기억에만 남긴다), 썸네일 좌우 ◀ ▶ · 터치
+     스와이프 · 하단 점 ● ○ ○ 로 넘긴다. 슬라이드마다 인사 문구의 제목·조사, 금빛
+     액자 비율(9:16 쇼츠 / 16:9 본편), 재생 영상이 바뀐다. 한 편뿐인 날에는 단추·점·
+     배지를 감추고 지금까지와 똑같이 한 장으로 보인다. 슬라이드를 넘겨도 열쇠(vid)와
+     횟수(count)는 그대로다 — 넘기는 것만으로 액자가 내려가지 않는다.
+     저장 모양: {"vid":"오늘의 최신 영상 id","count":0~3} — try/catch 로 감싸 막힌
      기기(사생활 보호 모드 등)에서도 오류 없이 조용히 넘어간다. */
   var hero = {
     box: document.getElementById("newvidHero"),
     count: document.getElementById("nhCount"),
     fold: document.getElementById("nhFold"),
+    stage: document.getElementById("nhStage"),
     frame: document.getElementById("nhFrame"),
     thumb: document.getElementById("nhThumb"),
     img: document.getElementById("nhImg"),
     when: document.getElementById("nhWhen"),
     name: document.getElementById("nhName"),
     josa: document.getElementById("nhJosa"),
-    watch: document.getElementById("nhWatch")
+    watch: document.getElementById("nhWatch"),
+    prev: document.getElementById("nhPrev"),
+    next: document.getElementById("nhNext"),
+    dots: document.getElementById("nhDots")
   };
   /* 2026-12-30 v52: v7 → v8 — 멘트를 미리 녹음한 상냥한 목소리로 바꿀고 인사 문구도
      "어서 오세요! …" 로 새로 쓰면서 오늘 영상 안내(1/3)를 다시 보여 드린다
      2026-12-31 v53: v8 → v9 — 새 영상 「전라도 사투리-엥?」 멘트로 바꾸며 오늘 영상 안내(1/3)를 다시 보여 드린다
-     2027-01-01 v55: v9 → v10 — 새 영상 「새로운 길, 새로운 희망」 멘트로 바꾸며 오늘 영상 안내(1/3)를 다시 보여 드린다 */
-  var HERO_KEY = "khc_seen_hero_count_v10";
+     2027-01-01 v55: v9 → v10 — 새 영상 「새로운 길, 새로운 희망」 멘트로 바꾸며 오늘 영상 안내(1/3)를 다시 보여 드린다
+     2027-01-01 v56: v10 → v11 — 오늘 올라온 새 영상 3편을 좌우 슬라이드(1/3·2/3·3/3)로
+       넘겨 보게 되면서 배지의 뜻이 '방문 횟수'에서 '오늘 새 영상 N편 중 k번째'로 바뀌었다.
+       새 기억 열쇠로 오늘 안내를 다시 보여 드린다 */
+  var HERO_KEY = "khc_seen_hero_count_v11";
   var HERO_MAX = 3;
-  var heroVid = "";
-  var heroTitle = "";
-  var heroCount = 0;        /* 이 영상에서 보인 횟수 (1~3) */
-  var heroDecided = false;  /* 히어로를 띄울지(1~3회) 말지(3회 완료·영상 없음) 이미 정해졌는가 (v51) */
+  var heroSlidesList = [];   /* 오늘(가장 최근 날짜) 올라온 새 영상들 — 목록 맨 위 순서 */
+  var heroIdx = 0;           /* 지금 보고 있는 슬라이드 (0부터) */
+  var heroLatestVid = "";    /* 오늘의 최신 영상 id — 3회 방문 기록의 열쇠 */
+  var heroVid = "";          /* 지금 보고 있는 슬라이드의 영상 id */
+  var heroTitle = "";        /* 지금 보고 있는 슬라이드의 깔끔한 제목 */
+  var heroCount = 0;         /* 이 영상에서 보인 횟수 (1~3) — 배지가 아니라 내부 기억 */
+  var heroDecided = false;   /* 히어로를 띄울지(1~3회) 말지(3회 완료·영상 없음) 이미 정해졌는가 (v51) */
   var heroWatchedPending = "";  /* v52: 히어로 액자에서 연 팝업의 영상 id — 팝업을 닫으면 액자를 내린다 */
+  var heroTouch = null;      /* v56: 손가락으로 좌우로 넘기는 동작의 시작 자리 */
+  var heroSwipedAt = 0;      /* v56: 방금 넘겼다 — 그 뒤 따라오는 썸네일 클릭은 무시 */
 
   function heroStateRead(){
     try{
@@ -3432,6 +3515,31 @@
     }
     return vid ? {vid: vid, title: title || "새 영상", date: d} : null;
   }
+  /* v56: 화면에 보일 깔끔한 제목 — '… / Creator☕김형채 / Song by AI' 꼬리표와 끝의
+     '#Shorts' 꼬리표를 뗀다. 인사 문구·팝업 제목 모두 이 제목을 쓴다. */
+  function heroCleanTitle(t){
+    var s = String(t || "");
+    s = s.replace(/\s*\/\s*Creator[^\n]*$/i, " ");      /* '/ Creator☕김형채 / Song by AI' 통째로 */
+    s = s.replace(/\s*\/?\s*Song\s+by\s+AI\s*$/i, " ");
+    s = s.replace(/\s*#?\s*Shorts\s*$/i, " ");
+    s = s.replace(/\s+/g, " ");
+    s = s.replace(/^[\s\/|｜·]+|[\s\/|｜·]+$/g, "");
+    return s || "새 영상";
+  }
+  /* v56: 오늘 올라온 새 영상들 — 목록 맨 위(최신) 영상의 게시일(d)과 같은 날짜의 영상을
+     순서대로 모은다. 목록이 비었거나 날짜가 없으면 최신 영상 한 편만. */
+  function heroSlides(lv){
+    var out = [], i, r, d = lv ? (lv.date || "") : "";
+    for (i = 0; i < ORDER.length; i++){
+      r = ORDER[i];
+      if (!r || !r.id) continue;
+      if (d && r.d === d) out.push({vid: r.id, title: r.t || "", date: r.d, cat: r.c || ""});
+    }
+    if (!out.length && lv && lv.vid){
+      out.push({vid: lv.vid, title: lv.title || "새 영상", date: lv.date || "", cat: ""});
+    }
+    return out;
+  }
   /* '오늘'·'어제'·'12월 28일' — 올라온 날을 오늘 기준으로 상냥하게 */
   function heroWhenWord(dateStr){
     var d = (typeof daysSince === "function") ? daysSince(dateStr) : null;
@@ -3463,26 +3571,60 @@
     hero.box.hidden = true;
     hero.box.classList.remove("is-short");
     if (hero.img){ hero.img.onerror = null; hero.img.removeAttribute("src"); hero.img.removeAttribute("data-local"); }
-    heroVid = ""; heroTitle = ""; heroCount = 0;
+    heroVid = ""; heroTitle = ""; heroCount = 0; heroLatestVid = "";
+    heroSlidesList = []; heroIdx = 0;
+    if (hero.dots){ hero.dots.textContent = ""; hero.dots.hidden = true; }
+    if (hero.prev) hero.prev.hidden = true;
+    if (hero.next) hero.next.hidden = true;
     /* v51: 히어로가 내려갔으니 이제 안 들은 멘트가 있으면 #news 띠가 나설 수 있다 */
     gateNews();
   }
-  /* 액자를 띄운다 — nth 는 1·2·3 (이번 방문에 보이는 순번) */
-  function showHero(v, nth){
-    if (!hero.box || !v || !v.vid) return;
-    heroVid = v.vid;
-    heroTitle = v.title || "새 영상";
-    heroCount = nth;
-    var short = isShortVideo(v.vid, heroTitle, "", null);
-    hero.box.classList.toggle("is-short", short);
-    if (hero.when) hero.when.textContent = heroWhenWord(v.date);
-    if (hero.name) hero.name.textContent = "「" + heroTitle + "」";
-    if (hero.josa) hero.josa.textContent = titleJosa(heroTitle);   /* v53: 받침에 맞는 조사 — 이라는/라는 */
-    if (hero.count){
-      hero.count.textContent = nth + " / " + HERO_MAX;
-      hero.count.setAttribute("aria-label", nth + "번째 안내 (모두 " + HERO_MAX + "번)");
+  /* v56: 하단 점 ● ○ ○ — 한 편뿐이면 감춘다. 점을 누르면 그 슬라이드로 간다 */
+  function paintHeroDots(){
+    var n = heroSlidesList.length, i, b;
+    if (!hero.dots) return;
+    hero.dots.textContent = "";
+    if (n < 2){ hero.dots.hidden = true; return; }
+    for (i = 0; i < n; i++){
+      b = document.createElement("button");
+      b.type = "button";
+      b.className = "nh-dot";
+      b.setAttribute("role", "tab");
+      b.setAttribute("data-i", String(i));
+      b.setAttribute("aria-label", "오늘 새 영상 " + n + "편 중 " + (i + 1) + "번째");
+      b.setAttribute("aria-current", i === heroIdx ? "true" : "false");
+      b.addEventListener("click", (function(k){
+        return function(ev){ if (ev) ev.preventDefault(); heroGo(k); };
+      })(i));
+      hero.dots.appendChild(b);
     }
-    var url = watchUrl(v.vid);
+    hero.dots.hidden = false;
+  }
+  /* v56: 슬라이드 하나를 그린다 — 제목·조사·액자 비율(9:16/16:9)·썸네일·주소·배지·점 */
+  function heroApplySlide(i){
+    var n = heroSlidesList.length;
+    if (!n || !hero.box) return;
+    i = ((i % n) + n) % n;
+    heroIdx = i;
+    var s = heroSlidesList[i];
+    heroVid = s.vid;
+    heroTitle = heroCleanTitle(s.title);
+    var short = isShortVideo(s.vid, s.title, "", null);
+    hero.box.classList.toggle("is-short", short);
+    if (hero.when) hero.when.textContent = heroWhenWord(s.date);
+    if (hero.name) hero.name.textContent = "「" + heroTitle + "」";
+    if (hero.josa) hero.josa.textContent = titleJosa(heroTitle);   /* 받침에 맞는 조사 — 이라는/라는 */
+    if (hero.count){
+      if (n > 1){
+        hero.count.hidden = false;
+        hero.count.textContent = (i + 1) + " / " + n;
+        hero.count.setAttribute("aria-label", "오늘 새 영상 " + n + "편 중 " + (i + 1) + "번째");
+      } else {
+        hero.count.hidden = true;            /* 한 편뿐인 날 — 배지 감춤 */
+        hero.count.textContent = "1 / 1";
+      }
+    }
+    var url = watchUrl(s.vid);
     if (hero.frame){
       hero.frame.setAttribute("href", url);
       hero.frame.setAttribute("aria-label", "새 영상 「" + heroTitle + "」 썸네일 — 눌러서 바로 보기");
@@ -3493,22 +3635,61 @@
       hero.img.removeAttribute("data-local");
       hero.img.onerror = heroThumbFail;
       hero.img.alt = heroTitle + " 썸네일";
-      try{ hero.img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(v.vid) + "/hqdefault.jpg"; }
+      try{ hero.img.src = "https://i.ytimg.com/vi/" + encodeURIComponent(s.vid) + "/hqdefault.jpg"; }
       catch(e){ hero.thumb.hidden = true; }
     }
+    if (hero.prev) hero.prev.hidden = (n < 2);
+    if (hero.next) hero.next.hidden = (n < 2);
+    paintHeroDots();
+  }
+  /* v56: 슬라이드를 넘기기 전에 나던 멘트 소리는 멈춘다 */
+  function heroMentQuiet(){
+    if (mentMode === "speech" || mentUtter){ mentSpeechCancel(); }
+    if (news.mentAudio && !news.mentAudio.paused){ try{ news.mentAudio.pause(); }catch(e){} }
+    if (news.audio && !news.audio.paused){ try{ news.audio.pause(); }catch(e){} }
+    setNewsPlaying(false);
+  }
+  /* v56: 다음(+1)·이전(-1) 슬라이드 — 끝에서 다시 돌아온다. 넘기는 것만으로는 액자가
+     내려가지 않는다(3회 기억·열쇠 그대로) */
+  function heroStep(dir){
+    var n = heroSlidesList.length;
+    if (n < 2) return;
+    heroMentQuiet();
+    heroApplySlide(heroIdx + dir);
+  }
+  function heroGo(i){
+    var n = heroSlidesList.length;
+    if (n < 2) return;
+    i = ((i % n) + n) % n;
+    if (i === heroIdx) return;
+    heroMentQuiet();
+    heroApplySlide(i);
+  }
+  /* 액자를 띄운다 — nth 는 1·2·3 (이번 방문에 보이는 순번 · 기억에만 남는다) */
+  function showHero(v, nth){
+    if (!hero.box || !v || !v.vid) return;
+    heroLatestVid = v.vid;
+    heroCount = nth;
+    heroSlidesList = heroSlides(v);
+    heroIdx = 0;
+    heroApplySlide(0);
     hero.box.hidden = false;
     /* v51: 히어로가 떴으니 그 안의 「🔊 멘트 듣기」 하나만 — #news 띠는 감춰 둔다 */
     gateNews();
   }
   /* 썸네일·▶ 바로 보기 — v52: 영상을 보고 나면(팝업을 닫으면) 액자가 내려가 최신 영상이
-     전체 목록 맨 위에 안착한다. 플레이어가 허용되면 스마트 팝업으로, 아니면 유튜브 직링크로 연다. */
+     전체 목록 맨 위에 안착한다. v56: 지금 보고 있는 슬라이드의 영상을 연다. */
   function watchFromHero(ev){
+    if (ev && heroSwipedAt && (Date.now() - heroSwipedAt) < 650){
+      ev.preventDefault();               /* 방금 손가락으로 넘긴 뒤 따라온 클릭 — 열지 않는다 */
+      return;
+    }
     if (!heroVid) return;
     var vid = heroVid, title = heroTitle;
     if (!playerAllowed()){
       /* 피클 미니앱·파일 뷰어: <a href> 기본 동작으로 유튜브 직링크를 연다.
          보고 돌아오면 액자가 내려가 있도록 지금 3회 완료로 적고 액자를 내린다(v52) */
-      heroStateWrite(vid, HERO_MAX);
+      heroStateWrite(heroLatestVid || vid, HERO_MAX);
       heroWatchedPending = "";
       hideHero();
       return;
@@ -3528,7 +3709,8 @@
   function foldHero(ev){
     if (ev) ev.preventDefault();
     if (!heroVid) return;
-    heroStateWrite(heroVid, heroCount);
+    heroMentQuiet();
+    heroStateWrite(heroLatestVid || heroVid, heroCount);
     hideHero();
   }
   /* 진입 시 — 새 영상이면 0 으로 초기화, 아직 3번을 다 안 보여 드렸으면 띄우고 곧바로 +1 저장 */
@@ -3544,7 +3726,7 @@
     }
     if (count >= HERO_MAX){            /* 세 번 다 보여 드린 영상 — 조용히 내려간다 */
       heroDecided = true;
-      gateNews();                     /* 안 아직 안 들었으면 #news 띠가 나설 수 있다 */
+      gateNews();                     /* 아직 안 들었으면 #news 띠가 나설 수 있다 */
       return;
     }
     var nth = count + 1;
@@ -3557,14 +3739,37 @@
     if (histSweeping || !histCur){ setTimeout(startHero, 120); return; }
     initHero();
   }
+  /* v56: 터치 좌우 스와이프 — 36px 넘게, 가로로 더 크게 밀면 넘긴다 */
+  function heroTouchStart(ev){
+    var t = ev.touches && ev.touches[0];
+    if (!t) return;
+    heroTouch = {x: t.clientX, y: t.clientY};
+  }
+  function heroTouchEnd(ev){
+    if (!heroTouch) return;
+    var s = heroTouch, t = ev.changedTouches && ev.changedTouches[0];
+    heroTouch = null;
+    if (!t || heroSlidesList.length < 2) return;
+    var dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    heroSwipedAt = Date.now();
+    heroStep(dx < 0 ? 1 : -1);
+    if (ev.cancelable) ev.preventDefault();
+  }
   function wireHero(){
     if (!hero.box) return;
-    if (hero.frame) hero.frame.addEventListener("click", watchFromHero);
+    if (hero.frame){
+      hero.frame.addEventListener("click", watchFromHero);
+      hero.frame.addEventListener("touchstart", heroTouchStart, {passive: true});
+      hero.frame.addEventListener("touchend", heroTouchEnd, {passive: false});
+      hero.frame.addEventListener("touchcancel", function(){ heroTouch = null; }, {passive: true});
+    }
     if (hero.watch) hero.watch.addEventListener("click", watchFromHero);
     if (hero.fold) hero.fold.addEventListener("click", foldHero);
+    if (hero.prev) hero.prev.addEventListener("click", function(ev){ if (ev) ev.preventDefault(); heroStep(-1); });
+    if (hero.next) hero.next.addEventListener("click", function(ev){ if (ev) ev.preventDefault(); heroStep(1); });
     startHero();
   }
-
   /* ── 시작 ───────────────────────────────── */
   indexStatic();
   buildChips();

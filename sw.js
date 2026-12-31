@@ -16,8 +16,9 @@
  *   2026-12-31 v53: 새 영상 「전라도 사투리-엥?」(ZdoJuWGa0uY) 멘트를 새로 녹음해 ment_latest.mp3 로 올리고, 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v9 · heard_vid_8) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2026-12-31 v54: 홈 화면 아이콘을 1안(기존 로고 + 레드 테두리)·짧은 이름 「유튜브」로 바꿈(manifest short_name · 아이콘 ?v=20261231) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2027-01-01 v55: 새 영상 「새로운 길, 새로운 희망」(Miq9jnIeQxg) 멘트를 새로 녹음해 ment_latest.mp3 로 올리고, 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v10 · heard_vid_9) — 페이지를 캐시하지 않으므로 표식만 올린다.
+ *   2027-01-01 v56: 히어로 액자를 오늘 올라온 새 영상 3편의 좌우 슬라이드(1/3·2/3·3/3 · ◀ ▶ · 터치 스와이프 · 하단 점)로 바꿈 · 상단 배지는 '오늘 새 영상 N편 중 k번째' · 1번은 ment_latest.mp3, 2·3번은 제목을 말로 읽음(khc_seen_hero_count_v11) — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
-const SW_VERSION = "v55";
+const SW_VERSION = "v56";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
