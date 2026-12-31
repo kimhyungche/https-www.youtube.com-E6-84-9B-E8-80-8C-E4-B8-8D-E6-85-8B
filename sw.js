@@ -14,8 +14,9 @@
  *   2026-12-30 v51: 멘트 단추를 히어로 액자 안 하나로 모으고(인사 문구 아래·썸네일 위, 머리 명판 단추 없앰) 옛 greeting.mp3 대신 오늘 영상 제목을 실시간으로 읽어 줌(khc_seen_hero_count_v7 · heard_vid_6) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2026-12-30 v52: 멘트를 미리 녹음한 상냥한 여성 목소리(ment_latest.mp3 · "어서 오세요! 오늘 영상 제작자께서 …")로 바꾸고 인사 문구도 같은 말투로 · 히어로에서 영상을 보고 팝업을 닫으면 액자가 내려가 최신 영상이 목록 맨 위에 안착(khc_seen_hero_count_v8 · heard_vid_7) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2026-12-31 v53: 새 영상 「전라도 사투리-엥?」(ZdoJuWGa0uY) 멘트를 새로 녹음해 ment_latest.mp3 로 올리고, 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v9 · heard_vid_8) — 페이지를 캐시하지 않으므로 표식만 올린다.
+ *   2026-12-31 v54: 홈 화면 아이콘을 1안(기존 로고 + 레드 테두리)·짧은 이름 「유튜브」로 바꿈(manifest short_name · 아이콘 ?v=20261231) — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
-const SW_VERSION = "v53";
+const SW_VERSION = "v54";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
