@@ -19,8 +19,9 @@
  *   2027-01-01 v56: 히어로 액자를 오늘 올라온 새 영상 3편의 좌우 슬라이드(1/3·2/3·3/3 · ◀ ▶ · 터치 스와이프 · 하단 점)로 바꿈 · 상단 배지는 '오늘 새 영상 N편 중 k번째' · 1번은 ment_latest.mp3, 2·3번은 제목을 말로 읽음(khc_seen_hero_count_v11) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2027-01-01 v57: 1/3 본편 「새해에는 웃음꽃 피어요」(JHO5w4XuBiw) · 2/3 쇼츠(e2rFdcinMHM) · 3/3 쇼츠 「새로운 길, 새로운 희망」(Miq9jnIeQxg) 차례로 바꾸고, 어느 슬라이드에서나 오늘 3편을 차례로 소개하는 통합 녹음 멘트(ment_latest.mp3)를 들려줌 · 「🔊 멘트 듣기」 단추(#nhMent)는 어느 슬라이드에서나 늘 보임(khc_seen_hero_count_v12 · heard_vid_10) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2027-01-01 v58: 「강진·남도」 분류에 GANGJIN_EXTRA_IDS 추가 — 제목에 '강진'이 없어 빠졌던 「새로운 길, 새로운 희망」(Miq9jnIeQxg · 강진↔광주 고속도로 개통 기념곡)이 「강진·남도」와 「쇼츠」 두 칸에 함께 든다(v57 기능 그대로) — 페이지를 캐시하지 않으므로 표식만 올린다.
+ *   2027-01-02 v59: 새 영상 「새로운 길, 새로운 희망」 본편(35zZQabJrxE) 멘트를 새로 녹음(ko-kr-storyteller-9 · 8.37초)해 ment_latest.mp3 로 올리고, 이 본편을 「강진·남도」에 함께 세움 · 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v13 · heard_vid_11) — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
-const SW_VERSION = "v58";
+const SW_VERSION = "v59";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
