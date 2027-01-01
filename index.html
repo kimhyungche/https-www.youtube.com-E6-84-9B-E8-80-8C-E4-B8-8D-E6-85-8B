@@ -801,11 +801,14 @@
      v58 (2027-01-01): 「강진·남도」 분류에 GANGJIN_EXTRA_IDS 를 더했다 — 제목에 '강진'이 없어
      빠졌던 「새로운 길, 새로운 희망」(Miq9jnIeQxg · 강진↔광주 고속도로 개통 기념곡)을
      「강진·남도」와 「쇼츠」 두 칸에 함께 세운다. v57 기능은 그대로.
-     v59 (2027-01-02): 새 영상 「새로운 길, 새로운 희망」 본편(35zZQabJrxE)을 「강진·남도」에
+     v59 (2027-01-02): 새 영상 「새로운 길, 새로운 희망」 본편을 「강진·남도」에
      함께 세우고(GANGJIN_EXTRA_IDS), 히어로 대표 영상·녹음 멘트를 이 본편의 새 멘트
      (ment_latest.mp3 · "어서 오세요! 오늘 새 작품 새로운 길, 새로운 희망이 올라왔어요.
      아래를 눌러 편하게 감상해 보세요!")로 바꾼다. 오늘 새 영상이 한 편이라 히어로는
-     한 장(점·◀ ▶ 는 한 편이면 감춤 — v56 규칙 그대로). khc_seen_hero_count_v13 · heard_vid_11. */
+     한 장(점·◀ ▶ 는 한 편이면 감춤 — v56 규칙 그대로).
+     v60 (2027-01-02): 새벽에 잘못 올려 지운 그 본편을 다시 올린 영상(NNox3yd9QLE)으로
+     ID 만 갈아 끼운다 — 제목이 같아 녹음 멘트(ment_latest.mp3)는 그대로 다시 쓴다.
+     khc_seen_hero_count_v14 · heard_vid_12. */
   .newvid-hero{
     position:relative;
     margin-top:14px;
@@ -1205,12 +1208,12 @@
   <a class="nh-watch" id="nhWatch" rel="noopener">▶ 바로 보기</a>
 </section>
 
-  <section class="news" id="news" data-vid="35zZQabJrxE" data-d="2027-01-02" hidden aria-labelledby="newsBadge">
+  <section class="news" id="news" data-vid="NNox3yd9QLE" data-d="2027-01-02" hidden aria-labelledby="newsBadge">
     <div class="news-head">
       <span class="news-mark" aria-hidden="true">☕</span>
       <div class="news-txt">
         <p class="news-kicker"><span class="news-badge" id="newsBadge">새 영상</span></p>
-        <a class="news-title" href="https://www.youtube.com/watch?v=35zZQabJrxE">새로운 길, 새로운 희망</a>
+        <a class="news-title" href="https://www.youtube.com/watch?v=NNox3yd9QLE">새로운 길, 새로운 희망</a>
         <p class="news-when" id="newsWhen">2027.01.02 · 오늘 올라왔어요</p>
       </div>
     </div>
@@ -1221,9 +1224,10 @@
     <audio id="greetAudio" src="greeting.mp3" preload="metadata" playsinline></audio>
     <audio id="mentAudio" src="ment_latest.mp3" preload="metadata" playsinline></audio>
     <!-- 음성 인사: greeting.mp3 — ko-kr-assistant-3, 6.7초, 차 한 잔 권하는 새 영상 소식 -->
-    <!-- 2027-01-02 v59: 상냥한 멘트 — ment_latest.mp3 (ko-kr-storyteller-9, 8.37초, "어서 오세요! 오늘 새 작품 새로운 길, 새로운 희망이 올라왔어요. 아래를 눌러 편하게 감상해 보세요!" — 35zZQabJrxE 본편) -->
+    <!-- 2027-01-02 v59: 상냥한 멘트 — ment_latest.mp3 (ko-kr-storyteller-9, 8.37초, "어서 오세요! 오늘 새 작품 새로운 길, 새로운 희망이 올라왔어요. 아래를 눌러 편하게 감상해 보세요!" — 본편) -->
+    <!-- 2027-01-02 v60: 그 본편이 같은 제목으로 다시 올라와(NNox3yd9QLE) 같은 녹음 멘트를 그대로 다시 씀 -->
     <!-- 2027-01-01 v56: 히어로 액자를 오늘 올라온 새 영상의 좌우 슬라이드(1/3·2/3·3/3 · ◀ ▶ · 스와이프 · 점)로 — 한 편인 날은 한 장 -->
-    <!-- 2027-01-02 v59: 오늘 1편 35zZQabJrxE(본편) — 한 장 히어로 · #nhMent 는 늘 보임 · 「강진·남도」에 GANGJIN_EXTRA_IDS 로 포함 -->
+    <!-- 2027-01-02 v60: 오늘 1편 NNox3yd9QLE(본편) — 한 장 히어로 · #nhMent 는 늘 보임 · 「강진·남도」에 GANGJIN_EXTRA_IDS 로 포함 -->
   </section>
 
 
@@ -1255,7 +1259,7 @@
   <p class="note">전체 <b>596</b>편 모두 누르면 유튜브에서 바로 열립니다 · 제목으로 찾거나 카테고리로 골라 보세요.</p>
 
   <main class="list" id="list">
-      <a class="row has-thumb" href="https://www.youtube.com/watch?v=35zZQabJrxE" data-id="35zZQabJrxE" data-c="wk" data-d="2027-01-02" data-n="1" data-v="1"><span class="thumb-box"><img src="https://i.ytimg.com/vi/35zZQabJrxE/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="ytThumbFail(this)"></span><span class="spine" hidden><span class="g">♪</span></span><span class="body"><span class="t">새로운 길, 새로운 희망</span><span class="m"><span class="cat">노래·작품</span><span class="dt">1.02</span><span class="new">새 영상</span></span></span><span class="go">›</span></a>
+      <a class="row has-thumb" href="https://www.youtube.com/watch?v=NNox3yd9QLE" data-id="NNox3yd9QLE" data-c="wk" data-d="2027-01-02" data-n="1" data-v="1"><span class="thumb-box"><img src="https://i.ytimg.com/vi/NNox3yd9QLE/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="ytThumbFail(this)"></span><span class="spine" hidden><span class="g">♪</span></span><span class="body"><span class="t">새로운 길, 새로운 희망</span><span class="m"><span class="cat">노래·작품</span><span class="dt">1.02</span><span class="new">새 영상</span></span></span><span class="go">›</span></a>
       <a class="row has-thumb" href="https://www.youtube.com/watch?v=Miq9jnIeQxg" data-id="Miq9jnIeQxg" data-c="sh" data-d="2027-01-01" data-n="1" data-v="1"><span class="thumb-box"><img src="https://i.ytimg.com/vi/Miq9jnIeQxg/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="ytThumbFail(this)"></span><span class="spine" hidden><span class="g">▶</span></span><span class="body"><span class="t">80세옹의 자작곡 / 새로운 길, 새로운 희망/#Shorts</span><span class="m"><span class="cat">쇼츠</span><span class="dt">1.01</span><span class="new">새 영상</span></span></span><span class="go">›</span></a>
       <a class="row has-thumb" href="https://www.youtube.com/watch?v=e2rFdcinMHM" data-id="e2rFdcinMHM" data-c="sh" data-d="2027-01-01" data-n="1" data-v="1"><span class="thumb-box"><img src="https://i.ytimg.com/vi/e2rFdcinMHM/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="ytThumbFail(this)"></span><span class="spine" hidden><span class="g">▶</span></span><span class="body"><span class="t">80세옹의 자작곡 / 새해에는 웃음꽃 피어요/#Shorts / Creator☕김형채 / Song by AI</span><span class="m"><span class="cat">쇼츠</span><span class="dt">1.01</span><span class="new">새 영상</span></span></span><span class="go">›</span></a>
       <a class="row has-thumb" href="https://www.youtube.com/watch?v=JHO5w4XuBiw" data-id="JHO5w4XuBiw" data-c="wk" data-d="2027-01-01" data-n="1" data-v="1"><span class="thumb-box"><img src="https://i.ytimg.com/vi/JHO5w4XuBiw/mqdefault.jpg" alt="" loading="lazy" decoding="async" onerror="ytThumbFail(this)"></span><span class="spine" hidden><span class="g">♪</span></span><span class="body"><span class="t">새해에는 웃음꽃 피어요</span><span class="m"><span class="cat">노래·작품</span><span class="dt">1.01</span><span class="new">새 영상</span></span></span><span class="go">›</span></a>
@@ -1914,9 +1918,10 @@
   /* 2027-01-01 v58: 제목에 '강진' 글자가 없어도 강진과 이어지는 영상을 「강진·남도」에 세운다.
      Miq9jnIeQxg 「새로운 길, 새로운 희망」 — 강진↔광주 고속도로 개통 기념곡(제목에는 강진이 없음).
      분류(r.c)는 쇼츠 그대로 두어 「쇼츠」에도 함께 든다.
-     2027-01-02 v59: 같은 곡의 16:9 본편 35zZQabJrxE 도 「강진·남도」에 함께 세운다
-     (분류(r.c)는 노래·작품). */
-  var GANGJIN_EXTRA_IDS = ["35zZQabJrxE", "Miq9jnIeQxg"];
+     2027-01-02 v59: 같은 곡의 16:9 본편도 「강진·남도」에 함께 세운다
+     (분류(r.c)는 노래·작품).
+     2027-01-02 v60: 그 본편을 다시 올린 NNox3yd9QLE 로 갈아 끼운다(같은 제목·같은 곡). */
+  var GANGJIN_EXTRA_IDS = ["NNox3yd9QLE", "Miq9jnIeQxg"];
   var CATNAME = {jb:"징비록", law:"법의 그림자", st:"이야기·연재", wk:"노래·작품", sh:"쇼츠"};
   var GLYPH   = {jb:"징", law:"법", st:"연", wk:"♪", sh:"▶"};
   var SERIES  = {jb:1, law:1, st:1};
@@ -1952,7 +1957,7 @@
     mentAudio: document.getElementById("mentAudio")
   };
   /* 🔊 멘트 듣기 단추 (v51) — 히어로 액자 안(#nhMent)에 단 하나.
-     v50 의 머리 명판 단추(#mentBtn)는 없앴다. #news 띠와 같은 기억(heard_vid_11)을 쓴다. */
+     v50 의 머리 명판 단추(#mentBtn)는 없앴다. #news 띠와 같은 기억(heard_vid_12)을 쓴다. */
   var nhMent = document.getElementById("nhMent");
   var nhMentLbl = document.getElementById("nhMentLbl");
   /* 2026-12-30 v52: 미리 녹음한 상냥한 멘트(ment_latest.mp3)가 어느 영상의 것인지.
@@ -1964,12 +1969,14 @@
      통합 멘트 하나(ment_latest.mp3)를 세 슬라이드가 함께 쓴다 — 어느 슬라이드에서 눌러도
      같은 ment_latest.mp3 가 나온다. 지도에 없는 새 영상은 MENT_AUDIO_VID 와 같으면
      ment_latest.mp3(그때그때 새로 녹음), 아니면 말로 읽는다.
-     2027-01-02 v59: 새 영상 「새로운 길, 새로운 희망」 본편(35zZQabJrxE)의 새 멘트로
+     2027-01-02 v59: 새 영상 「새로운 길, 새로운 희망」 본편의 새 멘트로
      ment_latest.mp3 를 다시 녹음(ko-kr-storyteller-9 · 8.37초 · -16 LUFS 안팎) — 대표 영상과
-     지도를 이 본편 하나로 맞춘다. */
-  var MENT_AUDIO_VID = "35zZQabJrxE";
+     지도를 이 본편 하나로 맞춘다.
+     2027-01-02 v60: 그 본편이 지워지고 같은 제목으로 다시 올라와(NNox3yd9QLE), 제목이 같으니
+     녹음 멘트(ment_latest.mp3)는 그대로 다시 쓰고 지도·대표 영상 ID 만 새 영상으로 바꾼다. */
+  var MENT_AUDIO_VID = "NNox3yd9QLE";
   var MENT_AUDIO_MAP = {
-    "35zZQabJrxE": "ment_latest.mp3"
+    "NNox3yd9QLE": "ment_latest.mp3"
   };
 
   /* 화면에 이미 들어 있는 <a class="row"> 들 — 만들지도 지우지도 않고
@@ -2387,10 +2394,10 @@
 
      '들었는지'는 네 곳에 적고, 그중 어느 하나라도 이 영상 ID 를 갖고 있으면 들은 것으로
      친다.
-       ① localStorage   heard_vid_11  ← 본 기억. 피클 앱이 지켜 준다(앱을 껐다 켜도 남는다)
-       ② IndexedDB      kim_yt_prefs / kv / heard_vid_11
-       ③ document.cookie heard_vid_11 (1년)
-       ④ sessionStorage heard_vid_11  (탭을 닫으면 지워진다)
+       ① localStorage   heard_vid_12  ← 본 기억. 피클 앱이 지켜 준다(앱을 껐다 켜도 남는다)
+       ② IndexedDB      kim_yt_prefs / kv / heard_vid_12
+       ③ document.cookie heard_vid_12 (1년)
+       ④ sessionStorage heard_vid_12  (탭을 닫으면 지워진다)
 
      2026-12-16 (1차): 안드로이드 웹뷰에서는 쿠키가 앱을 닫으면 사라져, 들었는데도 다시
      열면 띠가 또 떠 있었다. 그래서 본 기억을 IndexedDB 로 옮겼다.
@@ -2414,7 +2421,9 @@
      피어요」(JHO5w4XuBiw)로 바꾸고 3편 모두 녹음 멘트로 들려주며, #nhMent 단추는 듣고
      나서도 숨기지 않고 늘 보이게 한다. 오늘 영상 안내를 다시 보여 드린다.
      2027-01-02 (9차 · v59): heard_vid_10 → heard_vid_11 — 새 영상 「새로운 길, 새로운 희망」
-     본편(35zZQabJrxE) 멘트를 새로 녹음해 오늘 영상 안내를 다시 보여 드린다.
+     본편 멘트를 새로 녹음해 오늘 영상 안내를 다시 보여 드린다.
+     2027-01-02 (10차 · v60): heard_vid_11 → heard_vid_12 — 그 본편이 같은 제목으로 다시
+     올라와(NNox3yd9QLE) 오늘 영상 안내를 다시 보여 드린다(녹음 멘트는 같은 것을 그대로 쓴다).
 
      미니앱의 localStorage 는 이 미니앱을 함께 쓰는 사람에게도 같은 값으로 보인다 —
      지금은 교수님 한 분만 쓰시므로 문제가 없고, 함께 쓰는 사람이 생기면 그때 다시
@@ -2423,7 +2432,7 @@
      띠는 HTML 에 hidden 으로 실려 오고, IndexedDB 읽기가 끝나기 전에는 절대 띄우지
      않는다 — 이미 들은 영상인데 잠깐 번쩍였다 사라지는 일이 없도록. */
   var NEWS_MAX_DAYS = 3;
-  var HEARD_KEY = "heard_vid_11";
+  var HEARD_KEY = "heard_vid_12";
   var DB_NAME = "kim_yt_prefs";
   var DB_STORE = "kv";
   var hideTimer = null;
@@ -2680,7 +2689,7 @@
        (window.speechSynthesis · ko-KR · rate 0.95 · pitch 1.0)
      · 말이 안 되는 기기(speechSynthesis 없음 · speak 가 던짐)에서만 greeting.mp3 로 넘어간다
      · 듣는 중에 다시 누르면 곧바로 멈추고 단추 글자는 「🔊 멘트 듣기」 로 돌아온다
-     · 끝까지 들으면(ended / onend) heard_vid_11 에 적고, 안내를 띄운다 —
+     · 끝까지 들으면(ended / onend) heard_vid_12 에 적고, 안내를 띄운다 —
        v57: 히어로 액자의 #nhMent 단추는 듣고 나서도 숨기지 않고 그대로 뜨여 있다 */
   var mentMode = "";           /* "speech" = 말하는 중 · "audio" = 녹음 멘트 · "" = 아님 */
   var mentUtter = null;        /* 지금 말하는 Utterance — 취소 뒤 늦게 오는 onend 를 무시하려고 */
@@ -2889,7 +2898,7 @@
       news.audio.addEventListener("error", function(){ setNewsPlaying(false); });
     }
     /* 2026-12-30 v52: 미리 녹음한 상냥한 멘트.
-       v57: 끝까지 들어도 #nhMent 단추는 숨기지 않는다(heard_vid_11 에 적고 #news 띠만 접는다). */
+       v57: 끝까지 들어도 #nhMent 단추는 숨기지 않는다(heard_vid_12 에 적고 #news 띠만 접는다). */
     if (news.mentAudio){
       news.mentAudio.addEventListener("play", function(){
         mentMode = "audio";
@@ -3474,7 +3483,7 @@
   /* ── 새 영상 히어로 액자 (2026-12-30 · v49 · 2027-01-01 v56 슬라이드 · v57 차례·멘트) ──
      앱에 들어올 때 가장 최근 영상을 모든 영상 목록 맨 위에서 크게 보여 드린다.
      새 영상마다 세 번 방문까지 보이고, 노출 직후 횟수를
-     localStorage(khc_seen_hero_count_v13)에 적는다 — 1번째 진입에 보이고 1,
+     localStorage(khc_seen_hero_count_v14)에 적는다 — 1번째 진입에 보이고 1,
      2번째에 보이고 2, 3번째에 보이고 3, 네 번째부터는 자동으로 숨겨져 총 영상
      목록 맨 위에 조용히 안착한다. 썸네일(또는 ▶ 바로 보기)을 누르면 스마트 팝업
      (vplayer, 16:9/9:16 자동 구분)으로 재생하고 — v52 — 그 팝업을 닫으면(보고 나면)
@@ -3516,14 +3525,16 @@
        새 기억 열쇠로 오늘 안내를 다시 보여 드린다
      2027-01-01 v57: v11 → v12 — 1번 슬라이드를 본편 「새해에는 웃음꽃 피어요」(JHO5w4XuBiw)로
        바꾸고(2/3 e2rFdcinMHM · 3/3 Miq9jnIeQxg), 3장 모두 녹음 멘트를 들려준다
-     2027-01-02 v59: v12 → v13 — 새 영상 「새로운 길, 새로운 희망」 본편(35zZQabJrxE) 멘트로
-       바꾸며 오늘 영상 안내를 다시 보여 드린다(오늘은 한 편 — 한 장 슬라이드) */
-  var HERO_KEY = "khc_seen_hero_count_v13";
+     2027-01-02 v59: v12 → v13 — 새 영상 「새로운 길, 새로운 희망」 본편 멘트로
+       바꾸며 오늘 영상 안내를 다시 보여 드린다(오늘은 한 편 — 한 장 슬라이드)
+     2027-01-02 v60: v13 → v14 — 그 본편이 같은 제목으로 다시 올라와(NNox3yd9QLE)
+       오늘 영상 안내를 다시 보여 드린다(오늘은 한 편 — 한 장 슬라이드) */
+  var HERO_KEY = "khc_seen_hero_count_v14";
   var HERO_MAX = 3;
   /* v57: 오늘 날짜 묶음 안의 지정 차례 — 1번에 본편(16:9)을 두고 쇼츠를 뒤에 세운다.
-     2027-01-02 v59: 오늘 1편 — 본편 35zZQabJrxE 하나.
+     2027-01-02 v60: 오늘 1편 — 다시 올린 본편 NNox3yd9QLE 하나.
      지도에 없는 날은 같은 날 본편(16:9) 먼저 → 쇼츠(9:16) 뒤 규칙만 쓴다. */
-  var HERO_ORDER = ["35zZQabJrxE"];
+  var HERO_ORDER = ["NNox3yd9QLE"];
   var heroSlidesList = [];   /* 오늘(가장 최근 날짜) 올라온 새 영상들 — 목록 맨 위 순서 */
   var heroIdx = 0;           /* 지금 보고 있는 슬라이드 (0부터) */
   var heroLatestVid = "";    /* 오늘의 최신 영상 id — 3회 방문 기록의 열쇠 */
