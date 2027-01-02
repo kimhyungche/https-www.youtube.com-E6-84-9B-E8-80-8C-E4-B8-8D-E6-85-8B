@@ -24,8 +24,9 @@
    2026-12-30 v41: 홈 화면 아이콘을 새 디자인(클래식 블루 #2563EB→#1D4ED8 바탕 · 금빛 #FDE047 이중 테두리 · 흰 金 · 작은 금빛 점 · 밝은 금빛 #FEF08A 굵은 「뿌리찾기」를 크게)으로 바꾸고 manifest·head 아이콘 주소에 ?v=20261230 을 붙이면서 캐시 이름 jokbo-v41.
    2026-12-30 v42: 홈 화면 아이콘 글자를 「경주김씨 / 뿌리찾기」 두 줄(金·점 뺌)로 바꾸고 manifest·head 아이콘 주소에 ?v=20261230b 를 붙이면서 캐시 이름 jokbo-v42.
    2026-12-31 v43: 홈 화면 아이콘을 딥블루 바탕(#1D4ED8→#12318C) + 진한 남색(#061433) 글씨 테두리 3안으로 바꾸고 manifest·head 아이콘 주소에 ?v=20261231 을 붙이면서 캐시 이름 jokbo-v43.
-   2026-12-31 v44: 홈 화면 아이콘 짧은 이름(manifest short_name)을 「두계공파 세계도」에서 「뿌리찾기」로 바꾸면서 캐시 이름 jokbo-v44. */
-const CACHE = "jokbo-v44";
+   2026-12-31 v44: 홈 화면 아이콘 짧은 이름(manifest short_name)을 「두계공파 세계도」에서 「뿌리찾기」로 바꾸면서 캐시 이름 jokbo-v44.
+   2027-01-02 v45: 「🎬 가족 이야기 영상」의 쇼츠(9:16 · 부부(ST) daGk4sSTcgk) 썸네일을 좌우 기둥이 구워진 hqdefault 대신 세로 원본(oar2)을 16:9 칸에 꽉 차게 잘라 보여 주면서 캐시 이름 jokbo-v45. */
+const CACHE = "jokbo-v45";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./intro_roots.mp3"];
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

@@ -653,6 +653,9 @@ html.vp-open, html.vp-open body{overflow:hidden}
 .fvCard:active{background:var(--bg2);transform:translateY(1px)}
 .fvThumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;border:1px solid rgba(255,216,77,.4);background:linear-gradient(150deg,#1E4FD0 0%,#12307E 74%)}
 .fvImg{display:block;width:100%;height:100%;object-fit:cover}
+/* v45: 쇼츠 썸네일 — 좌우 검은/흐린 기둥이 구워진 hqdefault 대신 세로 원본(oar2)을 16:9 칸에 꽉 차게 자른다
+   (object-position 으로 글씨·사진이 안 잘리는 세로 자리; build_jokbo.py 의 SHORT_BAND) */
+.fvImg.sh-wide{object-position:50% 50%}
 .fvFb{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:radial-gradient(120% 100% at 50% 0%, rgba(255,216,77,.20) 0%, rgba(255,216,77,0) 62%),linear-gradient(160deg,#1E4FD0 0%,#12307E 100%);
   color:#FFD84D;font-family:Hahmlet,"Noto Serif KR","Nanum Myeongjo",serif;font-size:.76rem;font-weight:700;letter-spacing:.04em;line-height:1.25}
@@ -848,7 +851,7 @@ html[data-fs="xl"] .fvChip{font-size:.7rem}
       <span class="fvTxt"><span class="fvT">부부</span><span class="fvM">가족·부부</span></span>
     </a>
     <a class="fvCard" data-fv="fam" data-vid="daGk4sSTcgk" data-vtitle="부부(ST)" href="https://youtu.be/daGk4sSTcgk" target="_blank" rel="noopener" aria-label="부부(ST) — 영상 보기">
-      <span class="fvThumb"><img class="fvImg" src="https://i.ytimg.com/vi/daGk4sSTcgk/hqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
+      <span class="fvThumb"><img class="fvImg sh-wide" src="https://i.ytimg.com/vi/daGk4sSTcgk/oar2.jpg" alt="" style="object-position:50% 54.1%" width="320" height="180" loading="lazy" decoding="async"><span class="fvFb" aria-hidden="true"><i>🎬</i><span>가족 영상</span></span><span class="fvPlay" aria-hidden="true">▶</span></span>
       <span class="fvTxt"><span class="fvT">부부(ST)</span><span class="fvM">가족·부부</span></span>
     </a>
     <a class="fvCard" data-fv="fam" data-vid="_YHeWUC_mfg" data-vtitle="어느 60대 노부부 (김광석 노래)" href="https://youtu.be/_YHeWUC_mfg" target="_blank" rel="noopener" aria-label="어느 60대 노부부 (김광석 노래) — 영상 보기">

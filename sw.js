@@ -21,8 +21,9 @@
  *   2027-01-01 v58: 「강진·남도」 분류에 GANGJIN_EXTRA_IDS 추가 — 제목에 '강진'이 없어 빠졌던 「새로운 길, 새로운 희망」(Miq9jnIeQxg · 강진↔광주 고속도로 개통 기념곡)이 「강진·남도」와 「쇼츠」 두 칸에 함께 든다(v57 기능 그대로) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2027-01-02 v59: 새 영상 「새로운 길, 새로운 희망」 본편 멘트를 새로 녹음(ko-kr-storyteller-9 · 8.37초)해 ment_latest.mp3 로 올리고, 이 본편을 「강진·남도」에 함께 세움 · 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v13 · heard_vid_11) — 페이지를 캐시하지 않으므로 표식만 올린다.
  *   2027-01-02 v60: 잘못 올려 지운 본편을 같은 제목으로 다시 올린 영상(NNox3yd9QLE)으로 ID 만 갈아 끼움 · 녹음 멘트(ment_latest.mp3)는 제목이 같아 그대로 다시 씀 · 오늘 영상 안내를 다시 띄우려고 기억 키를 올림(khc_seen_hero_count_v14 · heard_vid_12) — 페이지를 캐시하지 않으므로 표식만 올린다.
+ *   2027-01-02 v61: 쇼츠 썸네일을 좌우 검은/흐린 기둥이 구워진 mqdefault 대신 세로 원본(oar2)을 16:9 칸에 꽉 차게 잘라 일반 영상과 통일(목록) · 히어로 9:16 액자도 oar2 로 선명하게 — 페이지를 캐시하지 않으므로 표식만 올린다.
  */
-const SW_VERSION = "v60";
+const SW_VERSION = "v61";
 const PUSH_WORKER = "https://kimhyungche-push.kimhyungche-push.workers.dev";
 const DEFAULT_TITLE = "김형채 유튜브 채널 · 새 영상";
 const DEFAULT_BODY = "새 영상이 올라왔어요. 눌러서 바로 보세요.";
